@@ -33,6 +33,7 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
 │   └── og-image.png       # 1200×630 공유 카드
 ├── site.webmanifest
 ├── robots.txt
+├── ads.txt             # Google AdSense 게시자 인증 (pub-6398827381664797)
 ├── sitemap.xml
 ├── CNAME                  # hancum.com
 └── .nojekyll
@@ -82,4 +83,7 @@ python3 -m http.server 8000
 - 로그인·회원가입·결제 없음, 방문자 분석 도구 없음.
 - 광고는 게재하지 않습니다. AdSense 승인 후 게재할 경우 `privacy/index.html`의 고지를 실제
   상태에 맞게 먼저 갱신합니다.
+- Google AdSense 연동은 소유권 확인용 meta 태그와 스크립트(`adsbygoogle.js`)만 모든 페이지
+  `<head>`에 넣어 두었고, 광고 슬롯(`<ins class="adsbygoogle">`)은 승인 전까지 넣지 않습니다.
+  게시자 ID는 `ca-pub-6398827381664797`, 루트 `ads.txt`가 이 ID를 가리킵니다.
 - 사업자등록번호·주소·전화번호처럼 확인되지 않은 정보는 페이지에 넣지 않습니다.
