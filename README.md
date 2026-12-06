@@ -59,8 +59,22 @@ python3 -m http.server 8000
 
 ## 배포
 
-- GitHub Pages: `main` 브랜치 `/` 루트, Custom domain `hancum.com`, HTTPS 강제.
+- GitHub Pages: **`gh-pages` 브랜치 `/` 루트**에서 게시, Custom domain `hancum.com`, HTTPS 인증서 승인됨.
+  - Pickle의 GitHub App에는 Pages 관리 권한이 없어 `POST/PUT /repos/.../pages`가 403입니다. `gh-pages`
+    브랜치를 푸시하면 GitHub이 Pages를 자동 활성화하며, 이후 게시 소스도 `gh-pages`가 됩니다.
+  - 그래서 **수정할 때는 `main`과 `gh-pages` 두 브랜치를 같은 커밋으로 유지**해야 합니다.
+
+    ```bash
+    git push origin main
+    git branch -f gh-pages main && git push origin gh-pages
+    ```
+
+  - 저장소 `Settings → Pages → Branch`를 `main` / `(root)`로 바꾸면 `gh-pages` 없이 `main`만
+    푸시해도 게시됩니다(권한이 있는 계정에서 한 번만 설정).
+- HTTPS 강제(`https_enforced`)는 아직 꺼져 있습니다. `Settings → Pages → Enforce HTTPS`를 켜면
+  `http://hancum.com`이 `https://`로 리다이렉트됩니다.
 - DNS(호스팅케이알): `@` A 레코드 4개(GitHub Pages IP), `www` CNAME → `kinam80.github.io`.
+  `www.hancum.com`은 `https://hancum.com/`으로 301 리다이렉트됩니다.
 - `CNAME` 파일 값은 `hancum.com` 그대로 두어야 Pages 설정과 어긋나지 않습니다.
 
 ## 운영 원칙
