@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>문의 · HANCUM 한컴 스튜디오</title>
+    <meta
+      name="description"
+      content="한컴 스튜디오 문의 창구입니다. 서비스 제안, 오류 제보, 광고·제휴 문의는 hancum2@gmail.com으로 보내 주세요. GitHub @Kinam80도 함께 운영합니다."
+    />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://hancum.com/contact/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/contact/" />
+    <meta property="og:title" content="문의 · HANCUM 한컴 스튜디오" />
+    <meta
+      property="og:description"
+      content="서비스 제안, 오류 제보, 제휴 문의를 받습니다. hancum2@gmail.com"
+    />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="문의 · HANCUM 한컴 스튜디오" />
+    <meta name="twitter:description" content="서비스 제안·오류 제보·제휴 문의 창구입니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "url": "https://hancum.com/contact/",
+        "name": "문의 · HANCUM 한컴 스튜디오",
+        "inLanguage": "ko-KR",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "HANCUM",
+          "email": "hancum2@gmail.com",
+          "url": "https://hancum.com/",
+          "sameAs": ["https://github.com/Kinam80"]
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/#services">서비스</a>
+          <a href="/about/">소개</a>
+          <a href="/contact/" aria-current="page">문의</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="mailto:hancum2@gmail.com">메일 보내기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span>CONTACT</p>
+          <h1>무엇이든 적어 주세요.</h1>
+          <p class="lead">
+            서비스 제안, 오류 제보, 광고·제휴 문의를 모두 같은 메일로 받습니다. 읽는 사람이
+            한 명이라, 확인하는 순서대로 답장드립니다.
+          </p>
+          <div class="page-meta">
+            <span class="chip chip-brand">이메일 문의</span>
+            <span class="chip">1인 운영</span>
+            <span class="chip">GitHub 보조 창구</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="contact-grid">
+            <section class="mail-card" aria-labelledby="mail-title">
+              <p class="label" id="mail-title">EMAIL</p>
+              <a class="mail-address" href="mailto:hancum2@gmail.com">hancum2@gmail.com</a>
+              <p>
+                메일 앱이 열리지 않는 환경이라면 위 주소를 길게 눌러 복사하거나, 아래 버튼으로
+                주소만 복사할 수 있습니다. 보내실 때 제목에 문의 종류를 적어 주시면 찾기
+                쉽습니다. (예: <code>[버그] 환율 계산기</code>, <code>[제안]</code>)
+              </p>
+              <div class="mail-actions">
+                <a class="btn btn-primary" href="mailto:hancum2@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 6h16v12H4zM4 7l8 6 8-6"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  메일 보내기
+                </a>
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-copy="hancum2@gmail.com"
+                  data-copy-note="copyNote"
+                  data-label="주소 복사"
+                >
+                  주소 복사
+                </button>
+              </div>
+              <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+            </section>
+
+            <div class="contact-list">
+              <section class="contact-item" aria-labelledby="ci1">
+                <h3 id="ci1">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 4.5h4l2 5-2.5 1.5a11 11 0 0 0 4.5 4.5L14.5 13l5 2v4a1.5 1.5 0 0 1-1.7 1.5C10.5 20 4 13.5 3.5 6.2A1.5 1.5 0 0 1 5 4.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  함께 적어 주시면 좋은 것
+                </h3>
+                <ul>
+                  <li>문제가 생긴 서비스와 화면 주소(URL)</li>
+                  <li>쓰신 기기와 브라우저 (예: 갤럭시 S22 / 크롬)</li>
+                  <li>어떤 순서로 했을 때 그렇게 됐는지</li>
+                  <li>가능하다면 화면 캡처</li>
+                </ul>
+              </section>
+
+              <section class="contact-item" aria-labelledby="ci2">
+                <h3 id="ci2">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 3.2 19 6v5.3c0 3.9-2.8 7.4-7 9.5-4.2-2.1-7-5.6-7-9.5V6l7-2.8Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M12 8.5v4M12 15.6h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                  </svg>
+                  보내지 마세요
+                </h3>
+                <p>
+                  주민등록번호, 카드번호, 계좌 비밀번호, 인증번호, 비밀번호는 메일로 보내지 마세요.
+                  스튜디오가 먼저 이 정보를 요청하는 일은 없습니다.
+                </p>
+              </section>
+
+              <section class="contact-item" aria-labelledby="ci3">
+                <h3 id="ci3">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M9 19c-4 1.2-4-2-5.5-2.5M15 21v-3.4a2.9 2.9 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.1 2.6 5 2.9 5 2.9a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 3.6 9.3c0 4.7 2.8 5.7 5.5 6a2.9 2.9 0 0 0-.8 2.2V21"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  GitHub (보조 창구)
+                </h3>
+                <p>
+                  코드와 관련된 제보는 공개 저장소의 이슈로 남겨 주셔도 됩니다.
+                  <a href="https://github.com/Kinam80" target="_blank" rel="noopener"
+                    >github.com/Kinam80</a
+                  >에서 운영 중인 저장소를 볼 수 있습니다. 단, 이슈는 누구나 볼 수 있으니 개인적인
+                  내용은 메일로 보내 주세요.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <div class="prose gap-top-lg">
+            <h2>자주 오는 문의</h2>
+            <p>
+              <strong>광고·제휴 문의</strong> — 사이트에 광고나 협업을 제안하려면 메일 제목에
+              <code>[제휴]</code>를 붙여 주세요. 현재 광고 지면은 운영하지 않지만, 제안 내용은 모두
+              읽고 있습니다.
+            </p>
+            <p>
+              <strong>버그 제보</strong> — 급한 문제라면 제목에 <code>[버그]</code>를 붙여 주세요.
+              확인되면 고친 뒤 같은 메일로 알려 드립니다. 개인정보가 걸린 문제는 즉시 해당 기능을
+              내리고 확인합니다.
+            </p>
+            <p>
+              <strong>답장이 늦을 때</strong> — 1인이 운영해서 주말·야간에는 답장이 늦어질 수
+              있습니다. 같은 내용을 여러 번 보내지 않으셔도 순서대로 확인합니다.
+            </p>
+            <p>
+              개인정보 처리에 대한 자세한 내용은
+              <a href="/privacy/">개인정보처리방침</a>에 정리해 두었습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/about/">소개</a></li>
+              <li><a href="/contact/" aria-current="page">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            광고 미게재 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

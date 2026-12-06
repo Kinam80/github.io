@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>스튜디오 소개 · HANCUM 한컴 스튜디오</title>
+    <meta
+      name="description"
+      content="한컴 스튜디오는 권기남이 혼자 만드는 1인 웹 스튜디오입니다. 설치와 가입 없이 바로 쓰는 무료 도구를 만들고, 광고로 화면을 가리지 않는 원칙으로 운영합니다."
+    />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/about/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/about/" />
+    <meta property="og:title" content="스튜디오 소개 · HANCUM 한컴 스튜디오" />
+    <meta
+      property="og:description"
+      content="설치와 가입 없이 바로 쓰는 무료 도구를 만드는 1인 스튜디오. 만드는 방식과 운영 원칙을 소개합니다."
+    />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HANCUM 한컴 스튜디오 소개" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="스튜디오 소개 · HANCUM" />
+    <meta name="twitter:description" content="설치·가입 없이 바로 쓰는 무료 웹 도구를 만드는 1인 스튜디오." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "url": "https://hancum.com/about/",
+        "name": "스튜디오 소개 · HANCUM 한컴 스튜디오",
+        "inLanguage": "ko-KR",
+        "mainEntity": { "@id": "https://hancum.com/#organization" }
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/#services">서비스</a>
+          <a href="/about/" aria-current="page">소개</a>
+          <a href="/contact/">문의</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span>ABOUT · 한컴 스튜디오</p>
+          <h1>만들고, 굴리고,<br />계속 고칩니다.</h1>
+          <p class="lead">
+            한컴 스튜디오는 권기남이 혼자 만드는 1인 웹 스튜디오입니다. 크게 벌이는 것보다
+            매일 다시 열게 되는 작은 도구를 만드는 쪽을 택했습니다.
+          </p>
+          <div class="page-meta">
+            <span class="chip chip-brand">1인 스튜디오</span>
+            <span class="chip">무료 · 로그인 없음</span>
+            <span class="chip">광고 미게재</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="about-intro">
+            <div class="prose">
+              <h2>왜 만들었나</h2>
+              <p>
+                브라우저는 이미 충분히 좋은데, 생활 계산 하나 하려고 앱을 설치하고, 계정을 만들고,
+                광고를 넘겨야 하는 일이 아직도 많습니다. 한컴 스튜디오는 그 단계를 지우는 데서
+                시작했습니다. 링크를 열면 바로 계산이 되고, 결과를 보는 데 가입이 필요 없는 것.
+              </p>
+              <p>
+                지금은 세 가지를 운영합니다. 상황 그림으로 성향을 읽는
+                <strong>행동 기반 MBTI·6초 챌린지</strong>, 환율·단위·정산 같은 생활 계산을 모은
+                <strong>생활 3초 유틸리티 6종</strong>, 그리고 금융·ETF 브리핑을 모으는
+                <strong>인사이트 나우</strong>입니다.
+              </p>
+
+              <h2>만드는 방식</h2>
+              <p>
+                한 사람이 만들기 때문에 한 번에 많이 벌이지 않습니다. 대신 하나를 내놓으면 실제로
+                쓰이는지 보고, 불편한 곳을 고치고, 그다음 것을 만듭니다. 화려한 랜딩보다 계산이
+                정확한지, 작은 화면에서 손이 편한지를 먼저 봅니다.
+              </p>
+
+              <div class="studio-values">
+                <div class="studio-value">
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 7h16M4 12h10M4 17h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                    </svg>
+                    한 번에 하나
+                  </h3>
+                  <p>여러 개를 동시에 벌이지 않고, 하나를 끝까지 쓸 만하게 만든 뒤 다음으로 갑니다.</p>
+                </div>
+                <div class="studio-value">
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3.5" y="4.5" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                    브라우저에서 끝내기
+                  </h3>
+                  <p>가능한 계산은 전부 기기 안에서 처리합니다. 서버를 두지 않아도 되는 일은 서버 없이 합니다.</p>
+                </div>
+                <div class="studio-value">
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3v18M12 3 6.5 5.6v5.2L12 13.4l5.5-2.6V5.6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                      <path d="M6.5 10.8 12 13.4v5.2l-5.5-2.6v-5.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" opacity=".6" />
+                    </svg>
+                    광고는 마지막에
+                  </h3>
+                  <p>도구를 쓰는 흐름을 광고가 끊지 않게 합니다. 광고가 없어도 모든 기능을 그대로 씁니다.</p>
+                </div>
+                <div class="studio-value">
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12.5 9.2 16.7 19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    확인된 것만
+                  </h3>
+                  <p>없는 실적, 지어낸 사용자 수, 가짜 사업자 정보를 넣지 않습니다. 모르는 것은 모른다고 씁니다.</p>
+                </div>
+              </div>
+
+              <h2>운영자</h2>
+              <p>
+                게임과 영상 자동화, 금융 정보 앱을 혼자 만들어 오면서 배운 것을 작은 웹 도구로
+                풀고 있습니다. 공개한 것들은
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+                저장소에 올려 두고 있습니다.
+              </p>
+              <p>
+                서비스 제안, 오류 제보, 제휴 문의는
+                <a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a>으로 보내 주세요. 답장은
+                확인하는 순서대로 드립니다.
+              </p>
+
+              <h2>운영 중인 서비스</h2>
+              <div class="service-list">
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">
+                  <b>행동 기반 MBTI &amp; 6초 챌린지</b>
+                  <span>상황 그림으로 읽는 성향 테스트</span>
+                  <em>mbti.hancum.com</em>
+                </a>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">
+                  <b>생활 3초 유틸리티 6종</b>
+                  <span>환율·단위·정산·글자수·랜덤·이름</span>
+                  <em>tools.hancum.com</em>
+                </a>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">
+                  <b>인사이트 나우 (Insight Now)</b>
+                  <span>한국 금융·ETF 브리핑 앱</span>
+                  <em>github.com/Kinam80/insight-now-app</em>
+                </a>
+              </div>
+            </div>
+
+            <aside class="about-aside" aria-labelledby="studio-facts">
+              <h3 id="studio-facts">스튜디오 정보</h3>
+              <dl>
+                <div>
+                  <dt>이름</dt>
+                  <dd>HANCUM · 한컴 스튜디오</dd>
+                </div>
+                <div>
+                  <dt>운영자</dt>
+                  <dd>권기남</dd>
+                </div>
+                <div>
+                  <dt>이메일</dt>
+                  <dd><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a href="https://github.com/Kinam80" target="_blank" rel="noopener"
+                      >@Kinam80</a
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>운영 서비스</dt>
+                  <dd>행동 기반 MBTI · 생활 3초 유틸리티 · 인사이트 나우</dd>
+                </div>
+                <div>
+                  <dt>광고</dt>
+                  <dd>현재 미게재 (Google AdSense 승인 준비 중)</dd>
+                </div>
+              </dl>
+              <a class="btn btn-primary" href="/contact/">문의하기</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/about/">소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            광고 미게재 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

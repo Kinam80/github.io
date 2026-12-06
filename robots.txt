@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 정적 페이지의 검색 노출을 허용합니다.
+Sitemap: https://hancum.com/sitemap.xml

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>개인정보처리방침 · HANCUM 한컴 스튜디오</title>
+    <meta
+      name="description"
+      content="hancum.com과 한컴 스튜디오 웹 서비스의 개인정보처리방침입니다. 회원가입 없이 운영하며, 브라우저 저장 정보와 호스팅 접속 기록, Google AdSense 제3자 광고 쿠키 고지를 담았습니다."
+    />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://hancum.com/privacy/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/privacy/" />
+    <meta property="og:title" content="개인정보처리방침 · HANCUM 한컴 스튜디오" />
+    <meta
+      property="og:description"
+      content="회원가입 없이 운영하는 웹 서비스의 개인정보처리방침. 브라우저 저장 정보, 호스팅 접속 기록, 제3자 광고 쿠키 고지를 안내합니다."
+    />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="개인정보처리방침 · HANCUM" />
+    <meta name="twitter:description" content="hancum.com 웹 서비스의 개인정보처리방침." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/#services">서비스</a>
+          <a href="/about/">소개</a>
+          <a href="/contact/">문의</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span>PRIVACY</p>
+          <h1>개인정보처리방침</h1>
+          <p class="lead">
+            한컴 스튜디오는 회원가입 없이 운영되는 정적 웹 서비스입니다. 어떤 정보가 오가고, 어디에
+            남고, 어떻게 지울 수 있는지를 이 문서에 정확히 적었습니다.
+          </p>
+          <div class="page-meta">
+            <span class="chip chip-brand">시행일 2026년 12월 6일</span>
+            <span class="chip">버전 1.0</span>
+            <span class="chip">적용 범위: hancum.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="policy">
+            <p class="callout">
+              <strong>한 줄 요약</strong> — 회원가입이 없고, 이름·전화번호·주소를 받지 않습니다.
+              계산 도구의 입력값은 서버로 보내지 않습니다. 광고는 현재 게재하지 않으며, 게재 시에는
+              제3자 쿠키 사용을 이 문서에 먼저 밝힙니다.
+            </p>
+
+            <section aria-labelledby="p1">
+              <h2 id="p1"><span class="num">01</span>총칙</h2>
+              <p>
+                이 개인정보처리방침은 한컴 스튜디오(이하 “스튜디오”)가 운영하는
+                <strong>hancum.com</strong> 및 그 하위 도메인에서 제공하는 정적 웹 서비스(이하
+                “서비스”)에 적용됩니다. 스튜디오는 「개인정보 보호법」 등 관련 법령을 지키며,
+                이용자의 개인정보를 필요한 최소한으로만 다룹니다.
+              </p>
+              <p>
+                스튜디오는 별도의 회원 시스템을 두지 않으며, 서비스 이용을 위해 계정을 만들도록
+                요구하지 않습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p2">
+              <h2 id="p2"><span class="num">02</span>수집하는 개인정보 항목</h2>
+              <p>스튜디오는 서비스 화면에서 다음과 같은 정보를 직접 수집하지 않습니다.</p>
+              <ul>
+                <li>이름, 생년월일, 전화번호, 주소 등 신원 확인 정보</li>
+                <li>주민등록번호, 여권번호, 운전면허번호 등 고유식별정보</li>
+                <li>신용카드·계좌 등 결제 정보</li>
+                <li>위치 정보, 연락처, 사진 등 기기 권한이 필요한 정보</li>
+              </ul>
+              <p>
+                다만 이용자가 <a href="/contact/">문의</a>를 위해 이메일을 보내는 경우, 이용자가
+                자발적으로 적은 <strong>이메일 주소와 문의 내용</strong>이 스튜디오에 전달됩니다.
+                이 정보는 문의에 답하고 문제를 확인하는 목적으로만 사용합니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p3">
+              <h2 id="p3"><span class="num">03</span>브라우저에 저장되는 정보</h2>
+              <p>
+                서비스는 화면 설정을 기억하기 위해 이용자의 브라우저 저장소(
+                <code>localStorage</code>)를 사용합니다. 이 값은 이용자의 기기에만 남고 스튜디오
+                서버로 전송되지 않습니다.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">저장 키</th>
+                      <th scope="col">사용하는 곳</th>
+                      <th scope="col">목적</th>
+                      <th scope="col">보관</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="저장 키"><code>hancum-theme</code></td>
+                      <td data-label="사용하는 곳">hancum.com</td>
+                      <td data-label="목적">라이트·다크 화면 설정 기억</td>
+                      <td data-label="보관">이용자가 삭제할 때까지 브라우저에 보관</td>
+                    </tr>
+                    <tr>
+                      <td data-label="저장 키">서비스별 키</td>
+                      <td data-label="사용하는 곳">하위 서비스</td>
+                      <td data-label="목적">최근 사용 도구, 즐겨찾기, 결과 기록 등 편의 기능</td>
+                      <td data-label="보관">각 서비스 화면의 안내를 따릅니다</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                스튜디오는 자체 <strong>쿠키를 설정하지 않습니다.</strong> 브라우저 설정에서
+                쿠키와 사이트 데이터를 삭제하면 위 정보도 함께 사라지며, 삭제 후에도 서비스 이용에는
+                제한이 없습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p4">
+              <h2 id="p4"><span class="num">04</span>방문 기록과 호스팅</h2>
+              <p>
+                이 사이트는 <strong>GitHub Pages</strong>(GitHub, Inc.)로 호스팅됩니다. 웹 서버는
+                서비스 제공과 보안을 위해 접속 시각, IP 주소, 브라우저 정보(User-Agent), 요청한
+                주소 등이 포함된 접속 기록을 일시적으로 처리할 수 있습니다. 이 기록은 스튜디오가
+                직접 열람하거나 별도로 보관하지 않으며, GitHub의 처리 방식은
+                <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener"
+                  >GitHub 개인정보 보호정책</a
+                >을 따릅니다.
+              </p>
+              <p>
+                스튜디오는 hancum.com에서 <strong>방문자 분석 도구(GA4 등)나 자체 집계 서버를
+                사용하지 않습니다.</strong> 하위 서비스 가운데 일부는 자체 방문 통계를 운영할 수
+                있으며, 그 경우 해당 서비스 화면에서 별도로 안내합니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p5">
+              <h2 id="p5"><span class="num">05</span>Google AdSense와 제3자 광고</h2>
+              <p>
+                <strong>현재 이 사이트에는 광고가 게재되지 않습니다.</strong> 스튜디오는 Google
+                AdSense 승인을 준비하고 있으며, 승인 이후 아래 조건으로만 광고를 게재합니다.
+              </p>
+              <ul>
+                <li>
+                  Google을 포함한 제3자 광고 사업자는 이용자가 이 사이트나 다른 사이트를 방문한
+                  기록에 기반해 광고를 표시하기 위해 <strong>쿠키를 사용할 수 있습니다.</strong>
+                </li>
+                <li>
+                  Google은 광고 쿠키를 사용해 이용자의 이전 방문 기록에 기반한 맞춤 광고를 게재할
+                  수 있습니다. 이때 Google과 그 파트너가 이용자의 브라우저에 저장된 쿠키를 읽을 수
+                  있습니다.
+                </li>
+                <li>
+                  이용자는 <a href="https://adssettings.google.com/" target="_blank" rel="noopener"
+                    >Google 광고 설정</a
+                  >에서 맞춤 광고를 사용 중지할 수 있고,
+                  <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener"
+                    >aboutads.info</a
+                  >에서 제3자 광고 사업자의 맞춤 광고를 거부할 수 있습니다.
+                </li>
+                <li>
+                  브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다. 이 경우에도 광고는
+                  표시될 수 있으나, 이용자의 관심사와 무관한 광고가 표시됩니다.
+                </li>
+                <li>
+                  스튜디오는 광고를 결과 화면이나 조작부를 가리는 위치에 두지 않으며, 광고 시청을
+                  기능 이용의 조건으로 삼지 않습니다.
+                </li>
+              </ul>
+              <p>
+                Google의 광고 관련 데이터 처리에 대한 자세한 내용은
+                <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener"
+                  >Google의 파트너 사이트 정책</a
+                >에서 확인할 수 있습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p6">
+              <h2 id="p6"><span class="num">06</span>개인정보의 제3자 제공 및 처리위탁</h2>
+              <p>
+                스튜디오는 이용자의 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 다만
+                서비스 운영에 필요한 범위에서 아래와 같은 외부 서비스를 이용합니다.
+              </p>
+              <ul>
+                <li><strong>GitHub Pages</strong> — 정적 웹 페이지 호스팅</li>
+                <li><strong>Google AdSense</strong> — 승인 후 광고 게재 시에 한함</li>
+                <li>
+                  <strong>외부 링크</strong> — mbti.hancum.com, tools.hancum.com, github.com 등
+                  서비스 소개를 위해 연결된 사이트는 각 사이트의 개인정보처리방침이 적용됩니다.
+                </li>
+              </ul>
+              <p>
+                법령에 따라 수사기관이 적법한 절차로 요구하는 경우를 제외하고는 어떤 정보도
+                임의로 제공하지 않습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p7">
+              <h2 id="p7"><span class="num">07</span>보유 기간과 파기</h2>
+              <p>
+                이메일로 받은 문의 내용은 답변과 확인이 끝나면 지체 없이 삭제하는 것을 원칙으로
+                합니다. 다만 같은 문제가 반복되는지 확인해야 하는 경우에는 <strong>처리 목적을
+                달성할 때까지</strong> 보관한 뒤 파기하며, 이용자가 삭제를 요청하면 그 즉시
+                삭제합니다.
+              </p>
+              <p>
+                브라우저에 저장된 정보는 스튜디오가 보관하는 것이 아니므로, 이용자가 브라우저의
+                사이트 데이터를 지우는 방식으로 직접 삭제합니다. 전자적 파일 형태의 정보는 복구할
+                수 없는 방법으로 삭제합니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p8">
+              <h2 id="p8"><span class="num">08</span>이용자의 권리와 행사 방법</h2>
+              <p>
+                이용자는 언제든지 스튜디오가 보관 중인 자신의 정보에 대해 열람, 정정, 삭제, 처리
+                정지를 요구할 수 있습니다. 요청은
+                <a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a>으로 보내 주시면 본인
+                확인 후 지체 없이 처리하고 결과를 알려 드립니다.
+              </p>
+              <p>
+                문의 이메일을 보낸 기록 자체를 지우고 싶으시다면 같은 주소로 “삭제 요청”이라고
+                적어 보내 주세요. 해당 주소의 문의 기록을 찾아 삭제합니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p9">
+              <h2 id="p9"><span class="num">09</span>아동의 개인정보</h2>
+              <p>
+                서비스는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로
+                수집하지 않습니다. 아동이 문의 메일을 보낸 사실을 확인하게 되면 해당 기록을
+                삭제하고 보호자에게 알립니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p10">
+              <h2 id="p10"><span class="num">10</span>방침의 변경</h2>
+              <p>
+                이 방침의 내용이 바뀌면 변경 사항과 시행일을 이 페이지에 게시합니다. 이용자에게
+                불리한 변경(수집 항목 추가, 제3자 제공 등)이 있는 경우에는 시행일 이전에
+                hancum.com 첫 화면에서 알립니다.
+              </p>
+              <p>
+                이전 방침은 요청이 있을 때 이메일로 제공합니다. 현재 버전은 <strong>1.0</strong>,
+                시행일은 <strong>2026년 12월 6일</strong>입니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="p11">
+              <h2 id="p11"><span class="num">11</span>개인정보 보호책임자와 문의처</h2>
+              <p>
+                스튜디오는 1인 운영으로, 개인정보 관련 문의와 권리 행사를 아래 창구에서 직접
+                처리합니다.
+              </p>
+              <ul>
+                <li><strong>개인정보 보호책임자</strong> — 권기남 (한컴 스튜디오 운영자)</li>
+                <li>
+                  <strong>이메일</strong> —
+                  <a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a>
+                </li>
+                <li>
+                  <strong>GitHub</strong> —
+                  <a href="https://github.com/Kinam80" target="_blank" rel="noopener"
+                    >github.com/Kinam80</a
+                  >
+                </li>
+              </ul>
+              <p>
+                개인정보 침해에 대한 상담이 필요하면
+                <a href="https://privacy.kisa.or.kr/" target="_blank" rel="noopener"
+                  >개인정보침해신고센터</a
+                >(국번 없이 118) 또는
+                <a href="https://www.kopico.go.kr/" target="_blank" rel="noopener"
+                  >개인정보분쟁조정위원회</a
+                >에 도움을 요청할 수 있습니다.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/about/">소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/" aria-current="page">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            광고 미게재 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>
