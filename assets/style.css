@@ -817,6 +817,12 @@ button {
   color: var(--amber);
 }
 
+.chip-rose {
+  border-color: color-mix(in srgb, var(--rose) 26%, transparent);
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
 .float-card {
   position: absolute;
   display: flex;
@@ -877,7 +883,7 @@ button {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 20px);
 }
 
@@ -925,6 +931,10 @@ button {
   --card-accent: var(--brand);
 }
 
+.sc-4 {
+  --card-accent: var(--rose);
+}
+
 .sc-top {
   display: flex;
   align-items: center;
@@ -958,6 +968,10 @@ button {
 
 .sc-3 .sc-ico {
   background: var(--brand-soft);
+}
+
+.sc-4 .sc-ico {
+  background: var(--rose-soft);
 }
 
 .sc-num {
