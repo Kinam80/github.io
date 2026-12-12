@@ -887,6 +887,15 @@ button {
   gap: clamp(14px, 1.8vw, 20px);
 }
 
+/* 카드 수가 홀수일 때 마지막 카드를 가운데 한 장으로 */
+@media (min-width: 861px) {
+  .service-grid > .service-card:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 10px);
+  }
+}
+
 .service-card {
   position: relative;
   display: flex;
@@ -935,6 +944,10 @@ button {
   --card-accent: var(--rose);
 }
 
+.sc-5 {
+  --card-accent: var(--amber);
+}
+
 .sc-top {
   display: flex;
   align-items: center;
@@ -972,6 +985,10 @@ button {
 
 .sc-4 .sc-ico {
   background: var(--rose-soft);
+}
+
+.sc-5 .sc-ico {
+  background: var(--amber-soft);
 }
 
 .sc-num {

@@ -8,7 +8,7 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
 
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
-| `/` | `index.html` | 브랜드 소개, 운영 중인 서비스 3종, 제작 원칙, FAQ |
+| `/` | `index.html` | 브랜드 소개, 운영 중인 서비스 5종, 제작 원칙, FAQ |
 | `/about/` | `about/index.html` | 스튜디오 소개, 만드는 방식, 운영자 정보 |
 | `/privacy/` | `privacy/index.html` | 개인정보처리방침 (로컬 저장소·호스팅 기록·AdSense 쿠키 고지) |
 | `/contact/` | `contact/index.html` | 이메일 문의 창구 + GitHub 보조 안내 |
@@ -45,7 +45,7 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
   다크 모드는 `:root[data-theme="dark"]`에 모여 있습니다.
 - **공통 헤더·푸터**: 빌드 단계가 없어 각 HTML에 같은 마크업이 들어 있습니다. 네비게이션을
   바꾸면 5개 파일(`index.html`, `about/`, `privacy/`, `contact/`, `404.html`)을 함께 고칩니다.
-- **서비스 카드**: `index.html`의 `.service-card` 3개와 푸터의 서비스 링크를 같이 수정합니다.
+- **서비스 카드**: `index.html`의 `.service-card` 5개와 푸터의 서비스 링크를 같이 수정합니다.
 - **개인정보처리방침**: 내용이 바뀌면 `privacy/index.html`의 시행일·버전을 올립니다.
 - **사이트맵**: 페이지를 추가·삭제하면 `sitemap.xml`과 `robots.txt`의 Sitemap 경로를 확인합니다.
 
