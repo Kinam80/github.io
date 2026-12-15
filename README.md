@@ -53,6 +53,7 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
   포털에서 게임을 추가하면(게임 폴더 + `GAMES` 배열 항목, `status: 'live'`) 대문도 다음
   방문에 자동으로 늘어납니다. 읽기에 실패하면 `index.html`에 적힌 정적 8종 표기가 그대로
   남으므로, 게임이 많이 바뀌면 그 정적 표기(이름 목록·`8종`)만 가끔 손으로 맞춰 두면 됩니다.
+  `/about/`의 Play.hancum 소개 한 줄은 정적이므로 자동 연동 대상이 아닙니다.
 - **개인정보처리방침**: 내용이 바뀌면 `privacy/index.html`의 시행일·버전을 올립니다.
 - **사이트맵**: 페이지를 추가·삭제하면 `sitemap.xml`과 `robots.txt`의 Sitemap 경로를 확인합니다.
 
