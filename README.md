@@ -26,6 +26,7 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
 ├── assets/
 │   ├── style.css          # 디자인 토큰 + 전체 레이아웃 (라이트/다크)
 │   ├── site.js            # 테마 전환, 스크롤 리빌, 주소 복사 (의존성 없음)
+│   ├── play-games.js      # Play.hancum 게임 수·목록 자동 연동 (games.js 읽기)
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   ├── icon-192.png       # PWA 아이콘
@@ -46,6 +47,12 @@ HTML · CSS · 소량의 JavaScript만으로 동작하며, GitHub Pages(`main` �
 - **공통 헤더·푸터**: 빌드 단계가 없어 각 HTML에 같은 마크업이 들어 있습니다. 네비게이션을
   바꾸면 5개 파일(`index.html`, `about/`, `privacy/`, `contact/`, `404.html`)을 함께 고칩니다.
 - **서비스 카드**: `index.html`의 `.service-card` 5개와 푸터의 서비스 링크를 같이 수정합니다.
+- **05. Play.hancum 웹게임 카드**: 게임 개수는 손으로 고치지 않아도 됩니다.
+  `assets/play-games.js`가 페이지가 열릴 때 `https://play.hancum.com/games.js`를
+  `cache: "no-store"`로 읽어 배지(`8종 플레이 가능`)와 게임 이름 목록을 채웁니다.
+  포털에서 게임을 추가하면(게임 폴더 + `GAMES` 배열 항목, `status: 'live'`) 대문도 다음
+  방문에 자동으로 늘어납니다. 읽기에 실패하면 `index.html`에 적힌 정적 8종 표기가 그대로
+  남으므로, 게임이 많이 바뀌면 그 정적 표기(이름 목록·`8종`)만 가끔 손으로 맞춰 두면 됩니다.
 - **개인정보처리방침**: 내용이 바뀌면 `privacy/index.html`의 시행일·버전을 올립니다.
 - **사이트맵**: 페이지를 추가·삭제하면 `sitemap.xml`과 `robots.txt`의 Sitemap 경로를 확인합니다.
 

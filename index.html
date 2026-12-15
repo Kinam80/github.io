@@ -576,7 +576,7 @@
               </a>
             </article>
 
-            <article class="service-card sc-5 reveal" style="--reveal-delay: 320ms">
+            <article class="service-card sc-5 reveal" style="--reveal-delay: 320ms" data-play-card>
               <div class="sc-top">
                 <span class="sc-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
@@ -596,13 +596,25 @@
                 <span class="sc-title-sub">play.hancum.com</span>
               </h3>
               <p class="sc-desc">
-                숫자를 따라 한 땀씩 채우는 숫자 십자수와, 겹친 룬을 깨우는 판타지 퍼즐
-                룬브레이크. 설치도 가입도 없이 브라우저에서 바로 즐기고, 하던 곳은 조용히 기억해
-                둡니다.
+                숫자를 따라 한 땀씩 채우는 십자수부터 겹친 룬을 깨우는 퍼즐, 병에 섞인 색을
+                정리하는 물감 퍼즐까지. 설치도 가입도 없이 브라우저에서 바로 즐기고, 하던 곳은
+                조용히 기억해 둡니다.
+              </p>
+              <p class="sc-games">
+                <span class="sc-games-label">지금 열려 있는 게임</span>
+                <span class="sc-games-list" data-play-names
+                  >숫자 십자수 · 보석 십자수 · 룬브레이크 · 머지 킹덤 · 컬러 워터 소트 · 수박
+                  합치기 · 화살표 퍼즐 · <b class="sc-game-new">꼬인 실 풀기</b></span
+                >
               </p>
               <div class="sc-tags">
                 <span class="chip chip-teal">운영 중</span>
-                <span class="chip">게임 2종</span>
+                <span
+                  class="chip"
+                  data-play-count
+                  title="play.hancum.com 게임 목록에서 자동으로 읽은 숫자입니다."
+                  >8종 플레이 가능</span
+                >
                 <span class="chip">진행은 브라우저에만</span>
               </div>
               <a
@@ -1014,6 +1026,7 @@
       </div>
     </footer>
 
+    <script src="/assets/play-games.js?v=20261215a" defer></script>
     <script src="/assets/site.js" defer></script>
   </body>
 </html>

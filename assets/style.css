@@ -1049,6 +1049,33 @@ button {
   line-height: 1.66;
 }
 
+.sc-games {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.81rem;
+  line-height: 1.62;
+}
+
+.sc-games-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.sc-games-list {
+  display: block;
+  word-break: keep-all;
+}
+
+.sc-game-new {
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
 .sc-tags {
   display: flex;
   flex-wrap: wrap;
@@ -2120,6 +2147,11 @@ button {
 
   .sc-desc {
     margin-top: 10px;
+  }
+
+  .sc-games {
+    margin-top: 10px;
+    font-size: 0.78rem;
   }
 
   .sc-tags {
