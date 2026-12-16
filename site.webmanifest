@@ -1,7 +1,7 @@
 {
-  "name": "HANCUM · 한컴 스튜디오",
-  "short_name": "HANCUM",
-  "description": "일상과 투자를 더 가볍게 만드는 웹 도구 & 앱 스튜디오",
+  "name": "한컴 웹 놀이터 · HANCUM",
+  "short_name": "한컴",
+  "description": "무료 행동 MBTI · 생활 계산기 · 웹게임 · 오락실 한눈에",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/",
