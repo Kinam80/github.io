@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점 · HANCUM 가이드</title>
+    <meta name="description" content="입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/localstorage-web-tools.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/localstorage-web-tools.html" />
+    <meta property="og:title" content="서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점 · HANCUM 가이드" />
+    <meta property="og:description" content="입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="웹·만들기" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점 · HANCUM 가이드" />
+    <meta name="twitter:description" content="입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/localstorage-web-tools.html#article",
+      "headline": "서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점",
+      "description": "입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/localstorage-web-tools.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "웹·만들기",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점",
+          "item": "https://hancum.com/guides/localstorage-web-tools.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">localStorage와 서버 없는 보안</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 웹·만들기</p>
+          <h1>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</h1>
+          <p class="lead">계산기 하나 쓰려고 로그인하고 개인정보를 입력하는 시대에, “서버에 아무것도 저장하지 않는다”는 말은 가장 단순하면서도 강한 보안 설계입니다. 다만 localStorage도 만능은 아니어서, 무엇을 넣어도 되는지 구분하는 기준이 필요합니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">웹·만들기</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 12 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>많은 웹 도구는 입력한 값을 서버 데이터베이스에 저장합니다. 편리하지만, 서버가 해킹당하거나 설정이 잘못되면 저장된 정보가 그대로 노출될 수 있습니다. 반대로 <strong>서버에 아무것도 저장하지 않고</strong> 기기 안에서만 계산·저장하는 도구는 애초에 유출될 서버 데이터가 없습니다. 이 글에서는 <code>localStorage</code>가 무엇이고, 왜 보안에 유리하며, 어디까지 조심해야 하는지 정리합니다.</p>
+
+<h2 id="s1">1. localStorage란 무엇인가</h2>
+<p><code>localStorage</code>는 브라우저가 사이트마다 따로 제공하는 <strong>간단한 키-값 저장소</strong>입니다. 같은 사이트(같은 출처) 안에서만 읽을 수 있고, 브라우저를 닫아도 데이터가 남으며, 사용자가 브라우저 데이터를 지우면 함께 사라집니다. 저장 용량은 브라우저마다 다르지만 보통 수 MB 수준으로, 큰 파일을 보관하는 용도는 아닙니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>방식</th><th>어디에 있나</th><th>서버로 자동 전송</th><th>남는 기간</th></tr></thead>
+<tbody>
+<tr><td>서버 DB</td><td>운영자 서버</td><td>입력 시 전송</td><td>운영자가 정한 기간</td></tr>
+<tr><td>쿠키</td><td>브라우저</td><td>같은 사이트 요청마다 자동 전송</td><td>만료일까지</td></tr>
+<tr><td>localStorage</td><td>브라우저</td><td>전송하지 않음</td><td>사용자가 지울 때까지</td></tr>
+<tr><td>sessionStorage</td><td>브라우저(탭)</td><td>전송하지 않음</td><td>탭을 닫으면 삭제</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s2">2. 보안상 장점 네 가지</h2>
+<ol>
+<li><strong>서버 유출 위험이 없다</strong> — 입력값이 서버로 가지 않으면, 서버가 공격당해도 그 값은 애초에 없다. 개인정보를 최소한으로 모으는 것이 가장 확실한 보호입니다.</li>
+<li><strong>계정과 비밀번호가 필요 없다</strong> — 로그인 정보를 저장하지 않으니 비밀번호 재사용·유출 문제도 생기지 않습니다.</li>
+<li><strong>쿠키처럼 매 요청에 실려 나가지 않는다</strong> — 쿠키는 같은 사이트 요청마다 자동으로 서버에 보내지지만, localStorage는 스크립트가 직접 읽지 않는 한 네트워크로 나가지 않습니다.</li>
+<li><strong>기기 안에서 끝난다</strong> — 계산도 저장도 브라우저 안에서만 이뤄지므로, 비행기 모드처럼 오프라인에서도 동작합니다.</li>
+</ol>
+
+<h2 id="s3">3. 그래도 조심해야 할 것</h2>
+<p>localStorage가 “안전한 금고”는 아닙니다. 브라우저 안에 저장되는 만큼 아래 한계를 이해하고 써야 합니다.</p>
+<ul>
+<li><strong>같은 출처의 스크립트는 읽을 수 있다</strong> — 사이트에 악성 스크립트가 들어가면(XSS) 저장된 값을 읽을 수 있습니다. 그래서 주민등록번호, 비밀번호, 신용카드 번호 같은 민감 정보는 넣지 않습니다.</li>
+<li><strong>공용 기기에서는 남는다</strong> — PC방이나 가족과 함께 쓰는 기기에서는 브라우저를 닫아도 남아 있을 수 있습니다. 필요 없으면 브라우저 데이터를 지우세요.</li>
+<li><strong>비공개 창에서는 닫을 때 사라진다</strong> — 기록을 남기지 않으려는 목적에는 좋지만, 저장을 기대했다면 사라질 수 있습니다.</li>
+<li><strong>다른 기기와 동기화되지 않는다</strong> — 같은 계정의 브라우저 동기화와는 별개로, localStorage 값은 기기마다 따로입니다.</li>
+<li><strong>암호화되지 않는다</strong> — 저장 위치 자체가 암호화되어 있지는 않습니다.</li>
+</ul>
+
+<h2 id="s4">4. 그럼 무엇을 저장해도 되나</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>저장해도 좋은 것</th><th>저장하면 안 되는 것</th></tr></thead>
+<tbody>
+<tr><td>화면 테마(라이트·다크)</td><td>주민등록번호·여권번호</td></tr>
+<tr><td>게임 진행도와 완성한 도안</td><td>비밀번호·인증번호</td></tr>
+<tr><td>자주 쓰는 출퇴근 루트 설정</td><td>신용카드 번호·CVC</td></tr>
+<tr><td>최근 계산값 같은 편의 기록</td><td>건강·금융 계좌의 민감 정보</td></tr>
+</tbody>
+</table></div>
+<p><a href="https://hancum.com/privacy/" target="_blank" rel="noopener">hancum.com 개인정보처리방침</a>은 브라우저에 저장되는 항목을 따로 적어 두고 있습니다. “어떤 값을 저장하는지 문서에 밝히고, 민감한 정보는 아예 받지 않는다”는 원칙이 핵심입니다.</p>
+
+<h2 id="s5">5. 도구에서 실제로 쓰이는 방식</h2>
+<p><a href="https://tools.hancum.com/" target="_blank" rel="noopener">3초 생활 유틸리티</a>의 환율·글자 수·정산 계산기는 입력한 금액이나 글을 서버로 보내지 않고 브라우저 안에서만 계산합니다. 무료 웹게임 <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum</a>에서는 하던 곳을 기억해 두는 데 localStorage를 쓰고, <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 MBTI</a>는 테마 설정 같은 편의 정보만 기기 안에 남깁니다. 브라우저 데이터를 지우면 이 기록도 함께 사라집니다.</p>
+
+<h2 id="s6">6. 체크리스트</h2>
+<ul class="checklist">
+<li>이 도구에 입력한 값이 서버로 전송되는지 확인했다.</li>
+<li>민감한 개인정보는 어느 사이트에도 입력하지 않는다.</li>
+<li>공용 기기에서 쓰고 나면 브라우저 데이터를 지운다.</li>
+<li>저장이 필요 없는 계산은 비공개 창이나 그냥 계산만 하고 닫는다.</li>
+</ul>
+
+<h2 id="s7">7. 자주 묻는 질문</h2>
+<p><strong>Q. 브라우저 데이터를 지우면 계산 결과도 다 사라지나요?</strong> 대부분의 도구는 입력값 자체를 저장하지 않고 그 자리에서 계산만 하므로, 사라지는 것은 테마·최근 기록·게임 진행도 같은 편의 정보입니다. 계산 결과를 남기고 싶다면 결과 복사 버튼이나 화면 캡처를 이용하세요.</p>
+<p><strong>Q. 회사 PC처럼 여러 사람이 쓰는 컴퓨터에서는 어떻게 해야 하나요?</strong> 원칙적으로는 기기 안에 남는 항목만 저장되므로 유출 걱정이 적지만, 기록이 남기를 원하지 않는다면 브라우저의 비공개 창을 쓰거나 사용 후 사이트 데이터를 지우는 것이 좋습니다. 민감한 문서는 어차피 입력하지 않는 것이 가장 안전합니다.</p>
+<p><strong>Q. localStorage에 비밀번호를 저장해도 되나요?</strong> 안 됩니다. 사이트에 악성 스크립트가 들어가거나, 기기를 다른 사람이 쓰게 되면 그대로 노출될 수 있습니다. 비밀번호는 브라우저의 비밀번호 관리자처럼 따로 목적에 맞는 기능을 쓰는 것이 맞습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. localStorage란 무엇인가</a></li>
+                <li><a href="#s2">2. 보안상 장점 네 가지</a></li>
+                <li><a href="#s3">3. 그래도 조심해야 할 것</a></li>
+                <li><a href="#s4">4. 그럼 무엇을 저장해도 되나</a></li>
+                <li><a href="#s5">5. 도구에서 실제로 쓰이는 방식</a></li>
+                <li><a href="#s6">6. 체크리스트</a></li>
+                <li><a href="#s7">7. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://tools.hancum.com/" target="_blank" rel="noopener">
+                  <b>생활 3초 유틸리티</b>
+                  <span>입력한 값을 서버로 보내지 않고 브라우저 안에서만 계산하는 무료 생활 계산기 7종.</span>
+                  <em>tools.hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/privacy-policy-4checks.html">
+              <span class="g-cat">생활·지역</span>
+              <b>웹서비스 이용 전 확인해야 할 개인정보처리방침 핵심 4가지</b>
+              <span class="g-desc">웹서비스를 쓰기 전 개인정보처리방침에서 꼭 확인해야 할 네 가지 — 수집 항목, 제3자 제공·광고 쿠키, 보유 기간·파기, 이용자 권리와 문의처 — 를 쉽게 풀어 씁니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/instant-web-tool-philosophy.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</b>
+              <span class="g-desc">링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/percent-currency-mistakes.html">
+              <span class="g-cat">성향·생활 계산</span>
+              <b>환율·카드 수수료·할인율 퍼센트 계산에서 자주 틀리는 5가지</b>
+              <span class="g-desc">기준 환율과 카드 청구 금액의 차이, 해외결제 수수료 계산, 할인율 중첩, 증감률의 분모, 부가세 포함·별도 계산까지 생활 속 퍼센트 계산에서 자주 틀리는 다섯 가지를 정리합니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

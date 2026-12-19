@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙 · HANCUM 가이드</title>
+    <meta name="description" content="엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/one-hand-mobile-ui.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/one-hand-mobile-ui.html" />
+    <meta property="og:title" content="스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙 · HANCUM 가이드" />
+    <meta property="og:description" content="엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="웹·만들기" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙 · HANCUM 가이드" />
+    <meta name="twitter:description" content="엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/one-hand-mobile-ui.html#article",
+      "headline": "스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙",
+      "description": "엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/one-hand-mobile-ui.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "웹·만들기",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙",
+          "item": "https://hancum.com/guides/one-hand-mobile-ui.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">한 손 조작 웹 화면 5원칙</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 웹·만들기</p>
+          <h1>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</h1>
+          <p class="lead">스마트폰 웹 화면은 데스크톱을 줄여 만든 것이 아니라, 엄지 하나로 조작한다는 전제로 다시 설계해야 합니다. 버튼 위치와 크기, 입력 방식, 피드백만 바꿔도 사용감이 크게 달라집니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">웹·만들기</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 14 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>휴대폰을 한 손으로 들고 쓰는 사람은 대부분 <strong>엄지</strong>로 화면을 조작합니다. 그런데 웹 화면을 만들 때는 PC에서 보던 습관대로 위쪽에 메뉴를 몰고, 버튼을 작게 만들고, 입력칸을 여러 개 이어 붙이기 쉽습니다. 아래 다섯 원칙은 <a href="https://tools.hancum.com/" target="_blank" rel="noopener">3초 생활 유틸리티</a> 같은 한 손 도구를 설계할 때 기준으로 삼는 내용입니다.</p>
+
+<h2 id="s1">1. 주요 조작은 엄지가 닿는 아래쪽에 둔다</h2>
+<p>한 손으로 들었을 때 엄지가 편하게 닿는 영역은 <strong>화면 아래쪽과 오른쪽(또는 왼손잡이라면 왼쪽)</strong>입니다. 반대로 화면 맨 위는 손이 닿기 어려워 “보기 전용”에 가깝습니다. 그래서 자주 누르는 버튼·핵심 행동은 아래쪽이나 고정 하단 바에 두고, 로고와 제목은 위쪽에 둡니다. 맨 위에 주요 버튼을 두면 폰을 쥔 손을 바꾸거나 두 손을 써야 합니다.</p>
+
+<h2 id="s2">2. 터치 목표는 작게 만들어도 손가락만 하게 크게</h2>
+<p>버튼과 링크는 최소 <strong>44×44px</strong>(애플 가이드라인 기준) 이상, 구글 Material 기준으로는 48dp에 가깝게 잡습니다. 옆에 붙은 작은 버튼끼리는 최소 8px 정도 간격을 두어 잘못 누르지 않게 합니다. 글자 크기는 16px 안팎을 기본으로 하고, 특히 <strong>입력칸 글자를 16px 이상</strong>으로 두면 아이폰 사파리에서 입력할 때 화면이 자동으로 확대되는 것을 막을 수 있습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>요소</th><th>권장 최소 크기</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>버튼·아이콘</td><td>44×44px 이상</td><td>엄지로 정확히 누르기</td></tr>
+<tr><td>버튼 사이 간격</td><td>8px 이상</td><td>옆 버튼 오터치 방지</td></tr>
+<tr><td>본문 글자</td><td>16px 안팎</td><td>읽기 편하고 입력 확대 방지</td></tr>
+<tr><td>입력칸 글자</td><td>16px 이상</td><td>모바일 브라우저 자동 확대 방지</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s3">3. 입력과 단계를 줄인다</h2>
+<p>한 손으로 긴 글을 치는 일은 부담입니다. 입력은 <strong>꼭 필요한 칸만</strong> 남기고, 숫자만 받으면 숫자 키패드가 뜨도록 지정합니다. 선택지가 있으면 타이핑 대신 버튼으로 고르게 하고, 긴 설문은 한 화면에 하나씩 나눠 보여 줍니다. 계산기처럼 결과가 바로 필요한 도구는 <strong>첫 화면에서 입력과 결과가 동시에</strong> 보이도록 구성하는 것이 좋습니다.</p>
+
+<h2 id="s4">4. 손가락과 화면 여백에 가리지 않게</h2>
+<p>스마트폰 화면은 좁고, 아래쪽은 손가락과 시스템 바에 가릴 수 있습니다. 그래서 다음을 지킵니다.</p>
+<ul>
+<li><strong>가로 넘침을 막는다</strong> — 표나 긴 단어는 감싸거나 가로 스크롤 영역 안에 넣습니다.</li>
+<li><strong>고정 바는 안전 영역을 확보한다</strong> — 화면 아래 시스템 바 높이만큼 여백(<code>env(safe-area-inset-bottom)</code>)을 줍니다.</li>
+<li><strong>스크롤해야만 핵심이 보이지 않게</strong> — 첫 화면 안에 결과나 주요 버튼이 들어오도록 위쪽 콘텐츠를 줄입니다.</li>
+<li><strong>hover에 기대지 않는다</strong> — 마우스를 올려야 열리는 메뉴는 모바일에서 보이지 않으므로, 눌러서 열리게 만듭니다.</li>
+</ul>
+
+<h2 id="s5">5. 즉각 피드백과 되돌리기</h2>
+<p>한 손 조작은 누르는 속도가 빠르기 때문에, 눌렀을 때 <strong>바로 반응</strong>이 보여야 안심합니다. 버튼을 누르면 눌린 느낌(색·크기 변화), 복사 버튼을 누르면 “복사됨” 안내 같은 짧은 피드백을 줍니다. 잘못 눌렀을 때 되돌릴 수 있는 기능(되돌리기 버튼, 취소 버튼)을 두고, 실수로 바로 실행되는 작업은 확인 단계를 하나 둡니다. 로딩이 필요한 경우에도 “지금 무엇을 하고 있는지” 한 줄로 알려 줍니다.</p>
+
+<h2 id="s6">6. 한 손 설계 체크리스트</h2>
+<ul class="checklist">
+<li>주요 버튼이 화면 아래쪽 또는 고정 하단 바에 있다.</li>
+<li>모든 버튼과 링크가 44px 이상이고 간격이 충분하다.</li>
+<li>숫자 입력에는 숫자 키패드가 뜨고, 선택지는 버튼으로 고른다.</li>
+<li>가로 스크롤 없이 화면 너비에 맞고, 표는 스크롤 영역 안에 있다.</li>
+<li>눌렀을 때 즉시 반응하고, 되돌리기·취소가 가능하다.</li>
+<li>16px 이상 글자로 읽기 편하고, 입력칸 확대가 일어나지 않는다.</li>
+</ul>
+
+<h2 id="s7">7. 폼과 키보드 다루기</h2>
+<p>모바일에서 화면이 무너지는 가장 흔한 순간은 입력칸을 터치해 키보드가 올라올 때입니다. 키보드가 올라오면 화면 높이가 줄어들고, 아래쪽 버튼이 가려질 수 있습니다. 입력칸을 전부 한 화면에 몰아 넣기보다 <strong>항목을 묶어서 단계적으로 보여 주고</strong>, 중요한 버튼은 키보드 위에 닿는 위치인지 확인하세요.</p>
+<ul>
+<li><strong>입력 타입을 맞춘다</strong> — 금액·수량에는 <code>inputmode="numeric"</code>, 이메일에는 <code>inputmode="email"</code>을 쓰면 숫자·영문 키보드가 바로 뜨고 오타가 줄어듭니다.</li>
+<li><strong>자동 확대를 막는다</strong> — 입력칸 글자를 16px 이상으로 두어 아이폰에서 입력 시 화면이 확대되지 않게 합니다.</li>
+<li><strong>기본값을 채워 둔다</strong> — 자주 쓰는 단위(원, %, cm)를 미리 선택해 두면 한 번 덜 누릅니다.</li>
+<li><strong>오류는 칸 옆에 짧게</strong> — “숫자만 입력해 주세요”처럼 바로 아래에 한 줄로 알려 주고, 입력한 값은 지우지 않습니다.</li>
+</ul>
+
+<h2 id="s8">8. 자주 묻는 질문</h2>
+<p><strong>Q. 버튼을 44px로 만들면 화면이 너무 좁아지지 않나요?</strong> 버튼 안의 여백을 줄이고 글자를 16px 안팎으로 맞추면 44px 안에도 충분히 들어갑니다. 작은 아이콘 버튼을 여러 개 나란히 두기보다, 자주 쓰는 버튼 두세 개만 크게 두는 편이 한 손 조작에 유리합니다.</p>
+<p><strong>Q. 왼손잡이 사용자도 있나요?</strong> 있으니 주요 버튼을 한쪽에만 치우쳐 두지 않는 것이 좋습니다. 하단 바를 전체 너비로 두거나, 가운데 정렬하면 왼손·오른손 모두 닿기 쉽습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 주요 조작은 엄지가 닿는 아래쪽에 둔다</a></li>
+                <li><a href="#s2">2. 터치 목표는 작게 만들어도 손가락만 하게 크게</a></li>
+                <li><a href="#s3">3. 입력과 단계를 줄인다</a></li>
+                <li><a href="#s4">4. 손가락과 화면 여백에 가리지 않게</a></li>
+                <li><a href="#s5">5. 즉각 피드백과 되돌리기</a></li>
+                <li><a href="#s6">6. 한 손 설계 체크리스트</a></li>
+                <li><a href="#s7">7. 폼과 키보드 다루기</a></li>
+                <li><a href="#s8">8. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://tools.hancum.com/" target="_blank" rel="noopener">
+                  <b>생활 3초 유틸리티</b>
+                  <span>휴대폰에서 한 손으로 3초 만에 끝내는 계산기·환율·단위·정산·글자 수 도구 모음.</span>
+                  <em>tools.hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/nonogram-logic.html">
+              <span class="g-cat">게임·놀이</span>
+              <b>숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리</b>
+              <span class="g-desc">숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/localstorage-web-tools.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</b>
+              <span class="g-desc">입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/instant-web-tool-philosophy.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</b>
+              <span class="g-desc">링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

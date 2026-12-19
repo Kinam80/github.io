@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략 · HANCUM 가이드</title>
+    <meta name="description" content="병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/water-sort-strategy.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/water-sort-strategy.html" />
+    <meta property="og:title" content="컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략 · HANCUM 가이드" />
+    <meta property="og:description" content="병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="게임·놀이" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략 · HANCUM 가이드" />
+    <meta name="twitter:description" content="병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/water-sort-strategy.html#article",
+      "headline": "컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략",
+      "description": "병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/water-sort-strategy.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "게임·놀이",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략",
+          "item": "https://hancum.com/guides/water-sort-strategy.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">컬러 워터 소트·퍼즐 전략</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 게임·놀이</p>
+          <h1>컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략</h1>
+          <p class="lead">물감 정리 퍼즐은 “같은 색으로 붓는다”는 규칙 하나뿐인데도 후반에는 손이 멈춥니다. 빈 병을 어떻게 남겨 두느냐가 판을 계속 굴리는 핵심입니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">게임·놀이</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 8 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p><a href="https://play.hancum.com/" target="_blank" rel="noopener">컬러 워터 소트</a>는 병마다 섞여 있는 열세 가지 물감을 같은 색끼리 모아 정리하는 퍼즐입니다. 병을 누르면 맨 위 색이 같은 색 병이나 빈 병으로 부어지고, 한 병이 가득 차면 코르크로 봉인됩니다. 3색에서 13색까지 300스테이지가 모두 풀 수 있는 판으로 구성되어 있어, 막혔다면 규칙을 어긴 것이 아니라 <strong>순서를 잘못 골랐다</strong>는 뜻입니다.</p>
+
+<h2 id="s1">1. 기본 규칙 세 줄</h2>
+<ul>
+<li>병을 누르면 맨 위 색이 <strong>같은 색이 놓인 병</strong> 또는 <strong>빈 병</strong>으로만 부어집니다.</li>
+<li>한 병이 그 색으로 가득 차면 코르크가 닫혀 다시 건드릴 수 없습니다.</li>
+<li>빈 병이 없고 같은 색을 받을 병도 없으면 더 이상 붓지 못합니다.</li>
+</ul>
+<p>여기서 중요한 점은 “붓기 한 번”이 아니라 <strong>“연속으로 붓기”</strong>를 세는 것입니다. 한 번 붓고 나면 원래 병의 맨 위 색이 바뀌어 다음 붓기가 가능해지는 경우가 많습니다. 한 수의 결과로 <strong>두세 수가 연달아 풀리는지</strong> 먼저 보는 습관이 판을 살립니다.</p>
+
+<h2 id="s2">2. 전략 1 — 완성할 색 하나를 먼저 정한다</h2>
+<p>가장 먼저 할 일은 <strong>이미 한 병에 가장 많이 모인 색</strong>을 찾는 것입니다. 그 색을 완성해 코르크로 봉인하면 병 하나가 정리되면서 그 병에 있던 다른 색들이 아래에서 위로 드러납니다. 반대로 병마다 하나씩 조금씩 모으면 어느 색도 완성되지 않고 빈 병만 사라집니다.</p>
+
+<h2 id="s3">3. 전략 2 — 빈 병은 ‘작업대’로 남겨 둔다</h2>
+<p>빈 병은 단순한 여유가 아니라 <strong>임시 작업대</strong>입니다. 빈 병이 하나도 없으면 서로 다른 색을 잠시 옮겨 둘 곳이 없어 바로 막힙니다. 그래서 색을 모을 때는 <strong>빈 병을 최소 하나 이상 남겨 두는</strong> 것을 목표로 하고, 빈 병이 하나뿐이라면 그 병을 한 번에 여러 색으로 나누지 말고 한 가지 색만 잠깐 옮겨 두는 데 쓰세요.</p>
+
+<h2 id="s4">4. 전략 3 — 봉인 전에 아래층을 확인한다</h2>
+<p>한 병을 완성하기 직전에는 <strong>그 병에 다른 색이 섞여 있지 않은지</strong> 확인합니다. 병이 가득 차서 코르크가 닫히면 그 병은 더 이상 다른 색의 임시 보관소가 될 수 없습니다. 특히 13색처럼 색이 많은 후반 스테이지에서는 “한 색을 빨리 봉인하는 것”보다 “빈 병을 확보한 뒤 봉인하는 것”이 중요합니다.</p>
+
+<h2 id="s5">5. 전략 4 — 막힌 병의 숨은 색을 추적한다</h2>
+<p>병에서 색이 보이지 않을 때는 그 병을 <strong>비워야 할 병</strong>으로 따로 표시해 둡니다. 위에 놓인 색을 다른 곳으로 옮겼을 때 아래에서 어떤 색이 나올지 예상하고, 그 색을 받을 병을 먼저 준비해 두면 연속 붓기가 이어집니다. 순서가 꼬여 막혔다면 <strong>되돌리기(↺)</strong>로 최근 수를 취소하거나, 처음부터 다시 시작하는 것이 오래 고민하는 것보다 빠를 때가 많습니다.</p>
+
+<h2 id="s6">6. 블록 퍼즐에서도 통하는 공통 원칙</h2>
+<p>Play.hancum에는 컬러 워터 소트 말고도 화살표 퍼즐, 주차장 탈출, 꼬인 실 풀기, 나사 풀기, 수박 합치기처럼 “막힌 것을 빼내거나 합치는” 퍼즐이 많습니다. 게임이 달라도 전략의 뼈대는 같습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>원칙</th><th>컬러 워터 소트</th><th>화살표·주차장·나사 풀기</th></tr></thead>
+<tbody>
+<tr><td>열린 것부터</td><td>같은 색 받을 병이 있는 것부터 붓기</td><td>앞이 막히지 않은 화살표·차·나사부터 빼기</td></tr>
+<tr><td>공간 남기기</td><td>빈 병 하나는 작업대로 남기기</td><td>임시 구멍·빈 칸을 마지막에 쓰지 않기</td></tr>
+<tr><td>한 수가 다음 수를 만든다</td><td>연속으로 붓는 경로 먼저 찾기</td><td>하나를 빼면 드러나는 아래층 길 확인</td></tr>
+<tr><td>되돌리기</td><td>잘못 부었으면 되돌리기</td><td>한 수 취소 또는 처음부터</td></tr>
+</tbody>
+</table></div>
+<p>수박 합치기처럼 블록을 합치는 퍼즐은 반대로 <strong>큰 과일을 가운데에 놓고</strong> 작은 블록을 옆에 모아 두는 것이 좋습니다. 한 번에 많은 줄을 지우는 자리를 만들면 다음 수를 놓을 공간이 넓어집니다.</p>
+
+<h2 id="s7">7. 막혔을 때 30초 점검표</h2>
+<ul class="checklist">
+<li>같은 색을 받을 병이 있는데도 빈 병에 먼저 붓지 않았는지 확인한다.</li>
+<li>빈 병이 하나뿐인데 두 색을 섞어 쓰지 않았는지 확인한다.</li>
+<li>봉인 직전 병에 다른 색이 숨어 있지 않은지 확인한다.</li>
+<li>되돌리기로 2~3수 전으로 돌아가 다른 순서를 시도한다.</li>
+<li>그래도 막히면 처음부터 다시, 단 “빈 병 확보”를 먼저 목표로 둔다.</li>
+</ul>
+
+<h2 id="s8">8. 후반 스테이지(10색 이상)에서 달라지는 점</h2>
+<p>3색·4색 초반에는 병 수보다 색 수가 적어 아무렇게나 부어도 길이 열립니다. 하지만 10색을 넘어가면 병마다 색이 여러 층으로 쌓이고, 빈 병은 두세 개뿐인데 그마저도 금방 채워집니다. 이 구간에서는 <strong>“이 색을 완성하려면 어떤 층을 먼저 걷어 내야 하는가”</strong>를 거꾸로 생각하는 것이 빠릅니다.</p>
+<ul>
+<li>위에 덮인 색 중에서 <strong>다른 병에도 이미 맨 위에 올라와 있는 색</strong>을 먼저 옮깁니다. 옮길 곳이 두 곳 이상이면 연속 붓기가 이어질 가능성이 큽니다.</li>
+<li>병마다 색이 한두 겹만 남았다면 그 병은 <strong>곧 빈 병이 될 후보</strong>입니다. 한 색을 다른 병에 다 쏟아붓는 데 써서 빈 병을 확보하세요.</li>
+<li>빈 병이 하나도 없다면 잘못 붓고 있는 신호입니다. 이때는 억지로 풀지 말고 되돌리기나 다시 시작으로 <strong>빈 병을 남기는 순서</strong>를 다시 짭니다.</li>
+<li>같은 색을 두 병에 나눠 담은 상태라면, 한쪽을 완성해 봉인하기 전에 다른 쪽에 숨은 색을 확인하세요.</li>
+</ul>
+<p>색이 많아질수록 <strong>한 번에 두세 겹을 걷어 내는 수</strong>가 나오는지 보는 것이 중요합니다. 300스테이지 모두 풀 수 있는 판이므로, 막혔을 때는 “이 판은 나쁘다”고 넘기기보다 순서를 바꿔 다시 시도하는 편이 훨씬 빠릅니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 기본 규칙 세 줄</a></li>
+                <li><a href="#s2">2. 전략 1 — 완성할 색 하나를 먼저 정한다</a></li>
+                <li><a href="#s3">3. 전략 2 — 빈 병은 ‘작업대’로 남겨 둔다</a></li>
+                <li><a href="#s4">4. 전략 3 — 봉인 전에 아래층을 확인한다</a></li>
+                <li><a href="#s5">5. 전략 4 — 막힌 병의 숨은 색을 추적한다</a></li>
+                <li><a href="#s6">6. 블록 퍼즐에서도 통하는 공통 원칙</a></li>
+                <li><a href="#s7">7. 막혔을 때 30초 점검표</a></li>
+                <li><a href="#s8">8. 후반 스테이지(10색 이상)에서 달라지는 점</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://play.hancum.com/" target="_blank" rel="noopener">
+                  <b>Play.hancum — 컬러 워터 소트</b>
+                  <span>3색부터 13색까지, 모두 풀 수 있는 300 스테이지. 병을 눌러 붓고 한 병이 차면 코르크로 봉인됩니다.</span>
+                  <em>play.hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/nonogram-logic.html">
+              <span class="g-cat">게임·놀이</span>
+              <b>숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리</b>
+              <span class="g-desc">숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/matgo-score.html">
+              <span class="g-cat">게임·놀이</span>
+              <b>맞고(고스톱) 족보·점수 계산·고/스톱 배수 완벽 정리</b>
+              <span class="g-desc">2인 맞고의 기본 규칙부터 광·열끗·고도리·띠·피 족보 점수, 고/스톱과 3고·4고·5고 배수, 피박·광박·고박·멍박·흔들기 배수 계산 예시까지 표로 정리한 입문 가이드입니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/one-hand-mobile-ui.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</b>
+              <span class="g-desc">엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

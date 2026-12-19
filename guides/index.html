@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>가이드 허브 — 맞고·MBTI·생활 계산·웹 도구 읽을거리 15편 · HANCUM</title>
+    <meta name="description" content="맞고 족보·점수 계산, 행동 MBTI 성향 코드, 더치페이·퍼센트·글자 수 계산, 이력서·자소서, 십자수·워터 소트 공략, 부산 1호선 출퇴근, localStorage와 한 손 웹 화면 설계까지 — 한컴 스튜디오가 직접 정리한 무료 가이드 15편을 주제별로 모았습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/" />
+    <meta property="og:title" content="가이드 허브 — 읽을거리 15편 · HANCUM" />
+    <meta property="og:description" content="맞고 족보·점수 계산, 행동 MBTI 성향 코드, 더치페이·퍼센트·글자 수 계산, 이력서·자소서, 십자수·워터 소트 공략, 부산 1호선 출퇴근, localStorage와 한 손 웹 화면 설계까지 — 한컴 스튜디오가 직접 정리한 무료 가이드 15편을 주제별로 모았습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="HANCUM 가이드 허브 — 읽을거리 15편" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="가이드 허브 — 읽을거리 15편 · HANCUM" />
+    <meta name="twitter:description" content="맞고 족보·점수 계산, 행동 MBTI 성향 코드, 더치페이·퍼센트·글자 수 계산, 이력서·자소서, 십자수·워터 소트 공략, 부산 1호선 출퇴근, localStorage와 한 손 웹 화면 설계까지 — 한컴 스튜디오가 직접 정리한 무료 가이드 15편을 주제별로 모았습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://hancum.com/guides/#collection",
+      "url": "https://hancum.com/guides/",
+      "name": "가이드 허브 — 맞고·MBTI·생활 계산·웹 도구 읽을거리 15편 · HANCUM",
+      "description": "맞고 족보·점수 계산, 행동 MBTI 성향 코드, 더치페이·퍼센트·글자 수 계산, 이력서·자소서, 십자수·워터 소트 공략, 부산 1호선 출퇴근, localStorage와 한 손 웹 화면 설계까지 — 한컴 스튜디오가 직접 정리한 무료 가이드 15편을 주제별로 모았습니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://hancum.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://hancum.com/guides/#breadcrumb"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 15,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://hancum.com/guides/matgo-score.html",
+            "name": "맞고(고스톱) 족보·점수 계산·고/스톱 배수 완벽 정리"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://hancum.com/guides/nonogram-logic.html",
+            "name": "숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://hancum.com/guides/water-sort-strategy.html",
+            "name": "컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://hancum.com/guides/behavior-mbti-codes.html",
+            "name": "행동 기반 MBTI 16유형과 LG·UT·ST·AN 성향 코드 읽는 법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://hancum.com/guides/dutch-pay-settle.html",
+            "name": "모임 더치페이·정산 깔끔하게 끝내는 계산 기준과 10원 단위 팁"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://hancum.com/guides/percent-currency-mistakes.html",
+            "name": "환율·카드 수수료·할인율 퍼센트 계산에서 자주 틀리는 5가지"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://hancum.com/guides/char-byte-count.html",
+            "name": "자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://hancum.com/guides/resume-ai-draft.html",
+            "name": "이력서·자기소개서 핵심 구조 잡기와 AI 초안 다듬기 5원칙"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://hancum.com/guides/webdrama-cut-principles.html",
+            "name": "1분 웹드라마·플립북 애니메이션을 가볍게 만드는 컷 연출 원리"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://hancum.com/guides/ai-music-mastering.html",
+            "name": "AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://hancum.com/guides/busan-line1-commute.html",
+            "name": "부산 원도심·도시철도 1호선 출퇴근 동선과 환승 시간 줄이는 팁"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://hancum.com/guides/privacy-policy-4checks.html",
+            "name": "웹서비스 이용 전 확인해야 할 개인정보처리방침 핵심 4가지"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://hancum.com/guides/localstorage-web-tools.html",
+            "name": "서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://hancum.com/guides/one-hand-mobile-ui.html",
+            "name": "스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://hancum.com/guides/instant-web-tool-philosophy.html",
+            "name": "로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hancum.com/guides/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">가이드</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDES · 한컴 읽을거리</p>
+          <h1>직접 써 보고 정리한<br />15편의 가이드</h1>
+          <p class="lead">맞고 점수 계산부터 행동 MBTI 성향 코드, 생활 계산의 기준, 웹 도구 만들기까지. 직접 서비스에 적용하고 확인한 내용을 주제별 15편으로 정리했습니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">15편</span>
+            <span class="chip">게임·계산·글쓰기·생활·웹</span>
+            <span class="chip">무료 · 로그인 없음</span>
+            <span class="chip">2026년 12월 20일</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="prose guide-hub-intro">
+            <p>
+              한컴 웹 놀이터의 서비스는 작은 도구 하나를 3초 안에 끝내는 데 초점을 맞추고
+              있습니다. 그렇다면 왜 이런 긴 글을 쓰는 걸까요? 도구를 쓰기 전에 알아 두면 좋은
+              기준과, 게임 규칙·성향 코드·계산 공식에는 설명이 필요하기 때문입니다. 이 허브에서는
+              모든 가이드를 주제별로 모아 두었으니, 궁금한 주제를 골라 바로 읽어 보세요.
+            </p>
+            <p>
+              모든 글은 실제 서비스 화면과 공개된 기준을 바탕으로 작성했으며, 없는 실적이나
+              지어낸 후기를 쓰지 않습니다. 각 글 아래에는 함께 보면 좋은 다른 가이드와 직접 써 볼
+              수 있는 한컴 서비스 링크가 연결되어 있습니다.
+            </p>
+          </div>
+
+      <section class="guide-group" aria-labelledby="cat-0">
+        <div class="guide-group-head">
+          <h2 id="cat-0">게임·놀이</h2>
+          <span class="guide-group-count">3편</span>
+        </div>
+        <p class="guide-group-desc">맞고 점수 계산과 퍼즐 공략 — 규칙을 이해하면 판이 쉬워집니다.</p>
+        <div class="guide-hub-grid">
+          <a class="guide-card" href="/guides/matgo-score.html">
+            <span class="g-cat">게임·놀이</span>
+            <b>맞고(고스톱) 족보·점수 계산·고/스톱 배수 완벽 정리</b>
+            <span class="g-desc">2인 맞고의 기본 규칙부터 광·열끗·고도리·띠·피 족보 점수, 고/스톱과 3고·4고·5고 배수, 피박·광박·고박·멍박·흔들기 배수 계산 예시까지 표로 정리한 입문 가이드입니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/nonogram-logic.html">
+            <span class="g-cat">게임·놀이</span>
+            <b>숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리</b>
+            <span class="g-desc">숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/water-sort-strategy.html">
+            <span class="g-cat">게임·놀이</span>
+            <b>컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략</b>
+            <span class="g-desc">병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="guide-group" aria-labelledby="cat-1">
+        <div class="guide-group-head">
+          <h2 id="cat-1">성향·생활 계산</h2>
+          <span class="guide-group-count">4편</span>
+        </div>
+        <p class="guide-group-desc">행동 MBTI 성향 코드, 더치페이·퍼센트·글자 수 계산의 기준.</p>
+        <div class="guide-hub-grid">
+          <a class="guide-card" href="/guides/behavior-mbti-codes.html">
+            <span class="g-cat">성향·생활 계산</span>
+            <b>행동 기반 MBTI 16유형과 LG·UT·ST·AN 성향 코드 읽는 법</b>
+            <span class="g-desc">설문 대신 상황 선택으로 읽는 행동 MBTI의 4축(E/I·S/N·T/F·J/P), 16유형 별칭, 그리고 LG·UT·ST·AN 네 가지 행동 코드의 의미와 1~5단계 강도를 차분히 해설합니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/dutch-pay-settle.html">
+            <span class="g-cat">성향·생활 계산</span>
+            <b>모임 더치페이·정산 깔끔하게 끝내는 계산 기준과 10원 단위 팁</b>
+            <span class="g-desc">모임 총액을 인원수로 나눌 때 10원·100원·1,000원 단위로 정리하는 방법, 나머지를 누가 부담할지 정하는 기준, 카카오톡 정산 문구 예시와 퍼센트 계산 활용법을 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/percent-currency-mistakes.html">
+            <span class="g-cat">성향·생활 계산</span>
+            <b>환율·카드 수수료·할인율 퍼센트 계산에서 자주 틀리는 5가지</b>
+            <span class="g-desc">기준 환율과 카드 청구 금액의 차이, 해외결제 수수료 계산, 할인율 중첩, 증감률의 분모, 부가세 포함·별도 계산까지 생활 속 퍼센트 계산에서 자주 틀리는 다섯 가지를 정리합니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/char-byte-count.html">
+            <span class="g-cat">성향·생활 계산</span>
+            <b>자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리</b>
+            <span class="g-desc">공백 포함·제외 글자 수, UTF-8과 EUC-KR(CP949) 바이트 차이, 자소서·이력서·문자 메시지의 글자 제한을 실제 예시로 비교해 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="guide-group" aria-labelledby="cat-2">
+        <div class="guide-group-head">
+          <h2 id="cat-2">글쓰기·콘텐츠</h2>
+          <span class="guide-group-count">3편</span>
+        </div>
+        <p class="guide-group-desc">이력서·자소서, 1분 영상 컷 연출, AI 음원 마스터링 실전 정리.</p>
+        <div class="guide-hub-grid">
+          <a class="guide-card" href="/guides/resume-ai-draft.html">
+            <span class="g-cat">글쓰기·콘텐츠</span>
+            <b>이력서·자기소개서 핵심 구조 잡기와 AI 초안 다듬기 5원칙</b>
+            <span class="g-desc">이력서와 자기소개서의 핵심 구조(STAR 경험 정리), 성과를 숫자로 쓰는 법, AI 초안을 안전하게 다듬는 5가지 원칙과 면접 질문 활용법을 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/webdrama-cut-principles.html">
+            <span class="g-cat">글쓰기·콘텐츠</span>
+            <b>1분 웹드라마·플립북 애니메이션을 가볍게 만드는 컷 연출 원리</b>
+            <span class="g-desc">1분 쇼츠형 웹드라마와 플립북 애니메이션을 적은 컷으로 완성도 있게 만드는 컷 연출 원리 — 한 컷 한 메시지, 넓게에서 가까이, 시선과 여백, 리듬, 자막·소리 분담 — 를 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/ai-music-mastering.html">
+            <span class="g-cat">글쓰기·콘텐츠</span>
+            <b>AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해</b>
+            <span class="g-desc">음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="guide-group" aria-labelledby="cat-3">
+        <div class="guide-group-head">
+          <h2 id="cat-3">생활·지역</h2>
+          <span class="guide-group-count">2편</span>
+        </div>
+        <p class="guide-group-desc">부산 출퇴근 동선과 개인정보처리방침 읽는 법.</p>
+        <div class="guide-hub-grid">
+          <a class="guide-card" href="/guides/busan-line1-commute.html">
+            <span class="g-cat">생활·지역</span>
+            <b>부산 원도심·도시철도 1호선 출퇴근 동선과 환승 시간 줄이는 팁</b>
+            <span class="g-desc">영도구청 88-1번 버스에서 중앙동 하차, 1호선 중앙역, 서면 2호선 환승, 양산역까지 이어지는 부산 원도심 출퇴근 동선과 환승 시간을 줄이는 팁을 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/privacy-policy-4checks.html">
+            <span class="g-cat">생활·지역</span>
+            <b>웹서비스 이용 전 확인해야 할 개인정보처리방침 핵심 4가지</b>
+            <span class="g-desc">웹서비스를 쓰기 전 개인정보처리방침에서 꼭 확인해야 할 네 가지 — 수집 항목, 제3자 제공·광고 쿠키, 보유 기간·파기, 이용자 권리와 문의처 — 를 쉽게 풀어 씁니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="guide-group" aria-labelledby="cat-4">
+        <div class="guide-group-head">
+          <h2 id="cat-4">웹·만들기</h2>
+          <span class="guide-group-count">3편</span>
+        </div>
+        <p class="guide-group-desc">localStorage 보안, 한 손 모바일 화면, 무료 웹 도구 개발 철학.</p>
+        <div class="guide-hub-grid">
+          <a class="guide-card" href="/guides/localstorage-web-tools.html">
+            <span class="g-cat">웹·만들기</span>
+            <b>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</b>
+            <span class="g-desc">입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/one-hand-mobile-ui.html">
+            <span class="g-cat">웹·만들기</span>
+            <b>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</b>
+            <span class="g-desc">엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="/guides/instant-web-tool-philosophy.html">
+            <span class="g-cat">웹·만들기</span>
+            <b>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</b>
+            <span class="g-desc">링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.</span>
+            <span class="g-more">읽어 보기 →</span>
+          </a>
+        </div>
+      </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리 · HANCUM 가이드</title>
+    <meta name="description" content="공백 포함·제외 글자 수, UTF-8과 EUC-KR(CP949) 바이트 차이, 자소서·이력서·문자 메시지의 글자 제한을 실제 예시로 비교해 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/char-byte-count.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/char-byte-count.html" />
+    <meta property="og:title" content="자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리 · HANCUM 가이드" />
+    <meta property="og:description" content="공백 포함·제외 글자 수, UTF-8과 EUC-KR(CP949) 바이트 차이, 자소서·이력서·문자 메시지의 글자 제한을 실제 예시로 비교해 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="성향·생활 계산" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리 · HANCUM 가이드" />
+    <meta name="twitter:description" content="공백 포함·제외 글자 수, UTF-8과 EUC-KR(CP949) 바이트 차이, 자소서·이력서·문자 메시지의 글자 제한을 실제 예시로 비교해 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/char-byte-count.html#article",
+      "headline": "자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리",
+      "description": "공백 포함·제외 글자 수, UTF-8과 EUC-KR(CP949) 바이트 차이, 자소서·이력서·문자 메시지의 글자 제한을 실제 예시로 비교해 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/char-byte-count.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "성향·생활 계산",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리",
+          "item": "https://hancum.com/guides/char-byte-count.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">글자 수·바이트 계산</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 성향·생활 계산</p>
+          <h1>자소서·이력서·문자 글자 수와 바이트(Byte) 계산 차이 정리</h1>
+          <p class="lead">“1,000자 이내”와 “1,000바이트 이내”는 전혀 다른 제한입니다. 같은 글도 세는 기준에 따라 글자 수가 달라지고, 한글은 인코딩 방식에 따라 바이트 수가 두 배 가까이 차이 납니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">성향·생활 계산</span>
+            <span class="chip">약 6분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 5 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>자기소개서 입력창에 “1,000자 이내”라고 적혀 있는데, 회사 지원 양식에는 “1,000바이트 이하”라고 적혀 있는 경우가 있습니다. 두 문장은 비슷해 보이지만 한글 기준으로는 <strong>글자 수와 바이트 수가 약 3배까지</strong> 차이 납니다. 지원 전에 어떤 기준을 쓰는지 먼저 확인하는 것이 안전합니다.</p>
+
+<h2 id="s1">1. 글자 수는 ‘무엇을 세는가’에 따라 달라진다</h2>
+<p>가장 기본이 되는 기준은 <strong>공백 포함 글자 수</strong>입니다. 띄어쓰기와 줄바꿈까지 모두 한 글자로 셉니다. 반대로 <strong>공백 제외 글자 수</strong>는 띄어쓰기와 줄바꿈을 빼고 실제 글자만 셉니다. 여기에 줄 수(엔터로 나뉜 줄)와 문단 수(빈 줄로 나뉜 덩어리)를 함께 확인하면 문서 형태를 파악하기 좋습니다.</p>
+<ul>
+<li>공백 포함 — 띄어쓰기, 줄바꿈 포함</li>
+<li>공백 제외 — 띄어쓰기, 줄바꿈 제외</li>
+<li>줄 수 — 줄바꿈으로 구분되는 줄의 수</li>
+<li>문단 수 — 빈 줄로 구분되는 문단의 수</li>
+</ul>
+
+<h2 id="s2">2. 바이트는 인코딩에 따라 달라진다</h2>
+<p>바이트(Byte)는 컴퓨터가 글자를 저장하는 최소 단위입니다. 한글은 <strong>어떤 인코딩을 쓰느냐</strong>에 따라 바이트 수가 달라집니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>글자 종류</th><th>UTF-8</th><th>EUC-KR(CP949)</th></tr></thead>
+<tbody>
+<tr><td>한글 1자</td><td>3바이트</td><td>2바이트</td></tr>
+<tr><td>영문·숫자·공백·줄바꿈 1자</td><td>1바이트</td><td>1바이트</td></tr>
+<tr><td>이모지 1자</td><td>4바이트</td><td>표현이 제한될 수 있음</td></tr>
+</tbody>
+</table></div>
+<p>요즘 웹·앱은 대부분 UTF-8을 쓰지만, 오래된 기업 지원 양식이나 문자 메시지 기준은 EUC-KR(CP949) 바이트를 쓰는 경우가 많습니다. 그래서 같은 글이라도 <strong>UTF-8과 EUC-KR의 바이트 수가 서로 다르게</strong> 나옵니다.</p>
+
+<h2 id="s3">3. 실제 예시로 비교해 보기</h2>
+<p>“안녕하세요”와 “반가워요”를 빈 줄로 띄워 넣었다고 해 보겠습니다. 이때 결과는 다음과 같습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>기준</th><th>값</th><th>계산</th></tr></thead>
+<tbody>
+<tr><td>공백 제외 글자 수</td><td>9자</td><td>안녕하세요(5) + 반가워요(4)</td></tr>
+<tr><td>공백 포함 글자 수</td><td>11자</td><td>9자 + 줄바꿈 2개</td></tr>
+<tr><td>UTF-8 바이트</td><td>29바이트</td><td>한글 9자 × 3 + 줄바꿈 2 × 1</td></tr>
+<tr><td>EUC-KR 바이트</td><td>20바이트</td><td>한글 9자 × 2 + 줄바꿈 2 × 1</td></tr>
+<tr><td>줄 · 문단 수</td><td>3줄 · 2문단</td><td>빈 줄 하나로 두 문단</td></tr>
+</tbody>
+</table></div>
+<p>같은 내용인데 UTF-8은 29바이트, EUC-KR은 20바이트입니다. <strong>공백과 줄바꿈도 바이트에 포함</strong>된다는 점도 기억해 두세요. 긴 자기소개서라면 줄바꿈만 수십 개라도 무시할 수 없습니다.</p>
+
+<h2 id="s4">4. 자소서·이력서·문자에서 기준 확인하기</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>상황</th><th>자주 쓰는 기준</th><th>확인할 점</th></tr></thead>
+<tbody>
+<tr><td>기업 자기소개서</td><td>“1,000자 이내” (보통 공백 포함)</td><td>공백 포함인지 제외인지 공고문 확인</td></tr>
+<tr><td>지원 양식(바이트 제한)</td><td>“1,000바이트 이하”</td><td>EUC-KR 기준이면 한글 약 500자</td></tr>
+<tr><td>휴대폰 문자</td><td>단문 90바이트, 장문 2,000바이트</td><td>한글 기준 약 45자 / 약 1,000자, 통신사·요금제에 따라 다름</td></tr>
+<tr><td>웹 게시판·댓글</td><td>글자 수 또는 바이트</td><td>이모지·특수문자 포함 여부</td></tr>
+</tbody>
+</table></div>
+<p>예를 들어 “1,000바이트 이하”를 EUC-KR 기준으로 계산하면 한글은 약 500자입니다. 같은 500자를 UTF-8 기준으로 계산하면 1,500바이트가 넘습니다. 지원 양식이 어떤 인코딩을 쓰는지 알 수 없다면, <strong>둘 다 확인해 두고 더 빡빡한 기준에 맞춰</strong> 작성하는 것이 안전합니다.</p>
+
+<h2 id="s5">5. 작성할 때 줄이는 요령</h2>
+<ol>
+<li><strong>빈 줄을 줄인다</strong> — 문단 사이 빈 줄은 가독성을 높이지만 바이트 제한에서는 손해입니다. 제한이 빡빡하면 한 줄로 구분합니다.</li>
+<li><strong>중복 문장을 지운다</strong> — “제가 생각하기에”, “다시 말해” 같은 표현은 빼도 내용이 달라지지 않습니다.</li>
+<li><strong>숫자는 줄이지 않는다</strong> — 경험의 성과를 보여 주는 숫자와 고유명사는 남깁니다.</li>
+<li><strong>붙여넣기 전 공백을 정리한다</strong> — 워드에서 복사하면 줄 끝 공백이나 특수 문자가 따라올 수 있습니다.</li>
+<li><strong>최종 확인은 두 기준을 함께</strong> — 공백 포함 글자 수와 해당 인코딩 바이트를 동시에 확인합니다.</li>
+</ol>
+
+<h2 id="s6">6. 도구로 바로 확인하기</h2>
+<p><a href="https://tools.hancum.com/" target="_blank" rel="noopener">3초 생활 유틸리티</a>의 글자 수·바이트 세기는 글 상자에 붙여넣기만 하면 <strong>공백 포함·제외 글자 수, UTF-8·EUC-KR 바이트, 줄·문단 수</strong>를 실시간으로 보여 줍니다. 결과 복사 버튼으로 요약 숫자를 메모에 붙여 둘 수도 있습니다. 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 계산되므로 자기소개서 원문을 붙여넣어도 괜찮습니다.</p>
+<ul class="checklist">
+<li>지원 양식이 글자 수 기준인지 바이트 기준인지 확인했다.</li>
+<li>바이트 제한이면 UTF-8인지 EUC-KR인지 확인했다.</li>
+<li>공백과 줄바꿈이 글자 수·바이트에 포함된다는 점을 기억했다.</li>
+<li>더 빡빡한 기준에 맞춰 최종 확인했다.</li>
+</ul>
+
+<h2 id="s7">7. 자주 묻는 질문</h2>
+<p><strong>Q. “공백 포함 1,000자”라고만 적혀 있으면 공백 제외는 몇 자인가요?</strong> 정해진 비율은 없습니다. 띄어쓰기가 많은 글은 공백이 15~20%를 차지할 수 있고, 문단이 짧으면 더 적을 수도 있습니다. 두 기준을 동시에 보여 주는 도구로 확인하는 것이 가장 정확합니다.</p>
+<p><strong>Q. 영문과 숫자는 글자 수에서 어떻게 세나요?</strong> 글자 수 기준에서는 영문 대문자·소문자·숫자·기호 모두 한 글자로 셉니다. 바이트 기준에서는 UTF-8과 EUC-KR 모두 1바이트입니다. 다만 이모지는 UTF-8에서 4바이트를 차지하고, 일부 구형 양식에서는 저장 자체가 깨질 수 있으니 자기소개서에는 가급적 쓰지 않는 편이 안전합니다.</p>
+<p><strong>Q. 줄바꿈으로 빈 줄을 두면 바이트가 얼마나 늘어나나요?</strong> 한 줄바꿈 문자가 UTF-8·EUC-KR 모두 1바이트입니다. 문단 사이에 빈 줄을 하나 넣으면 줄바꿈이 두 번 들어가 2바이트가 늘어납니다. 바이트 제한이 빠듯한 양식이라면 빈 줄을 줄이는 것만으로도 몇십 바이트를 아낄 수 있습니다.</p>
+<p><strong>Q. 스마트폰 메모장에서 복사하면 글자 수가 달라지나요?</strong> 보이는 글자는 같아도 줄 끝 공백이나 특수 문자가 함께 복사될 수 있습니다. 제출 전에는 도구 상자에 붙여넣고 공백 포함·제외 수치를 다시 확인한 뒤, 필요하면 ‘전체 지우기’ 후 깨끗한 텍스트로 다시 붙여넣어 보세요.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 글자 수는 ‘무엇을 세는가’에 따라 달라진다</a></li>
+                <li><a href="#s2">2. 바이트는 인코딩에 따라 달라진다</a></li>
+                <li><a href="#s3">3. 실제 예시로 비교해 보기</a></li>
+                <li><a href="#s4">4. 자소서·이력서·문자에서 기준 확인하기</a></li>
+                <li><a href="#s5">5. 작성할 때 줄이는 요령</a></li>
+                <li><a href="#s6">6. 도구로 바로 확인하기</a></li>
+                <li><a href="#s7">7. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://tools.hancum.com/" target="_blank" rel="noopener">
+                  <b>생활 3초 유틸리티 — 글자 수·바이트</b>
+                  <span>공백 포함·제외 글자 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 붙여넣는 즉시 보여 줍니다.</span>
+                  <em>tools.hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/dutch-pay-settle.html">
+              <span class="g-cat">성향·생활 계산</span>
+              <b>모임 더치페이·정산 깔끔하게 끝내는 계산 기준과 10원 단위 팁</b>
+              <span class="g-desc">모임 총액을 인원수로 나눌 때 10원·100원·1,000원 단위로 정리하는 방법, 나머지를 누가 부담할지 정하는 기준, 카카오톡 정산 문구 예시와 퍼센트 계산 활용법을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/resume-ai-draft.html">
+              <span class="g-cat">글쓰기·콘텐츠</span>
+              <b>이력서·자기소개서 핵심 구조 잡기와 AI 초안 다듬기 5원칙</b>
+              <span class="g-desc">이력서와 자기소개서의 핵심 구조(STAR 경험 정리), 성과를 숫자로 쓰는 법, AI 초안을 안전하게 다듬는 5가지 원칙과 면접 질문 활용법을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/percent-currency-mistakes.html">
+              <span class="g-cat">성향·생활 계산</span>
+              <b>환율·카드 수수료·할인율 퍼센트 계산에서 자주 틀리는 5가지</b>
+              <span class="g-desc">기준 환율과 카드 청구 금액의 차이, 해외결제 수수료 계산, 할인율 중첩, 증감률의 분모, 부가세 포함·별도 계산까지 생활 속 퍼센트 계산에서 자주 틀리는 다섯 가지를 정리합니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

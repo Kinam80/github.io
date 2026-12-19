@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리 · HANCUM 가이드</title>
+    <meta name="description" content="숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/nonogram-logic.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/nonogram-logic.html" />
+    <meta property="og:title" content="숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리 · HANCUM 가이드" />
+    <meta property="og:description" content="숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="게임·놀이" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리 · HANCUM 가이드" />
+    <meta name="twitter:description" content="숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/nonogram-logic.html#article",
+      "headline": "숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리",
+      "description": "숫자 십자수와 노노그램에서 판이 막혔을 때 쓸 수 있는 다섯 가지 논리 — 큰 숫자부터, 겹침 계산, 가장자리 확정, 색·번호 구분, 검산과 되돌리기 — 를 예시와 함께 설명합니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/nonogram-logic.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "게임·놀이",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리",
+          "item": "https://hancum.com/guides/nonogram-logic.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">숫자 십자수·노노그램 공략</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 게임·놀이</p>
+          <h1>숫자 십자수(노노그램) 입문 공략 — 막혔을 때 푸는 5가지 논리</h1>
+          <p class="lead">숫자 퍼즐은 감으로 칠하면 반드시 한 칸에서 막힙니다. 줄의 숫자가 뜻하는 바를 정확히 읽고, 확실한 칸만 먼저 확정해 나가면 막힌 판도 다시 풀립니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">게임·놀이</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 7 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>숫자 십자수는 칸마다 적힌 숫자(실 색)를 따라 한 땀씩 채워 그림을 완성하는 퍼즐입니다. 숫자를 누르면 이어진 같은 번호가 한 번에 채워지고, 한 색을 다 채우면 다음 실로 저절로 넘어갑니다. 여기에 노노그램(숫자 퍼즐)식으로 줄의 숫자를 단서로 삼아 추리하는 논리를 더하면, 어디를 먼저 칠해야 할지 막히는 순간이 크게 줄어듭니다.</p>
+
+<h2 id="s1">1. 숫자가 뜻하는 것을 먼저 정리하기</h2>
+<p>노노그램에서 한 줄의 숫자(예: <strong>3 2</strong>)는 “그 줄 안에 칠해진 칸이 왼쪽부터 3칸, 2칸 덩어리로 이어진다”는 뜻입니다. 덩어리 사이에는 반드시 한 칸 이상 빈칸이 들어갑니다. 색이 있는 숫자 퍼즐에서는 <strong>같은 색 덩어리끼리는 빈칸이 필요하지만, 다른 색 덩어리는 붙어 있어도 됩니다.</strong> 이 차이를 모르면 멀쩡한 칸을 지우게 됩니다.</p>
+
+<h2 id="s2">2. 논리 1 — 가장 긴 숫자부터 채운다</h2>
+<p>막히면 가장 긴 줄과 가장 큰 숫자부터 봅니다. 예를 들어 길이 10인 줄에 숫자 하나가 <strong>6</strong>이라면, 6칸이 어디에 놓이든 가운데 <strong>2칸(5번째·6번째)</strong>은 반드시 칠해집니다. 시작 위치가 왼쪽으로 가장 쏠려도 1~6번째, 오른쪽으로 가장 쏠려도 5~10번째이기 때문입니다. 공식으로는 <strong>2 × (숫자) − (줄 길이)</strong>만큼 겹치는 칸이 생깁니다. 2×6−10=2칸입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>줄 길이</th><th>숫자</th><th>확정되는 겹침</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>6</td><td>2칸 (5~6번째)</td></tr>
+<tr><td>10</td><td>7</td><td>4칸 (4~7번째)</td></tr>
+<tr><td>10</td><td>9</td><td>8칸 (2~9번째)</td></tr>
+<tr><td>15</td><td>8</td><td>1칸 (8번째)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s3">3. 논리 2 — 가장자리와 양 끝을 확정한다</h2>
+<p>숫자가 줄의 끝에 딱 붙어 있으면 추리가 쉬워집니다. 길이 10인 줄의 첫 숫자가 <strong>1</strong>이고 뒤에 다른 숫자가 이어진다면, 첫 1칸이 칠해지고 그 바로 오른쪽 칸은 빈칸으로 확정됩니다. 반대로 숫자가 <strong>5 5</strong>처럼 줄 길이의 절반을 꽉 채우는 경우에는 두 덩어리 사이 빈칸까지 포함해 배치가 사실상 하나로 정해집니다. 확정된 칸 주변에는 <strong>× 표시(빈칸)</strong>를 해 두면 다음 줄에서 실수하지 않습니다.</p>
+
+<h2 id="s4">4. 논리 3 — 색과 번호를 정확히 구분한다</h2>
+<p>색이 많은 숫자 십자수에서는 <strong>비슷한 색의 번호</strong>가 섞여 있어 눈으로만 구분하기 어렵습니다. 이때는 화면을 확대하고, 칸에 적힌 숫자를 확인하세요. 한 색을 다 채우면 다음 실로 자동으로 넘어가므로, <strong>남은 칸 수와 현재 번호의 칸 수가 맞지 않으면</strong> 이전에 다른 번호를 잘못 칠한 것입니다. 이 확인만으로도 막힌 구간을 대부분 찾을 수 있습니다.</p>
+
+<h2 id="s5">5. 논리 4 — 연결된 덩어리와 대칭을 활용한다</h2>
+<p>십자수 게임에서는 숫자를 누르면 <strong>이어진 같은 번호가 한 번에</strong> 채워집니다. 그래서 먼저 누를 번호는 “칸 수가 많고 한 덩어리로 이어진” 곳이 좋습니다. 넓은 영역을 채우면 판의 윤곽이 드러나고, 남은 작은 번호들이 어디에 들어갈지 보입니다. 그림이 좌우 대칭이거나 반복 문양인 도안이라면 대칭축을 기준으로 한쪽을 먼저 채워 다른 쪽을 확인하는 방법도 쓸 수 있습니다.</p>
+
+<h2 id="s6">6. 논리 5 — 가정과 검산, 그리고 되돌리기</h2>
+<p>다섯 번째는 “확실한 칸만 하다가 막혔을 때” 쓰는 방법입니다. 한 줄에서 두 가지 배치가 모두 가능해 보이면, 가능성이 큰 쪽으로 잠깐 가정해 보고 <strong>다른 줄에서 모순이 생기는지</strong> 확인합니다. 모순이 나오면 반대쪽이 정답입니다. 검산할 때는 줄별 칸 수 합계와 남은 빈칸 수를 비교하고, 화면의 <strong>되돌리기(↺)</strong> 버튼으로 최근 한 땀을 취소해 보세요. 숫자 십자수는 진행 상황이 자동 저장되므로, 다른 도안을 잠깐 해 보고 돌아와도 하던 곳에서 이어서 할 수 있습니다.</p>
+
+<h2 id="s7">7. 초보자를 위한 순서 요약</h2>
+<ol>
+<li>가장 긴 숫자와 넓은 색 영역부터 찾는다.</li>
+<li>겹침 공식(2×숫자−줄 길이)으로 반드시 칠해지는 칸을 확정한다.</li>
+<li>가장자리·양 끝에서 빈칸(×)을 함께 표시한다.</li>
+<li>색이 헷갈리면 확대해서 번호를 확인한다.</li>
+<li>막히면 한두 칸 가정해 모순을 찾고, 되돌리기로 되짚는다.</li>
+</ol>
+<p><a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum</a>의 숫자 십자수는 동물·꽃·음식·풍경 등 도안 300종에 12월에 하루씩 열리는 겨울 도안 31종까지, 모두 331종을 로그인 없이 즐길 수 있습니다. 색은 8~31색이고 진행은 자동 저장됩니다.</p>
+
+<h2 id="s8">8. 자주 묻는 질문</h2>
+<p><strong>Q. 칸이 많은데 처음부터 끝까지 다 칠해야 하나요?</strong> 숫자 십자수는 한 색을 누르면 이어진 같은 번호가 한 번에 채워지기 때문에, 도안별로 큰 영역부터 차례대로 누르면 금방 윤곽이 잡힙니다. 노노그램식 줄 논리는 “어느 색이 어디에 들어갈지 가늠이 안 될 때” 쓰는 보조 도구로 생각하면 좋습니다.</p>
+<p><strong>Q. 색이 비슷해서 잘못 칠했을 때는 어떻게 하나요?</strong> 화면의 되돌리기(↺) 버튼으로 최근 한 땀을 취소하거나, 도안을 다시 시작할 수 있습니다. 확대 기능을 켜고 칸에 적힌 숫자를 확인하면 비슷한 색끼리 바꿔 칠하는 실수를 줄일 수 있습니다.</p>
+<p><strong>Q. 진행 상황이 사라지지 않나요?</strong> 진행은 기기 안의 브라우저 저장소에 자동 저장됩니다. 브라우저 데이터를 지우면 기록도 함께 사라지므로, 같은 기기·같은 브라우저에서 이어서 하는 것이 가장 안전합니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 숫자가 뜻하는 것을 먼저 정리하기</a></li>
+                <li><a href="#s2">2. 논리 1 — 가장 긴 숫자부터 채운다</a></li>
+                <li><a href="#s3">3. 논리 2 — 가장자리와 양 끝을 확정한다</a></li>
+                <li><a href="#s4">4. 논리 3 — 색과 번호를 정확히 구분한다</a></li>
+                <li><a href="#s5">5. 논리 4 — 연결된 덩어리와 대칭을 활용한다</a></li>
+                <li><a href="#s6">6. 논리 5 — 가정과 검산, 그리고 되돌리기</a></li>
+                <li><a href="#s7">7. 초보자를 위한 순서 요약</a></li>
+                <li><a href="#s8">8. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://play.hancum.com/" target="_blank" rel="noopener">
+                  <b>Play.hancum — 숫자 십자수</b>
+                  <span>숫자를 누르면 이어진 같은 번호가 한 번에 채워지고, 한 색을 다 채우면 다음 실로 넘어갑니다. 도안 331종, 로그인 없음.</span>
+                  <em>play.hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/water-sort-strategy.html">
+              <span class="g-cat">게임·놀이</span>
+              <b>컬러 워터 소트·블록 퍼즐 막힘없이 푸는 기본 전략</b>
+              <span class="g-desc">병에 섞인 색을 정리하는 컬러 워터 소트의 기본 규칙과 막힘없이 푸는 전략, 그리고 화살표 퍼즐·주차장 탈출·나사 풀기 같은 블록 퍼즐에서 공통으로 통하는 원칙을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/matgo-score.html">
+              <span class="g-cat">게임·놀이</span>
+              <b>맞고(고스톱) 족보·점수 계산·고/스톱 배수 완벽 정리</b>
+              <span class="g-desc">2인 맞고의 기본 규칙부터 광·열끗·고도리·띠·피 족보 점수, 고/스톱과 3고·4고·5고 배수, 피박·광박·고박·멍박·흔들기 배수 계산 예시까지 표로 정리한 입문 가이드입니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/one-hand-mobile-ui.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</b>
+              <span class="g-desc">엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

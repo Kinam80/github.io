@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해 · HANCUM 가이드</title>
+    <meta name="description" content="음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/ai-music-mastering.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/ai-music-mastering.html" />
+    <meta property="og:title" content="AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해 · HANCUM 가이드" />
+    <meta property="og:description" content="음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="글쓰기·콘텐츠" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해 · HANCUM 가이드" />
+    <meta name="twitter:description" content="음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/ai-music-mastering.html#article",
+      "headline": "AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해",
+      "description": "음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/ai-music-mastering.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "글쓰기·콘텐츠",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해",
+          "item": "https://hancum.com/guides/ai-music-mastering.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">AI 음원 마스터링 기초</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 글쓰기·콘텐츠</p>
+          <h1>AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해</h1>
+          <p class="lead">AI로 만든 곡은 완성도가 고르지만, 그대로 올리면 소리가 작거나 거칠게 들리기 쉽습니다. 목소리를 크게 만드는 일보다 ‘어디서 듣든 편하게 들리는가’를 맞추는 일이 마스터링의 핵심입니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">글쓰기·콘텐츠</span>
+            <span class="chip">약 8분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 10 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>마스터링은 완성된 곡의 <strong>전체 음량과 음색, 공간감을 최종 조정</strong>하는 마지막 단계입니다. AI 음원은 보컬과 반주가 이미 어느 정도 정리되어 나오지만, 그대로 스트리밍에 올리면 곡마다 음량이 들쭉날쭉하거나 고음이 날카롭게 들리곤 합니다. 아래 세 가지 개념만 이해해도 어디를 손봐야 할지 보입니다.</p>
+
+<h2 id="s1">1. 음압(LUFS) — 크기의 기준이 바뀌었다</h2>
+<p>예전에는 피크 값(dBFS)으로 소리 크기를 봤지만, 지금은 사람이 느끼는 평균 음량에 가까운 <strong>LUFS(통합 라우드니스)</strong>를 씁니다. 스트리밍 플랫폼은 곡마다 음량이 크게 차이 나지 않도록 <strong>약 -14 LUFS 언저리로 정규화</strong>하는 경우가 많습니다. 즉 -9 LUFS처럼 큰 소리로 마스터하면 플랫폼에서 자동으로 볼륨을 낮춰, 크게 들리지도 않으면서 여유(다이내믹)만 잃을 수 있습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>기준</th><th>느낌</th><th>쓰이는 곳</th></tr></thead>
+<tbody>
+<tr><td>-14 LUFS 안팎</td><td>스트리밍 표준에 가까운 균형</td><td>유튜브·스트리밍 정규화 기준과 맞출 때</td></tr>
+<tr><td>-9 LUFS 안팎</td><td>매우 큰 소리, 여유가 적음</td><td>짧은 쇼츠·광고·댄스처럼 밀어붙이는 곡</td></tr>
+<tr><td>True Peak -1 dBTP 이하</td><td>디지털 넘침 방지</td><td>리미터 출력 한도</td></tr>
+</tbody>
+</table></div>
+<p>중요한 것은 숫자보다 <strong>일관성</strong>입니다. 여러 곡을 올린다면 곡끼리 음량 차이가 크지 않게 맞추고, 리미터로 누르기 직전에 <strong>원본과 번갈아 들어 보며</strong> 작은 소리(디테일)가 사라지지 않았는지 확인하세요. 숏폼처럼 -9 LUFS 부근까지 올리는 경우에도 True Peak 한도를 넘지 않게 두는 것이 안전합니다.</p>
+
+<h2 id="s2">2. 스테레오 폭 — 넓게 만드는 것과 ‘비는 것’은 다르다</h2>
+<p>스테레오 폭은 소리가 좌우로 얼마나 퍼져 들리는지를 말합니다. 좌우 채널의 차이(<strong>Mid/Side</strong>)를 조정해 반주는 넓게, 보컬은 가운데에 또렷하게 두는 방식이 기본입니다. 다만 폭을 지나치게 넓히면 <strong>모노로 들을 때 소리가 사라지거나 이상하게 들리는 위상 문제</strong>가 생깁니다. 그래서 보통 저역(대략 120Hz 아래)은 모노로 합치고, 넓히는 효과는 중고역에만 조금씩 줍니다.</p>
+<ul>
+<li>보컬·베이스·킥은 가운데에 단단히 둔다.</li>
+<li>패드·신스·리버브 계열만 좌우로 살짝 넓힌다.</li>
+<li>휴대폰 스피커(모노)에서도 보컬이 잘 들리는지 확인한다.</li>
+</ul>
+
+<h2 id="s3">3. 치찰음(시빌런스) — 5~10kHz의 날카로움</h2>
+<p>치찰음은 ‘ㅅ, ㅆ, ㅈ, ㅊ’ 같은 발음을 낼 때 나는 고역의 바람 소리로, 대략 <strong>5~10kHz</strong> 부근에서 두드러집니다. AI 보컬은 음정이 일정한 대신 이 대역이 날카롭게 튀는 경우가 있어, 그대로 두면 귀가 피로해집니다. 해결은 크게 두 가지입니다. <strong>디에서(De-esser)</strong>로 치찰음이 튀는 순간만 골라 줄이거나, 이퀄라이저에서 해당 대역을 완만하게 깎아 줍니다. 너무 많이 깎으면 목소리가 물속처럼 먹먹해지므로 <strong>조금씩 줄이고 원본과 비교</strong>하는 것이 좋습니다.</p>
+
+<h2 id="s4">4. 마스터링 순서 예시</h2>
+<ol>
+<li><strong>대역 보정</strong> — 30Hz 이하의 불필요한 저역을 정리하고, 200~400Hz의 먹먹함과 2~5kHz의 존재감을 조정합니다.</li>
+<li><strong>디에서</strong> — 5~10kHz 치찰음이 튀는 구간만 줄입니다.</li>
+<li><strong>컴프레서</strong> — 곡 전체의 음량 차이를 완만하게 묶습니다. 과하게 걸면 숨 쉬는 느낌이 사라집니다.</li>
+<li><strong>스테레오 조정</strong> — 저역은 모노, 중고역은 살짝 넓힙니다.</li>
+<li><strong>리미터와 음압 맞추기</strong> — 목표 LUFS와 True Peak 한도를 정하고, 리미터를 세게 누르지 않습니다.</li>
+<li><strong>원본 비교와 기기 확인</strong> — 이어폰·휴대폰 스피커·차 안에서 번갈아 듣고, 원본과 A/B 비교합니다.</li>
+</ol>
+<p>자동 마스터링 도구를 쓸 때도 마찬가지입니다. 결과를 <strong>원본과 바로 비교</strong>할 수 있는지, 너무 크게 눌리지 않았는지 확인하세요. 실제로 AI 자동 마스터링에서 원본 -14.0 LUFS 곡이 -9.3 LUFS로, -14.5 LUFS 곡이 -9.6 LUFS로 올라간 사례가 있었는데, 이런 큰 음량 변화는 <strong>숏폼·소셜 배포</strong>에는 잘 맞지만 스트리밍 정규화를 거치면 원본과 차이가 줄어듭니다. 용도에 따라 목표 음압을 고르는 것이 좋습니다.</p>
+
+<h2 id="s5">5. AI 보컬에서 자주 생기는 문제와 대처</h2>
+<p>AI로 만든 보컬은 음정이 흔들리지 않는 대신, 사람 목소리와 다른 몇 가지 습성이 있습니다. 아래 표는 흔한 증상과 손보는 순서를 정리한 것입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>증상</th><th>원인으로 많이 보는 곳</th><th>대처</th></tr></thead>
+<tbody>
+<tr><td>‘ㅅ’ 소리가 유독 날카롭다</td><td>5~10kHz 치찰음</td><td>디에서로 튀는 구간만 줄이거나 고역을 완만하게 깎기</td></tr>
+<tr><td>목소리가 먹먹하고 답답하다</td><td>200~400Hz의 저중역 과다</td><td>해당 대역을 조금 덜어 내고 2~5kHz 존재감을 살짝 올리기</td></tr>
+<tr><td>목소리가 얇고 멀리 있다</td><td>저역 부족, 과도한 하이패스</td><td>100~250Hz를 조금 살리고 리버브 양을 줄이기</td></tr>
+<tr><td>소리가 크게 들리지 않는다</td><td>리미터가 과하게 눌림</td><td>목표 음압을 낮추고 다이내믹을 살리기</td></tr>
+<tr><td>모노 스피커에서 목소리가 사라진다</td><td>스테레오 확장 과다·위상 문제</td><td>보컬은 가운데에 두고, 저역을 모노로 합치기</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s6">6. 체크리스트</h2>
+<ul class="checklist">
+<li>목표 음압(LUFS)과 True Peak 한도를 정했다.</li>
+<li>리미터로 누른 뒤에도 작은 소리와 여운이 살아 있는지 원본과 비교했다.</li>
+<li>저역은 모노, 중고역만 살짝 넓혀 모노 호환을 확인했다.</li>
+<li>5~10kHz 치찰음을 디에서·이퀄라이저로 완만하게 줄였다.</li>
+<li>이어폰과 휴대폰 스피커 양쪽에서 최종 확인했다.</li>
+<li>용도에 따라 목표 음압을 달리했다 — 스트리밍은 -14 LUFS 언저리, 숏폼은 그보다 큰 음압.</li>
+</ul>
+<p>마지막으로 가장 중요한 습관은 <strong>원본과의 비교</strong>입니다. 마스터링을 거친 곡만 계속 들으면 점점 커진 소리에 귀가 적응해 판단이 흐려집니다. 한 곡을 3분 이상 반복해서 듣기보다, 원본과 번갈아 20~30초씩 들으며 “보컬이 더 가까워졌는지, 고음이 편해졌는지”를 확인하세요. 소리가 커진 것만으로는 좋아진 것이 아닙니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 음압(LUFS) — 크기의 기준이 바뀌었다</a></li>
+                <li><a href="#s2">2. 스테레오 폭 — 넓게 만드는 것과 ‘비는 것’은 다르다</a></li>
+                <li><a href="#s3">3. 치찰음(시빌런스) — 5~10kHz의 날카로움</a></li>
+                <li><a href="#s4">4. 마스터링 순서 예시</a></li>
+                <li><a href="#s5">5. AI 보컬에서 자주 생기는 문제와 대처</a></li>
+                <li><a href="#s6">6. 체크리스트</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://hancum.com/about/" target="_blank" rel="noopener">
+                  <b>HANCUM 스튜디오 소개</b>
+                  <span>음원 자동화와 웹 도구를 다듬는 스튜디오의 작업 방식을 확인할 수 있습니다.</span>
+                  <em>hancum.com/about ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/webdrama-cut-principles.html">
+              <span class="g-cat">글쓰기·콘텐츠</span>
+              <b>1분 웹드라마·플립북 애니메이션을 가볍게 만드는 컷 연출 원리</b>
+              <span class="g-desc">1분 쇼츠형 웹드라마와 플립북 애니메이션을 적은 컷으로 완성도 있게 만드는 컷 연출 원리 — 한 컷 한 메시지, 넓게에서 가까이, 시선과 여백, 리듬, 자막·소리 분담 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/localstorage-web-tools.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</b>
+              <span class="g-desc">입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/instant-web-tool-philosophy.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</b>
+              <span class="g-desc">링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

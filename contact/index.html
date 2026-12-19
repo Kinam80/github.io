@@ -78,12 +78,17 @@
   <body>
     <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-    <header class="site-header" id="siteHeader">
+        <header class="site-header" id="siteHeader">
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
             </svg>
           </span>
           <span class="brand-text">
@@ -93,22 +98,33 @@
         </a>
 
         <nav class="nav" aria-label="주요 메뉴">
-          <a href="/#services">서비스</a>
-          <a href="/about/">소개</a>
-          <a href="/contact/" aria-current="page">문의</a>
+          <a href="/">홈</a>
+          <a href="/guides/">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
         </nav>
 
         <div class="header-actions">
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
             </svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
-              <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
             </svg>
           </button>
-          <a class="btn btn-ghost btn-sm header-cta" href="mailto:hancum2@gmail.com">메일 보내기</a>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
         </div>
       </div>
     </header>
@@ -188,6 +204,25 @@
                 </ul>
               </section>
 
+              <section class="contact-item" aria-labelledby="ci0">
+                <h3 id="ci0">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M4.8 20c.7-3.4 3.6-5.3 7.2-5.3s6.5 1.9 7.2 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                  운영자 안내
+                </h3>
+                <p>
+                  hancum.com과 하위 서비스는 <strong>권기남(한컴 스튜디오)</strong>이 혼자 만들고
+                  운영합니다. 아래 개인정보처리방침과 서비스 소개를 확인하실 수 있습니다.
+                </p>
+                <ul>
+                  <li><a href="/about/">스튜디오 소개</a> — 운영 원칙과 서비스 목록</li>
+                  <li><a href="/privacy/">개인정보처리방침</a> — 정보 처리와 광고 쿠키 고지</li>
+                  <li><a href="/guides/">가이드 15편</a> — 서비스와 주제별 읽을거리</li>
+                </ul>
+              </section>
+
               <section class="contact-item" aria-labelledby="ci2">
                 <h3 id="ci2">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -235,8 +270,8 @@
             <h2>자주 오는 문의</h2>
             <p>
               <strong>광고·제휴 문의</strong> — 사이트에 광고나 협업을 제안하려면 메일 제목에
-              <code>[제휴]</code>를 붙여 주세요. 현재 광고 지면은 운영하지 않지만, 제안 내용은 모두
-              읽고 있습니다.
+              <code>[제휴]</code>를 붙여 주세요. hancum.com은 Google AdSense 정책을 준수하며
+              순차적으로 광고를 연동할 예정이고, 제안 내용은 모두 읽고 있습니다.
             </p>
             <p>
               <strong>버그 제보</strong> — 급한 문제라면 제목에 <code>[버그]</code>를 붙여 주세요.
@@ -256,14 +291,19 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+        <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
               <span class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
                 </svg>
               </span>
               <span class="brand-text">
@@ -287,6 +327,18 @@
                 <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
               </li>
               <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
                 <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
               </li>
             </ul>
@@ -295,8 +347,10 @@
           <div class="footer-col">
             <h4>스튜디오</h4>
             <ul>
-              <li><a href="/about/">소개</a></li>
-              <li><a href="/contact/" aria-current="page">문의</a></li>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
               <li><a href="/privacy/">개인정보처리방침</a></li>
             </ul>
           </div>
@@ -316,9 +370,14 @@
           <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
           <p class="footer-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
             </svg>
-            광고 미게재 · GitHub Pages 호스팅
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
           </p>
         </div>
       </div>

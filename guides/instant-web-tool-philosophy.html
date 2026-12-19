@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학 · HANCUM 가이드</title>
+    <meta name="description" content="링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/instant-web-tool-philosophy.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/instant-web-tool-philosophy.html" />
+    <meta property="og:title" content="로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학 · HANCUM 가이드" />
+    <meta property="og:description" content="링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:section" content="웹·만들기" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학 · HANCUM 가이드" />
+    <meta name="twitter:description" content="링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/instant-web-tool-philosophy.html#article",
+      "headline": "로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학",
+      "description": "링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://hancum.com/guides/instant-web-tool-philosophy.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "웹·만들기",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학",
+          "item": "https://hancum.com/guides/instant-web-tool-philosophy.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">무료 웹 도구 개발 철학</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 웹·만들기</p>
+          <h1>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</h1>
+          <p class="lead">도구를 만들 때 기능을 더하는 것보다 “아무것도 요구하지 않는 것”이 더 어려울 때가 많습니다. 로그인 창도, 설치 안내도, 동의 팝업도 없이 링크를 열면 바로 결과가 나오는 구조를 만드는 원칙을 정리합니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">웹·만들기</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 20일</span>
+            <span class="chip">가이드 15 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>생활 계산 하나 하려고 앱을 설치하고, 계정을 만들고, 권한을 허용하는 일은 피곤합니다. <a href="https://hancum.com/" target="_blank" rel="noopener">한컴 웹 놀이터</a>는 그 단계를 최대한 지우는 쪽으로 만들고 있습니다. “링크를 열면 바로 결과가 나온다”는 한 문장을 기준으로, 작은 웹 도구를 만들 때 지키는 원칙을 정리합니다.</p>
+
+<h2 id="s1">1. 한 번에 한 가지 문제만 푼다</h2>
+<p>처음부터 많은 기능을 넣으면 첫 화면이 복잡해지고, 정작 자주 쓰는 기능이 뒤로 밀립니다. 그래서 도구 하나에는 <strong>해결하려는 문제 하나</strong>만 담습니다. “모임 정산이 귀찮다”면 총액과 인원을 넣어 1인당 금액과 나머지, 카톡 문구까지 보여 주는 데서 끝냅니다. “글자 수를 세야 한다”면 공백 포함·제외와 UTF-8/EUC-KR 바이트, 줄·문단 수를 한 화면에 보여 줍니다.</p>
+
+<h2 id="s2">2. 서버가 필요 없는 일은 서버 없이 한다</h2>
+<p>계산은 대부분 브라우저 안에서 끝납니다. 서버가 없으면 운영 비용이 거의 들지 않고, 응답이 빠르며, 무엇보다 <strong>입력한 값이 바깥으로 나가지 않습니다</strong>. 정적 파일(HTML·CSS·JavaScript)만으로 동작하도록 만들면 무료 정적 호스팅 위에 올릴 수 있어 장애가 나도 복구가 단순합니다. 환율처럼 실시간 정보가 필요한 일부 기능만 가볍게 외부 데이터를 불러오고, 오프라인에서는 마지막으로 받아 둔 값으로 계산합니다.</p>
+
+<h2 id="s3">3. 저장은 최소한만, 기기 안에만</h2>
+<p>편의를 위해 남겨야 하는 정보는 테마, 게임 진행도, 즐겨찾기, 자주 쓰는 루트 정도입니다. 이런 값은 <code>localStorage</code>에 기기 안으로만 저장하고, 이름·전화번호·주민번호처럼 민감한 정보는 아예 받지 않습니다. 브라우저 데이터를 지우면 기록도 함께 사라지므로, “남기고 싶지 않다면 지우면 된다”는 선택권이 사용자에게 있습니다.</p>
+
+<h2 id="s4">4. 광고가 있어도 기능을 잠그지 않는다</h2>
+<p>무료로 오래 운영하려면 도메인과 호스팅 비용을 어딘가에서 마련해야 합니다. 한컴 웹 놀이터는 Google AdSense 승인을 받은 뒤 광고를 게재하는 방향을 잡고 있습니다. 다만 다음 경계는 지킵니다.</p>
+<ul>
+<li>광고가 없어도 모든 기능을 그대로 쓸 수 있습니다.</li>
+<li>결과 화면이나 조작부를 광고가 가리지 않습니다.</li>
+<li>사용 횟수를 제한하거나 기능을 잠그고 결제를 요구하지 않습니다.</li>
+<li>광고가 붙으면 어떤 제3자 쿠키가 쓰이는지 <a href="https://hancum.com/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에 먼저 밝힙니다.</li>
+</ul>
+
+<h2 id="s5">5. 확인된 것만 화면에 올린다</h2>
+<p>“가입자 10만 명”, “후기 1만 개” 같은 숫자는 보기에는 좋아 보이지만, 확인되지 않은 숫자는 쓰지 않습니다. 없는 실적, 지어낸 후기, 가짜 사업자 정보를 넣지 않고, 모르는 것은 모른다고 적습니다. 운영자는 실명과 연락처를 <a href="https://hancum.com/about/" target="_blank" rel="noopener">소개 페이지</a>와 개인정보처리방침에 밝히고, 문의 메일로 받은 의견은 확인하는 순서대로 답합니다.</p>
+
+<h2 id="s6">6. 모바일 한 손을 먼저 생각한다</h2>
+<p>도구를 쓰는 순간은 대부분 휴대폰을 한 손으로 들고 있을 때입니다. 그래서 화면은 첫 화면에서 결과가 보이게 하고, 버튼은 크게, 입력칸은 최소로 둡니다. 긴 설명보다 “3초 안에 끝난다”는 감각을 우선합니다. 자세한 설계 기준은 <a href="/guides/one-hand-mobile-ui.html">한 손 조작 웹 화면 5원칙</a>에서 다뤘습니다.</p>
+
+<h2 id="s7">7. 지금 운영 중인 무료 서비스</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>서비스</th><th>주소</th><th>한 줄 소개</th></tr></thead>
+<tbody>
+<tr><td>행동 기반 MBTI</td><td>mbti.hancum.com</td><td>상황 선택으로 16유형과 심층 성향 코드 읽기</td></tr>
+<tr><td>생활 3초 유틸리티</td><td>tools.hancum.com</td><td>계산기·환율·단위·정산·글자 수 등 7종</td></tr>
+<tr><td>추억의 오락실</td><td>game.hancum.com</td><td>레트로 미니게임과 랭킹</td></tr>
+<tr><td>Play.hancum 웹게임</td><td>play.hancum.com</td><td>숫자 십자수·컬러 워터 소트·한판 맞고 등</td></tr>
+<tr><td>AI 이력서·자소서 도우미</td><td>resume.hancum.com</td><td>경험을 초안·양식 채우기·면접 질문으로</td></tr>
+<tr><td>인사이트 나우</td><td>GitHub 저장소</td><td>한국 금융·ETF 브리핑 앱 프로젝트</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s8">8. 직접 무료 도구를 만들 때 체크리스트</h2>
+<ul class="checklist">
+<li>해결할 문제를 한 문장으로 적었다.</li>
+<li>첫 화면에서 입력과 결과가 함께 보인다.</li>
+<li>계산은 브라우저 안에서 끝나고, 서버로 보내는 값이 없다.</li>
+<li>저장하는 값은 편의 정보뿐이고, 지우는 방법을 안내했다.</li>
+<li>휴대폰 한 손으로 주요 버튼을 누를 수 있다.</li>
+<li>없는 실적이나 과장된 문구를 쓰지 않았다.</li>
+<li>광고가 붙어도 결과와 조작부를 가리지 않는다.</li>
+</ul>
+
+<h2 id="s9">9. 자주 묻는 질문</h2>
+<p><strong>Q. 정적 파일만으로 환율 같은 실시간 정보를 보여 줄 수 있나요?</strong> 보여 줄 수 있습니다. 브라우저가 공개 API에서 현재 환율을 받아 계산하고, 인터넷이 끊기면 마지막으로 받아 둔 환율로 계산합니다. 중요한 것은 <strong>사용자가 입력한 금액은 어디로도 보내지 않는다</strong>는 점입니다.</p>
+<p><strong>Q. 무료로 운영하는데 비용이 나오지 않나요?</strong> 정적 호스팅과 도메인 비용은 운영자가 부담합니다. 그래서 광고를 붙일 때도 사용 흐름을 해치지 않는 자리에만 두고, 기능 자체는 계속 무료로 열어 둡니다.</p>
+<p><strong>Q. 도구가 많아지면 품질이 떨어지지 않나요?</strong> 그래서 새 도구를 늘리기 전에 기존 도구가 실제로 쓰이는지, 어디서 막히는지 먼저 살핍니다. 하나를 내놓으면 그 도구의 안내 글(가이드)과 개인정보처리방침을 함께 정리하는 것도 같은 이유입니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                <li><a href="#s1">1. 한 번에 한 가지 문제만 푼다</a></li>
+                <li><a href="#s2">2. 서버가 필요 없는 일은 서버 없이 한다</a></li>
+                <li><a href="#s3">3. 저장은 최소한만, 기기 안에만</a></li>
+                <li><a href="#s4">4. 광고가 있어도 기능을 잠그지 않는다</a></li>
+                <li><a href="#s5">5. 확인된 것만 화면에 올린다</a></li>
+                <li><a href="#s6">6. 모바일 한 손을 먼저 생각한다</a></li>
+                <li><a href="#s7">7. 지금 운영 중인 무료 서비스</a></li>
+                <li><a href="#s8">8. 직접 무료 도구를 만들 때 체크리스트</a></li>
+                <li><a href="#s9">9. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">직접 써 보기</p>
+                <a class="guide-service-link" href="https://hancum.com/" target="_blank" rel="noopener">
+                  <b>한컴 웹 놀이터</b>
+                  <span>행동 MBTI, 생활 계산기, 웹게임, 오락실, 이력서 도우미까지 — 설치·가입 없이 쓰는 무료 서비스 허브.</span>
+                  <em>hancum.com ↗</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/localstorage-web-tools.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</b>
+              <span class="g-desc">입력값을 서버로 보내지 않고 브라우저 localStorage에만 저장하는 웹 도구가 왜 안전한지, 쿠키·서버 DB와 무엇이 다른지, 그리고 localStorage에 절대 넣으면 안 되는 정보를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/one-hand-mobile-ui.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</b>
+              <span class="g-desc">엄지가 닿는 영역에 주요 버튼 배치, 44px 이상 터치 목표, 입력 최소화, 손가락에 가리지 않는 고정 바와 가로 넘침 방지, 즉각 피드백과 되돌리기까지 한 손 조작 웹 화면의 5가지 원칙을 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/webdrama-cut-principles.html">
+              <span class="g-cat">글쓰기·콘텐츠</span>
+              <b>1분 웹드라마·플립북 애니메이션을 가볍게 만드는 컷 연출 원리</b>
+              <span class="g-desc">1분 쇼츠형 웹드라마와 플립북 애니메이션을 적은 컷으로 완성도 있게 만드는 컷 연출 원리 — 한 컷 한 메시지, 넓게에서 가까이, 시선과 여백, 리듬, 자막·소리 분담 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>
