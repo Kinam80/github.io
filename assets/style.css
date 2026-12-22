@@ -33,6 +33,8 @@
   --amber-soft: #fdf2df;
   --rose: #c23a5c;
   --rose-soft: #fdeef2;
+  --kids: #c2573f;
+  --kids-soft: #ffeede;
 
   --glow-a: #dbe4ff;
   --glow-b: #d9f4ec;
@@ -88,6 +90,8 @@
   --amber-soft: #2c2314;
   --rose: #ff9db4;
   --rose-soft: #2c1520;
+  --kids: #ffb08c;
+  --kids-soft: #2c1a12;
 
   --glow-a: #16224a;
   --glow-b: #0e2c2a;
@@ -2756,6 +2760,15 @@ button {
 
 .sc-6 .sc-ico {
   background: var(--brand-soft);
+}
+
+/* Service card 07 — 우리들의 어린이집 (kids.hancum.com) */
+.sc-7 {
+  --card-accent: var(--kids);
+}
+
+.sc-7 .sc-ico {
+  background: var(--kids-soft);
 }
 
 .service-card .sc-inline-link {
