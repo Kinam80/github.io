@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>이용약관 · HANCUM 한컴 스튜디오</title>
+    <meta
+      name="description"
+      content="hancum.com과 한컴 스튜디오 웹 서비스의 이용약관입니다. 회원가입 없는 무료 서비스의 이용 조건, 지식재산권, 금지행위, 광고·외부 서비스, 책임의 한계를 담았습니다."
+    />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://hancum.com/terms/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/terms/" />
+    <meta property="og:title" content="이용약관 · HANCUM 한컴 스튜디오" />
+    <meta
+      property="og:description"
+      content="한컴 스튜디오 웹 서비스 이용약관. 무료 서비스의 이용 조건, 지식재산권, 금지행위, 책임의 한계를 안내합니다."
+    />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="이용약관 · HANCUM" />
+    <meta name="twitter:description" content="hancum.com 웹 서비스의 이용약관." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://hancum.com/terms/#webpage",
+        "url": "https://hancum.com/terms/",
+        "name": "이용약관 · HANCUM 한컴 스튜디오",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "isPartOf": { "@id": "https://hancum.com/#website" },
+        "publisher": { "@id": "https://hancum.com/#organization" }
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+        <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span>TERMS</p>
+          <h1>이용약관</h1>
+          <p class="lead">
+            한컴 스튜디오의 웹 서비스는 회원가입 없이 누구나 무료로 이용합니다. 무엇을 할 수 있고,
+            어디까지 보장하며, 서로 무엇을 지켜야 하는지를 이 문서에 적었습니다.
+          </p>
+          <div class="page-meta">
+            <span class="chip chip-brand">시행일 2026년 12월 26일</span>
+            <span class="chip">버전 1.0</span>
+            <span class="chip">적용 범위: hancum.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="policy">
+            <p class="callout">
+              <strong>한 줄 요약</strong> — 회원가입도 결제도 없습니다. 개인 용도로 자유롭게 쓰시고,
+              불법 행위·자동화 대량 요청·무단 복제는 하지 말아 주세요. 정보성 내용은 참고용이며
+              최종 판단과 책임은 이용자에게 있습니다.
+            </p>
+
+            <section aria-labelledby="t1">
+              <h2 id="t1"><span class="num">01</span>목적</h2>
+              <p>
+                이 이용약관(이하 “약관”)은 한컴 스튜디오(이하 “스튜디오”)가 운영하는
+                <strong>hancum.com</strong> 및 그 하위 도메인에서 제공하는 웹 도구·게임·콘텐츠 등
+                서비스(이하 “서비스”)의 이용 조건과 절차, 스튜디오와 이용자의 권리·의무를 정합니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t2">
+              <h2 id="t2"><span class="num">02</span>정의</h2>
+              <ul>
+                <li><strong>“서비스”</strong> — hancum.com과 그 하위 도메인(mbti·tools·play·game·kids·resume 등)에서 제공하는 모든 무료 웹 서비스</li>
+                <li><strong>“이용자”</strong> — 서비스를 방문하거나 이용하는 사람</li>
+                <li><strong>“콘텐츠”</strong> — 서비스에 있는 글, 그림, 사진, 음원, 동요, 동화, 게임, 소프트웨어, 안내문 등</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="t3">
+              <h2 id="t3"><span class="num">03</span>약관의 게시와 변경</h2>
+              <p>
+                스튜디오는 이 약관을 서비스 화면에 게시합니다. 서비스를 이용하면 이 약관에 동의한
+                것으로 봅니다.
+              </p>
+              <p>
+                스튜디오는 관련 법령을 지키는 범위에서 약관을 바꿀 수 있습니다. 바꿀 때는 변경 내용과
+                시행일을 이 페이지에 게시하며, 이용자에게 불리한 변경은 시행일 이전에 서비스 첫 화면에서
+                알립니다. 변경된 약관의 시행일 이후에도 서비스를 계속 이용하면 변경에 동의한 것으로
+                봅니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t4">
+              <h2 id="t4"><span class="num">04</span>서비스의 내용</h2>
+              <p>
+                스튜디오는 다음을 회원가입 없이 무료로 제공합니다.
+              </p>
+              <ul>
+                <li>생활 계산·환율·문자 수 세기 같은 웹 도구</li>
+                <li>행동 기반 MBTI, 퍼즐·카드·보드게임 등 놀이</li>
+                <li>어린이집 동요·동화·게임 등 교육·놀이 콘텐츠</li>
+                <li>금융·증시 등 정보를 정리한 브리핑과 가이드, 이력서·자소서 작성 보조 도구</li>
+              </ul>
+              <p>
+                금융·증시·법령·의학 등에 관한 내용은 <strong>일반적인 정보 제공과 참고</strong>를
+                목적으로 하며 투자 권유나 전문가 자문이 아닙니다. 서비스 이용에 따른 최종 판단과
+                책임은 이용자에게 있습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t5">
+              <h2 id="t5"><span class="num">05</span>이용자의 의무</h2>
+              <p>이용자는 다음 행위를 해서는 안 됩니다.</p>
+              <ul>
+                <li>법령을 위반하거나 다른 사람의 권리(초상권·저작권·개인정보 등)를 침해하는 행위</li>
+                <li>자동화 프로그램·봇 등으로 서비스에 대량의 요청을 보내 과도한 부하를 주는 행위</li>
+                <li>서비스의 정상적인 운영을 방해하거나 보안을 우회·취약점을 악용하는 행위</li>
+                <li>스튜디오의 허락 없이 콘텐츠를 복제·수정·배포·판매하는 행위</li>
+                <li>서비스에서 얻은 정보를 무단으로 수집·판매하거나 다른 서비스로 이동시키는 행위</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="t6">
+              <h2 id="t6"><span class="num">06</span>지식재산권</h2>
+              <p>
+                서비스에 포함된 콘텐츠는 스튜디오가 직접 만들었거나 정당한 권리를 갖고 사용합니다.
+                저작권 등 지식재산권은 스튜디오 또는 정당한 권리자에게 있습니다.
+              </p>
+              <p>
+                이용자는 개인적이고 비영리적인 이용을 위해 콘텐츠를 사용할 수 있습니다. 그 밖의
+                복제·전송·배포·전시·개작·상업적 이용은 스튜디오의 사전 허락을 받아야 합니다. 특히
+                어린이집 동요·동화·그림·음원은 저작권 보호 대상이므로 허락 없이 다시 올리거나
+                판매하지 말아 주세요.
+              </p>
+            </section>
+
+            <section aria-labelledby="t7">
+              <h2 id="t7"><span class="num">07</span>광고와 외부 서비스</h2>
+              <p>
+                서비스는 운영 비용을 마련하기 위해 <strong>Google AdSense</strong> 등 제3자 광고를
+                게재할 수 있습니다. 광고와 관련된 쿠키·정보 처리에 대해서는
+                <a href="/privacy/">개인정보처리방침</a>의 제3자 광고 고지에서 설명합니다.
+              </p>
+              <p>
+                서비스는 YouTube, Instagram, TikTok, GitHub 등 외부 사이트로 연결되는 링크나
+                삽입된 콘텐츠를 포함할 수 있습니다. 외부 서비스의 내용과 약관, 개인정보 처리에는
+                해당 사업자의 정책이 적용되며 스튜디오는 이에 책임지지 않습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t8">
+              <h2 id="t8"><span class="num">08</span>서비스의 변경·중단과 책임의 한계</h2>
+              <p>
+                스튜디오는 서비스의 내용을 바꾸거나 일부 또는 전부를 중단할 수 있습니다. 무료로
+                제공되는 서비스이므로 사전 통지 없이 변경·중단될 수 있습니다.
+              </p>
+              <p>
+                서비스는 “있는 그대로” 제공됩니다. 스튜디오는 정보의 정확성·최신성·완전성과
+                서비스가 끊기지 않고 오류 없이 작동함을 보장하지 않습니다.
+              </p>
+              <p>
+                스튜디오의 고의 또는 중대한 과실이 없는 한, 서비스 이용이나 이용할 수 없음으로
+                이용자에게 생긴 손해(정보의 손실, 기대 이익, 투자 판단의 결과, 제3자와의 분쟁 등)에
+                대해 책임지지 않습니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t9">
+              <h2 id="t9"><span class="num">09</span>준거법과 분쟁 해결</h2>
+              <p>
+                이 약관은 대한민국 법률에 따라 해석됩니다. 서비스 이용과 관련해 분쟁이 생기면
+                당사자는 성실히 협의해 해결하고, 협의가 되지 않으면 대한민국 법원의 관할에 따릅니다.
+              </p>
+            </section>
+
+            <section aria-labelledby="t10">
+              <h2 id="t10"><span class="num">10</span>문의처</h2>
+              <p>
+                약관이나 서비스 이용에 관한 문의는 아래 창구로 보내 주세요.
+              </p>
+              <ul>
+                <li><strong>운영</strong> — 권기남 (한컴 스튜디오)</li>
+                <li>
+                  <strong>이메일</strong> —
+                  <a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a>
+                </li>
+                <li>
+                  <strong>문의 페이지</strong> — <a href="/contact/">hancum.com/contact/</a>
+                </li>
+              </ul>
+              <p>
+                이 약관의 현재 버전은 <strong>1.0</strong>, 시행일은
+                <strong>2026년 12월 26일</strong>입니다.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+        <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+              <li>
+                <a href="https://kids.hancum.com/" target="_blank" rel="noopener">우리들의 어린이집</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+              <li><a href="/terms/">이용약관</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
+  </body>
+</html>
