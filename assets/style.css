@@ -529,8 +529,8 @@ button {
 /* 6. Hero ------------------------------------------------------------------ */
 .hero {
   position: relative;
-  padding-top: clamp(40px, 6vw, 78px);
-  padding-bottom: clamp(50px, 7vw, 96px);
+  padding-top: clamp(20px, 2.3vw, 30px);
+  padding-bottom: clamp(12px, 1.3vw, 16px);
   overflow: hidden;
 }
 
@@ -560,7 +560,7 @@ button {
 }
 
 .hero h1 {
-  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  font-size: clamp(1.95rem, 3.5vw, 2.85rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.045em;
@@ -571,11 +571,11 @@ button {
 }
 
 .hero-lead {
-  margin-top: clamp(18px, 2.4vw, 24px);
+  margin-top: clamp(10px, 1.2vw, 15px);
   max-width: 30em;
   color: var(--muted);
-  font-size: clamp(1rem, 1.6vw, 1.1rem);
-  line-height: 1.76;
+  font-size: clamp(0.98rem, 1.45vw, 1.04rem);
+  line-height: 1.68;
 }
 
 .hero-lead strong {
@@ -584,14 +584,14 @@ button {
 }
 
 .hero .btn-row {
-  margin-top: clamp(26px, 3.2vw, 34px);
+  margin-top: clamp(14px, 1.6vw, 18px);
 }
 
 .hero-points {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 20px;
-  margin-top: 26px;
+  margin-top: 12px;
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 550;
@@ -2230,6 +2230,7 @@ button {
   }
 
   .hero h1 {
+    font-size: 2.05rem;
     letter-spacing: -0.04em;
   }
 
@@ -2912,5 +2913,503 @@ button {
 
   .prose table {
     min-width: 400px;
+  }
+}
+
+/* 18. Featured — 지금 바로 즐기기 (hancum.com 대문 v2) ---------------------- */
+.has-featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured {
+  position: relative;
+  padding-top: 0;
+  padding-bottom: clamp(24px, 3.4vw, 42px);
+}
+
+.featured-band {
+  position: relative;
+  padding: clamp(9px, 1vw, 12px);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(820px 260px at 0% 0%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%),
+    radial-gradient(820px 260px at 100% 0%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 70%),
+    color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.featured-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-bottom: clamp(6px, 0.7vw, 9px);
+}
+
+.featured-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: clamp(1.12rem, 1.65vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.featured-fire {
+  font-size: 0.95em;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(244, 114, 52, 0.35));
+}
+
+.featured-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.1vw, 13px);
+}
+
+.feat-card {
+  --fc-accent: var(--brand);
+  --fc-soft: var(--brand-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--fc-accent);
+}
+
+.feat-water {
+  --fc-accent: var(--brand);
+  --fc-soft: var(--brand-soft);
+}
+
+.feat-water::before {
+  background: linear-gradient(90deg, #2f46e0, #6a56ee 34%, #c23a5c 66%, #d08a1c);
+}
+
+.feat-play {
+  --fc-accent: var(--teal);
+  --fc-soft: var(--teal-soft);
+}
+
+.feat-books {
+  --fc-accent: var(--amber);
+  --fc-soft: var(--amber-soft);
+}
+
+.feat-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--fc-accent) 42%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+.feat-card:focus-within {
+  border-color: color-mix(in srgb, var(--fc-accent) 52%, var(--line));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc-accent) 20%, transparent), var(--shadow-md);
+}
+
+.feat-hit {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feat-hit:focus-visible {
+  outline: none;
+}
+
+.feat-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.feat-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--fc-soft);
+  color: var(--fc-accent);
+}
+
+.feat-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.feat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.feat-chips .chip {
+  padding: 3px 8px;
+  font-size: 0.66rem;
+}
+
+.feat-arrow {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-left: auto;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--fc-accent);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.feat-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.feat-card:hover .feat-arrow {
+  transform: translate(2px, -2px);
+  background: var(--fc-soft);
+}
+
+.feat-name {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(0.98rem, 1.15vw, 1.04rem);
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.32;
+}
+
+.feat-text {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.feat-hit .feat-text {
+  margin-bottom: 7px;
+}
+
+/* 게임 카드의 빈 높이를 채우는 보조 칩 — 데스크톱 3열에서만 표시 */
+.feat-tags {
+  display: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.feat-tags .chip {
+  padding: 3px 8px;
+  font-size: 0.64rem;
+}
+
+.feat-hit .feat-cta {
+  margin-top: 7px;
+}
+
+@media (min-width: 1021px) {
+  .feat-tags {
+    display: flex;
+  }
+}
+
+.feat-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: auto;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #2f46e0 0%, #5a48ee 100%);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(47, 70, 224, 0.7);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.feat-cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.feat-play .feat-cta {
+  background: linear-gradient(135deg, #0a7d63 0%, #0b6e8f 100%);
+  box-shadow: 0 8px 18px -10px rgba(11, 110, 143, 0.65);
+}
+
+.feat-card:hover .feat-cta {
+  transform: translateY(-1px);
+}
+
+/* Card ③ — 출간 전자책 · 퍼즐북 */
+.feat-books .feat-top {
+  margin-bottom: 5px;
+}
+
+.feat-booklinks {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feat-booklinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 26px;
+  padding: 2px 5px 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.feat-booklinks a:hover {
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--line));
+  background: var(--amber-soft);
+  transform: translateX(2px);
+}
+
+.feat-booklinks a:focus-visible,
+.feat-amz a:focus-visible {
+  outline: 2px solid var(--fc-accent, var(--brand));
+  outline-offset: 2px;
+}
+
+.fbl-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fbl-side {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.62rem;
+  font-weight: 750;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.feat-booklinks a:hover .fbl-side {
+  background: var(--surface);
+}
+
+.feat-amz {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.feat-amz a {
+  color: var(--brand-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Responsive — 태블릿 이하에서는 강조 카드를 대문 맨 위(헤더 바로 아래)로 */
+@media (max-width: 1020px) {
+  .has-featured > .featured {
+    order: -1;
+  }
+
+  .featured {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .feat-card {
+    padding: 11px 13px;
+  }
+
+  .feat-top {
+    margin-bottom: 6px;
+  }
+
+  .feat-ico {
+    width: 32px;
+    height: 32px;
+  }
+
+  .feat-ico svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .feat-name {
+    font-size: 1.02rem;
+  }
+
+  .feat-text {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .feat-hit .feat-text {
+    margin-bottom: 8px;
+  }
+
+  .feat-cta {
+    min-height: 36px;
+    font-size: 0.82rem;
+  }
+
+  .feat-booklinks {
+    gap: 4px;
+    margin-top: 7px;
+  }
+
+  .feat-booklinks a {
+    min-height: 36px;
+    padding: 4px 6px 4px 10px;
+    border-radius: 11px;
+  }
+
+  .fbl-title {
+    font-size: 0.82rem;
+  }
+
+  .fbl-side {
+    padding: 3px 7px;
+    font-size: 0.68rem;
+  }
+
+  .feat-amz {
+    margin-top: 6px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .featured {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .featured-band {
+    padding: 11px;
+    border-radius: 22px;
+  }
+
+  .featured-head {
+    margin-bottom: 8px;
+  }
+
+  .featured-title {
+    font-size: 1.18rem;
+  }
+
+  .featured-sub {
+    display: none;
+  }
+
+  .feat-card {
+    padding: 10px 12px;
+    border-radius: 18px;
+  }
+
+  .feat-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .feat-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .feat-name {
+    font-size: 1.02rem;
+  }
+
+  .feat-text {
+    margin-top: 3px;
+    font-size: 0.79rem;
+    line-height: 1.48;
+  }
+
+  .feat-cta {
+    min-height: 36px;
+    font-size: 0.82rem;
+  }
+
+  .feat-booklinks {
+    margin-top: 8px;
+    gap: 5px;
+  }
+
+  .feat-booklinks a {
+    min-height: 40px;
+    padding: 4px 6px 4px 10px;
+  }
+
+  .fbl-title {
+    font-size: 0.83rem;
+  }
+
+  .fbl-side {
+    padding: 4px 8px;
+    font-size: 0.69rem;
   }
 }
