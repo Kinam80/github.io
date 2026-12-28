@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>글자 수 · 바이트 세기 — 공백 포함·제외와 UTF-8·EUC-KR 실시간 계산 · HANCUM 도구</title>
+    <meta name="description" content="공백 포함·제외 글자 수, 단어 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 붙여넣기만 하면 실시간으로 세는 무료 도구입니다. 자기소개서·이력서·문자 글자 제한 확인에 쓰고, 입력값은 브라우저 안에서만 계산합니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/tools/char-counter/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/tools/char-counter/" />
+    <meta property="og:title" content="글자 수 · 바이트 세기 — 공백 포함·제외와 UTF-8·EUC-KR 실시간 계산 · HANCUM 도구" />
+    <meta property="og:description" content="공백 포함·제외 글자 수, 단어 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 붙여넣기만 하면 실시간으로 세는 무료 도구입니다. 자기소개서·이력서·문자 글자 제한 확인에 쓰고, 입력값은 브라우저 안에서만 계산합니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="글자 수 · 바이트 세기 — 공백 포함·제외와 UTF-8·EUC-KR 실시간 계산 · HANCUM 도구" />
+    <meta name="twitter:description" content="공백 포함·제외 글자 수, 단어 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 붙여넣기만 하면 실시간으로 세는 무료 도구입니다. 자기소개서·이력서·문자 글자 제한 확인에 쓰고, 입력값은 브라우저 안에서만 계산합니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "도구",
+          "item": "https://hancum.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "글자 수 · 바이트 세기",
+          "item": "https://hancum.com/tools/char-counter/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://hancum.com/tools/char-counter/#app",
+      "name": "글자 수 · 바이트 세기 계산기",
+      "url": "https://hancum.com/tools/char-counter/",
+      "description": "공백 포함·제외 글자 수, 단어 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 실시간으로 세는 무료 도구.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공백 포함 1,000자라고만 적혀 있으면 공백 제외는 몇 자인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정해진 비율은 없습니다. 띄어쓰기가 많은 글은 공백이 15~20%를 차지할 수 있고, 문단이 짧으면 더 적을 수도 있습니다. 이 도구처럼 공백 포함과 공백 제외를 동시에 보여 주는 화면에서 확인하는 것이 가장 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "영문·숫자·이모지는 글자 수와 바이트에서 어떻게 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글자 수 기준에서는 영문 대소문자·숫자·기호·이모지 모두 한 글자로 셉니다. 바이트는 UTF-8에서 영문·숫자·공백이 1바이트, 한글이 3바이트, 이모지가 4바이트입니다. EUC-KR 근사값은 영문·숫자 1바이트, 한글 2바이트로 계산하며 이모지는 2바이트로 근사합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "줄바꿈이나 빈 줄을 넣으면 바이트가 얼마나 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "줄바꿈 문자 하나가 UTF-8·EUC-KR 모두 1바이트입니다. 문단 사이에 빈 줄을 하나 넣으면 줄바꿈이 두 번 들어가 2바이트가 늘어납니다. 바이트 제한이 빠듯한 양식이라면 빈 줄을 줄이는 것만으로도 몇십 바이트를 아낄 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자기소개서 원문을 붙여넣어도 괜찮나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 이 도구는 입력한 글을 서버로 보내지 않고 브라우저 안에서만 셉니다. 페이지를 새로고침하거나 닫으면 입력값은 남지 않으며, 공용 PC라면 계산 뒤 ‘전체 지우기’를 눌러 주세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/tools/" aria-current="page">도구</a>
+          <a href="/guides/">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/tools/">도구</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">글자 수 · 바이트 세기</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>TOOL · 무료 생활 도구</p>
+          <h1>글자 수 · 바이트 세기 — 공백 포함·제외와 UTF-8·EUC-KR 계산</h1>
+          <p class="lead">자기소개서·이력서·문자·SNS 글자 제한을 넣기 전에 붙여넣기만 하세요. 공백 포함·제외 글자 수, 단어 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 실시간으로 보여 줍니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">무료 · 로그인 없음</span>
+            <span class="chip">공백 포함/제외</span>
+            <span class="chip">UTF-8 · EUC-KR</span>
+            <span class="chip">브라우저 계산</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout tool-layout">
+            <article class="prose guide-article">
+<div class="tool-box" id="tool">
+  <div class="tool-box-head">
+    <h2>글자 수 세기</h2>
+    <p>글을 붙여넣으면 아래 숫자가 바로 바뀝니다. 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+  </div>
+  <div class="field full">
+    <label for="cc-text">확인할 글</label>
+    <textarea id="cc-text" placeholder="자기소개서, 문자, 블로그 원고를 여기에 붙여넣어 보세요." spellcheck="false"></textarea>
+    <div class="tool-presets">
+      <button type="button" data-cc-preset="example">예시 문장 넣기</button>
+      <button type="button" data-cc-clear>전체 지우기</button>
+    </div>
+  </div>
+  <div class="tool-results" aria-live="polite">
+    <div class="result-card is-highlight"><span class="result-label">공백 포함</span><b class="result-value" id="cc-with">0자</b><span class="result-sub">띄어쓰기·줄바꿈 포함</span></div>
+    <div class="result-card"><span class="result-label">공백 제외</span><b class="result-value" id="cc-without">0자</b><span class="result-sub">띄어쓰기·줄바꿈 제외</span></div>
+    <div class="result-card"><span class="result-label">단어 수</span><b class="result-value" id="cc-words">0개</b></div>
+    <div class="result-card"><span class="result-label">UTF-8</span><b class="result-value" id="cc-utf8">0 byte</b><span class="result-sub">한글 3 · 영문 1</span></div>
+    <div class="result-card"><span class="result-label">EUC-KR (근사)</span><b class="result-value" id="cc-euckr">0 byte</b><span class="result-sub">한글 2 · 영문 1</span></div>
+    <div class="result-card"><span class="result-label">줄 수</span><b class="result-value" id="cc-lines">0줄</b></div>
+    <div class="result-card"><span class="result-label">문단 수</span><b class="result-value" id="cc-paras">0개</b><span class="result-sub">빈 줄로 구분</span></div>
+  </div>
+  <div class="tool-actions">
+    <button class="btn btn-primary" type="button" id="cc-copy">요약 숫자 복사</button>
+    <span class="tool-msg" id="cc-msg" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<h2 id="s1">1. 사용 방법</h2>
+<p>확인할 글을 위 상자에 붙여넣기만 하면 결과가 실시간으로 바뀝니다. 자기소개서 입력창처럼 글자 수 제한이 있는 곳에 넣기 전에, 공백 포함 글자 수와 공백 제외 글자 수를 함께 확인하세요. 이력서·기업 지원 양식처럼 바이트(Byte) 제한이 있는 곳이라면 UTF-8과 EUC-KR 값을 나란히 보고 더 빡빡한 기준에 맞춥니다. ‘요약 숫자 복사’를 누르면 공백 포함·제외, 바이트, 줄·문단 수를 한 번에 메모로 옮길 수 있습니다.</p>
+<h2 id="s2">2. 글자 수는 ‘무엇을 세는가’에 따라 달라집니다</h2>
+<p>가장 기본이 되는 기준은 공백 포함 글자 수입니다. 띄어쓰기와 줄바꿈까지 모두 한 글자로 셉니다. 반대로 공백 제외 글자 수는 띄어쓰기와 줄바꿈 탭을 빼고 실제 글자만 셉니다. 이 도구는 한 글자씩 코드 포인트 단위로 세기 때문에 이모지도 1자로 셉니다. 줄 수는 엔터로 나뉜 줄, 문단 수는 빈 줄로 구분된 덩어리로 계산합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>세는 기준</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td>공백 포함</td><td>띄어쓰기·줄바꿈·탭 포함 모든 문자</td><td>“안녕하세요” + 빈 줄 + “반가워요” → 11자</td></tr>
+<tr><td>공백 제외</td><td>공백·줄바꿈·탭을 뺀 글자</td><td>같은 글 → 9자</td></tr>
+<tr><td>단어 수</td><td>공백으로 나뉜 덩어리</td><td>같은 글 → 2개</td></tr>
+<tr><td>줄 수</td><td>줄바꿈으로 구분되는 줄</td><td>같은 글 → 3줄</td></tr>
+<tr><td>문단 수</td><td>빈 줄로 구분되는 문단</td><td>같은 글 → 2개</td></tr>
+</tbody>
+</table></div>
+<h2 id="s3">3. 바이트 계산 기준 — UTF-8과 EUC-KR</h2>
+<p>바이트는 글자를 저장하는 최소 단위입니다. 같은 글이라도 인코딩에 따라 값이 달라집니다. 요즘 웹·앱은 대부분 UTF-8을 쓰지만, 오래된 기업 양식이나 문자 메시지 기준은 EUC-KR(CP949) 바이트를 쓰는 경우가 있습니다. 이 도구의 UTF-8 값은 브라우저의 <code>TextEncoder</code>로 실제 인코딩 길이를 재고, EUC-KR 값은 ASCII 1바이트·그 외 문자 2바이트로 근사합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>문자 종류</th><th>UTF-8</th><th>EUC-KR(근사)</th></tr></thead>
+<tbody>
+<tr><td>영문·숫자·공백·줄바꿈</td><td>1 byte</td><td>1 byte</td></tr>
+<tr><td>한글</td><td>3 byte</td><td>2 byte</td></tr>
+<tr><td>이모지</td><td>4 byte</td><td>2 byte(근사)</td></tr>
+<tr><td>“안녕하세요” + 빈 줄 + “반가워요”</td><td>29 byte</td><td>20 byte</td></tr>
+</tbody>
+</table></div>
+<p>그래서 ‘1,000바이트 이하’라는 양식은 EUC-KR 기준으로 한글 약 500자, UTF-8 기준으로는 한글 약 333자에 해당합니다. 어떤 인코딩을 쓰는지 알 수 없다면 두 값을 모두 확인하고 더 빡빡한 기준에 맞춰 쓰는 것이 안전합니다.</p>
+<h2 id="s4">4. 자소서·이력서·문자에서 기준 확인하기</h2>
+<p>자기소개서 입력창에 ‘1,000자 이내’라고 적혀 있는데 기업 양식에는 ‘1,000바이트 이하’라고 적힌 경우가 있습니다. 글자 수 기준인지 바이트 기준인지, 바이트라면 어떤 인코딩인지 먼저 확인하세요. 글자 수가 남아도 바이트 제한을 넘기는 경우가 흔합니다. 빈 줄을 줄이고 중복 문장을 덜어내되, 성과를 보여 주는 숫자와 고유명사는 남기는 것이 좋습니다.</p>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3 class="faq-q">공백 포함 1,000자라고만 적혀 있으면 공백 제외는 몇 자인가요?</h3>
+<p>정해진 비율은 없습니다. 띄어쓰기가 많은 글은 공백이 15~20%를 차지할 수 있고, 문단이 짧으면 더 적을 수도 있습니다. 이 도구처럼 공백 포함과 공백 제외를 동시에 보여 주는 화면에서 확인하는 것이 가장 정확합니다.</p>
+<h3 class="faq-q">영문·숫자·이모지는 글자 수와 바이트에서 어떻게 세나요?</h3>
+<p>글자 수 기준에서는 영문 대소문자·숫자·기호·이모지 모두 한 글자로 셉니다. 바이트는 UTF-8에서 영문·숫자·공백이 1바이트, 한글이 3바이트, 이모지가 4바이트입니다. EUC-KR 근사값은 영문·숫자 1바이트, 한글 2바이트로 계산하며 이모지는 2바이트로 근사합니다.</p>
+<h3 class="faq-q">줄바꿈이나 빈 줄을 넣으면 바이트가 얼마나 늘어나나요?</h3>
+<p>줄바꿈 문자 하나가 UTF-8·EUC-KR 모두 1바이트입니다. 문단 사이에 빈 줄을 하나 넣으면 줄바꿈이 두 번 들어가 2바이트가 늘어납니다. 바이트 제한이 빠듯한 양식이라면 빈 줄을 줄이는 것만으로도 몇십 바이트를 아낄 수 있습니다.</p>
+<h3 class="faq-q">자기소개서 원문을 붙여넣어도 괜찮나요?</h3>
+<p>네. 이 도구는 입력한 글을 서버로 보내지 않고 브라우저 안에서만 셉니다. 페이지를 새로고침하거나 닫으면 입력값은 남지 않으며, 공용 PC라면 계산 뒤 ‘전체 지우기’를 눌러 주세요.</p>
+              <div class="callout"><strong>이 글의 기준</strong> — 계산은 모두 방문자의 브라우저 안에서만 실행되며, 입력한 값은 서버로 전송·저장되지 않습니다. 기준은 2026년 12월 29일 확인한 내용이며, 제도·요금·표기 기준은 바뀔 수 있습니다.</div>
+              <p class="guide-update"><strong>업데이트 기록 (2026-12-29)</strong> — hancum.com/tools/에 처음 발행했습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="도구 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 페이지 목차</p>
+                <ol>
+                  <li><a href="#s1">1. 사용 방법</a></li>
+                  <li><a href="#s2">2. 글자 수는 ‘무엇을 세는가’에 따라 달라집니다</a></li>
+                  <li><a href="#s3">3. 바이트 계산 기준 — UTF-8과 EUC-KR</a></li>
+                  <li><a href="#s4">4. 자소서·이력서·문자에서 기준 확인하기</a></li>
+                  <li><a href="#faq">자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">다른 도구</p>
+                <div class="service-list">
+                  <a href="/tools/dutch-pay/"><b>더치페이 · 정산 계산기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/unit-converter/"><b>단위 변환기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/random-picker/"><b>랜덤 뽑기 · 팀 나누기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/"><b>도구 모음 전체</b><span>4종 한눈에 보기</span></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+              <li>
+                <a href="https://kids.hancum.com/" target="_blank" rel="noopener">우리들의 어린이집</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+              <li><a href="/terms/">이용약관</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
+    <script>
+      (function () {
+        "use strict";
+        var ta = document.getElementById("cc-text");
+        var msg = document.getElementById("cc-msg");
+        var out = {
+          with: document.getElementById("cc-with"),
+          without: document.getElementById("cc-without"),
+          words: document.getElementById("cc-words"),
+          utf8: document.getElementById("cc-utf8"),
+          euckr: document.getElementById("cc-euckr"),
+          lines: document.getElementById("cc-lines"),
+          paras: document.getElementById("cc-paras")
+        };
+        if (!ta) return;
+        var enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+        function countText(input) {
+          var text = input || "";
+          var chars = Array.from(text);
+          var visible = chars.filter(function (ch) { return !/[\s\u00a0]/.test(ch); });
+          var euc = 0;
+          for (var i = 0; i < chars.length; i += 1) {
+            var cp = chars[i].codePointAt(0) || 0;
+            euc += cp <= 0x7f ? 1 : 2;
+          }
+          var utf8 = enc ? enc.encode(text).length : euc;
+          var lines = text.length === 0 ? 0 : text.split(/\r\n|\r|\n/).length;
+          var trimmed = text.trim();
+          var paras = trimmed.length === 0 ? 0 : trimmed.split(/\n\s*\n/).map(function (b) { return b.trim(); }).filter(Boolean).length;
+          var words = trimmed.length === 0 ? 0 : trimmed.split(/\s+/).length;
+          return { cw: chars.length, cwo: visible.length, words: words, utf8: utf8, euc: euc, lines: lines, paras: paras };
+        }
+        function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+        function render() {
+          var s = countText(ta.value);
+          out.with.textContent = fmt(s.cw) + "자";
+          out.without.textContent = fmt(s.cwo) + "자";
+          out.words.textContent = fmt(s.words) + "개";
+          out.utf8.textContent = fmt(s.utf8) + " byte";
+          out.euckr.textContent = fmt(s.euc) + " byte";
+          out.lines.textContent = fmt(s.lines) + "줄";
+          out.paras.textContent = fmt(s.paras) + "개";
+          return s;
+        }
+        function flash(t) {
+          if (!msg) return;
+          msg.textContent = t;
+          clearTimeout(flash._t);
+          flash._t = setTimeout(function () { msg.textContent = ""; }, 2200);
+        }
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+          }
+          return Promise.resolve(legacyCopy(text));
+        }
+        function legacyCopy(text) {
+          var el = document.createElement("textarea");
+          el.value = text;
+          el.setAttribute("readonly", "");
+          el.style.position = "fixed";
+          el.style.top = "-1000px";
+          document.body.appendChild(el);
+          el.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(el);
+          return ok;
+        }
+        ta.addEventListener("input", render);
+        document.querySelector("[data-cc-clear]").addEventListener("click", function () { ta.value = ""; render(); ta.focus(); });
+        document.querySelector("[data-cc-preset]").addEventListener("click", function () {
+          ta.value = "안녕하세요\n\n반가워요";
+          render();
+        });
+        document.getElementById("cc-copy").addEventListener("click", function () {
+          var s = render();
+          var text = "공백 포함 " + s.cw + "자 / 공백 제외 " + s.cwo + "자\n단어 " + s.words + "개 / 줄 " + s.lines + " / 문단 " + s.paras + "\nUTF-8 " + s.utf8 + " byte / EUC-KR " + s.euc + " byte";
+          copyText(text).then(function (ok) { flash(ok ? "복사됨" : "복사에 실패했어요. 직접 선택해 주세요."); });
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>

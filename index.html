@@ -26,7 +26,7 @@
     <title>한컴 웹 놀이터 — 무료 행동 MBTI · 생활 계산기 · 웹게임 · 이력서 · 가이드</title>
     <meta
       name="description"
-      content="무료 행동 MBTI 성향 테스트, 3초 생활 계산기, 설치 없이 바로 즐기는 추억의 오락실과 웹게임, AI 이력서 도우미와 읽을거리 가이드 15편까지. 가입·설치 없이 브라우저에서 바로 쓰는 한컴의 무료 웹 놀이터입니다."
+      content="무료 행동 MBTI 성향 테스트, 3초 생활 계산기, 설치 없이 바로 즐기는 추억의 오락실과 웹게임, AI 이력서 도우미와 hancum.com에서 바로 쓰는 도구 4종, 읽을거리 가이드 16편까지. 가입·설치 없이 브라우저에서 바로 쓰는 한컴의 무료 웹 놀이터입니다."
     />
     <meta name="author" content="권기남 · HANCUM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -60,7 +60,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
     <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/assets/style.css?v=20261227a" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
 
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
@@ -122,6 +122,7 @@
 
         <nav class="nav" aria-label="주요 메뉴">
           <a href="/" aria-current="page">홈</a>
+          <a href="/tools/">도구</a>
           <a href="/guides/">가이드</a>
           <a href="/about/">스튜디오 소개</a>
           <a href="/privacy/">개인정보처리방침</a>
@@ -170,7 +171,19 @@
             </p>
 
             <div class="btn-row">
-              <a class="btn btn-primary" href="#services">
+              <a class="btn btn-primary" href="/tools/">
+                무료 도구 바로 쓰기
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="#services">
                 서비스 살펴보기
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
@@ -182,18 +195,7 @@
                   />
                 </svg>
               </a>
-              <a class="btn btn-secondary" href="/about/">
-                스튜디오 소개
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M5 12h14M13 6l6 6-6 6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </a>
+              <a class="btn btn-ghost" href="/about/">스튜디오 소개</a>
             </div>
 
             <ul class="hero-points">
@@ -569,6 +571,47 @@
         </div>
       </section>
 
+      <!-- Tools: 바로 쓰는 생활 도구 -->
+      <section class="section tools-home" id="tools" aria-labelledby="tools-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>FREE TOOLS</p>
+            <h2 class="section-title" id="tools-title">설치 없이 바로 쓰는 생활 도구 4종</h2>
+            <p class="section-desc">
+              글자 수 세기, 더치페이 정산, 단위 변환, 랜덤 뽑기 — 입력은 브라우저 안에서만 계산하고
+              서버로 보내지 않습니다. hancum.com 안에서 바로 열어 보세요.
+            </p>
+          </div>
+          <div class="tool-home-grid reveal">
+            <a class="tool-home-card" href="/tools/char-counter/">
+              <span class="th-ico th-ico-blue" aria-hidden="true">가</span>
+              <b>글자 수 · 바이트 세기</b>
+              <span>공백 포함·제외 글자 수, UTF-8·EUC-KR 바이트, 줄·문단 수를 실시간으로.</span>
+              <em>바로 쓰기 →</em>
+            </a>
+            <a class="tool-home-card" href="/tools/dutch-pay/">
+              <span class="th-ico th-ico-teal" aria-hidden="true">₩</span>
+              <b>더치페이 · 정산 계산기</b>
+              <span>총액과 인원만 넣으면 10원·100원·1,000원 단위 1인당 금액과 정산 문구까지.</span>
+              <em>바로 쓰기 →</em>
+            </a>
+            <a class="tool-home-card" href="/tools/unit-converter/">
+              <span class="th-ico th-ico-amber" aria-hidden="true">↔</span>
+              <b>단위 변환기</b>
+              <span>평↔㎡, 인치↔cm, 파운드↔kg, 화씨↔섭씨, KB↔MiB까지 한 번에.</span>
+              <em>바로 쓰기 →</em>
+            </a>
+            <a class="tool-home-card" href="/tools/random-picker/">
+              <span class="th-ico th-ico-violet" aria-hidden="true">🎲</span>
+              <b>랜덤 뽑기 · 팀 나누기</b>
+              <span>제비뽑기 대신 중복 없는 뽑기, 전체 순서 정하기, 팀 나누기까지.</span>
+              <em>바로 쓰기 →</em>
+            </a>
+          </div>
+          <p class="guide-more"><a href="/tools/">도구 모음 전체 보기 →</a></p>
+        </div>
+      </section>
+
       <!-- Services -->
       <section class="section services" id="services" aria-labelledby="services-title">
         <div class="wrap">
@@ -858,7 +901,7 @@
                   class="chip"
                   data-play-count
                   title="play.hancum.com 게임 목록에서 자동으로 읽은 숫자입니다."
-                  >11종 플레이 가능</span
+                  >20종 플레이 가능</span
                 >
                 <span class="chip">진행은 브라우저에만</span>
               </div>
@@ -1018,7 +1061,7 @@
             <h2 class="section-title" id="guides-title">최신 가이드 · 읽을거리</h2>
             <p class="section-desc">
               맞고 점수 계산부터 행동 MBTI 성향 코드, 생활 계산과 웹 도구 이야기까지 — 직접 쓰고
-              확인한 기준으로 정리한 15편의 가이드입니다. 카테고리를 골라 바로 열어 보세요.
+              확인한 기준으로 정리한 16편의 가이드입니다. 카테고리를 골라 바로 열어 보세요.
             </p>
           </div>
 
@@ -1060,8 +1103,9 @@
           </div>
 
           <div class="guide-home-cat">
-            <h3>웹·만들기 <span>3편</span></h3>
+            <h3>웹·만들기 <span>4편</span></h3>
             <ul>
+              <li><a href="/guides/github-pages-free-subdomain-architecture/">GitHub Pages 무료 호스팅으로 루트·서브도메인 6개 운영하는 구조</a></li>
               <li><a href="/guides/localstorage-web-tools.html">서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</a></li>
               <li><a href="/guides/one-hand-mobile-ui.html">스마트폰 한 손 조작을 기준으로 웹 화면을 설계하는 5가지 원칙</a></li>
               <li><a href="/guides/instant-web-tool-philosophy.html">로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</a></li>
@@ -1069,7 +1113,7 @@
           </div>
           </div>
 
-          <p class="guide-more"><a href="/guides/">가이드 허브에서 15편 전체 보기 →</a></p>
+          <p class="guide-more"><a href="/guides/">가이드 허브에서 16편 전체 보기 →</a></p>
         </div>
       </section>
 
@@ -1200,7 +1244,7 @@
               </div>
               <div class="quick-links">
                 <a class="quick-link" href="/guides/">
-                  가이드 15편
+                  가이드 16편
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
                       d="M5 12h14M13 6l6 6-6 6"
@@ -1432,6 +1476,7 @@
             <h4>스튜디오</h4>
             <ul>
               <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
               <li><a href="/guides/">가이드</a></li>
               <li><a href="/about/">스튜디오 소개</a></li>
               <li><a href="/contact/">문의</a></li>

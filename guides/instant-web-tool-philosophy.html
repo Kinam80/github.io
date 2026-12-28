@@ -41,7 +41,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학" />
     <meta property="article:published_time" content="2026-12-20" />
-    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-29" />
     <meta property="article:section" content="웹·만들기" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학 · HANCUM 가이드" />
@@ -54,7 +54,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
     <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
 
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
@@ -71,7 +71,7 @@
       "description": "링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계, 확인된 것만 표시하기 — 를 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://hancum.com/guides/instant-web-tool-philosophy.html",
       "author": {
         "@type": "Person",
@@ -145,6 +145,7 @@
 
         <nav class="nav" aria-label="주요 메뉴">
           <a href="/">홈</a>
+          <a href="/tools/">도구</a>
           <a href="/guides/" aria-current="page">가이드</a>
           <a href="/about/">스튜디오 소개</a>
           <a href="/privacy/">개인정보처리방침</a>
@@ -190,9 +191,9 @@
           <p class="lead">도구를 만들 때 기능을 더하는 것보다 “아무것도 요구하지 않는 것”이 더 어려울 때가 많습니다. 로그인 창도, 설치 안내도, 동의 팝업도 없이 링크를 열면 바로 결과가 나오는 구조를 만드는 원칙을 정리합니다.</p>
           <div class="page-meta">
             <span class="chip chip-brand">웹·만들기</span>
-            <span class="chip">약 7분</span>
+            <span class="chip">약 4분</span>
             <span class="chip">2026년 12월 20일</span>
-            <span class="chip">가이드 15 / 15</span>
+            <span class="chip">가이드 15 / 16</span>
           </div>
         </div>
       </div>
@@ -202,6 +203,8 @@
           <div class="guide-layout">
             <article class="prose guide-article">
 <p>생활 계산 하나 하려고 앱을 설치하고, 계정을 만들고, 권한을 허용하는 일은 피곤합니다. <a href="https://hancum.com/" target="_blank" rel="noopener">한컴 웹 놀이터</a>는 그 단계를 최대한 지우는 쪽으로 만들고 있습니다. “링크를 열면 바로 결과가 나온다”는 한 문장을 기준으로, 작은 웹 도구를 만들 때 지키는 원칙을 정리합니다.</p>
+<figure class="guide-figure"><img src="/assets/guides/instant-web-tool-philosophy.webp" alt="무료 웹 도구 개발 철학 요약 인포그래픽 — 한 번에 한 문제, 서버 없는 계산, 최소 저장" width="1080" height="1107" loading="lazy" decoding="async" /><figcaption>요약 인포그래픽 — 바로 쓰는 무료 웹 도구를 만드는 원칙</figcaption></figure>
+
 
 <h2 id="s1">1. 한 번에 한 가지 문제만 푼다</h2>
 <p>처음부터 많은 기능을 넣으면 첫 화면이 복잡해지고, 정작 자주 쓰는 기능이 뒤로 밀립니다. 그래서 도구 하나에는 <strong>해결하려는 문제 하나</strong>만 담습니다. “모임 정산이 귀찮다”면 총액과 인원을 넣어 1인당 금액과 나머지, 카톡 문구까지 보여 주는 데서 끝냅니다. “글자 수를 세야 한다”면 공백 포함·제외와 UTF-8/EUC-KR 바이트, 줄·문단 수를 한 화면에 보여 줍니다.</p>
@@ -255,6 +258,7 @@
 <p><strong>Q. 정적 파일만으로 환율 같은 실시간 정보를 보여 줄 수 있나요?</strong> 보여 줄 수 있습니다. 브라우저가 공개 API에서 현재 환율을 받아 계산하고, 인터넷이 끊기면 마지막으로 받아 둔 환율로 계산합니다. 중요한 것은 <strong>사용자가 입력한 금액은 어디로도 보내지 않는다</strong>는 점입니다.</p>
 <p><strong>Q. 무료로 운영하는데 비용이 나오지 않나요?</strong> 정적 호스팅과 도메인 비용은 운영자가 부담합니다. 그래서 광고를 붙일 때도 사용 흐름을 해치지 않는 자리에만 두고, 기능 자체는 계속 무료로 열어 둡니다.</p>
 <p><strong>Q. 도구가 많아지면 품질이 떨어지지 않나요?</strong> 그래서 새 도구를 늘리기 전에 기존 도구가 실제로 쓰이는지, 어디서 막히는지 먼저 살핍니다. 하나를 내놓으면 그 도구의 안내 글(가이드)과 개인정보처리방침을 함께 정리하는 것도 같은 이유입니다.</p>
+              <p class="guide-update"><strong>업데이트 기록 (2026-12-29)</strong> — 요약 인포그래픽을 추가하고, 본문 분량에 맞게 읽는 시간 표기를 고쳤으며, 본문 기준을 다시 확인했습니다.</p>
             </article>
 
             <aside class="guide-aside" aria-label="글 안내">
@@ -371,6 +375,7 @@
             <h4>스튜디오</h4>
             <ul>
               <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
               <li><a href="/guides/">가이드</a></li>
               <li><a href="/about/">스튜디오 소개</a></li>
               <li><a href="/contact/">문의</a></li>

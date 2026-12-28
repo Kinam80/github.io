@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>단위 변환기 — 평↔㎡·인치↔cm·파운드↔kg·화씨↔섭씨·데이터 용량 · HANCUM 도구</title>
+    <meta name="description" content="평↔제곱미터, 인치↔cm, 피트·마일, 파운드·온스↔kg, 화씨·섭씨·켈빈, KB·MB·GB와 KiB·MiB·GiB까지 실시간으로 바꿔 주는 무료 단위 변환기입니다. 같은 분류의 모든 단위 결과를 함께 보여 줍니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/tools/unit-converter/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/tools/unit-converter/" />
+    <meta property="og:title" content="단위 변환기 — 평↔㎡·인치↔cm·파운드↔kg·화씨↔섭씨·데이터 용량 · HANCUM 도구" />
+    <meta property="og:description" content="평↔제곱미터, 인치↔cm, 피트·마일, 파운드·온스↔kg, 화씨·섭씨·켈빈, KB·MB·GB와 KiB·MiB·GiB까지 실시간으로 바꿔 주는 무료 단위 변환기입니다. 같은 분류의 모든 단위 결과를 함께 보여 줍니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="단위 변환기 — 평↔㎡·인치↔cm·파운드↔kg·화씨↔섭씨·데이터 용량 · HANCUM 도구" />
+    <meta name="twitter:description" content="평↔제곱미터, 인치↔cm, 피트·마일, 파운드·온스↔kg, 화씨·섭씨·켈빈, KB·MB·GB와 KiB·MiB·GiB까지 실시간으로 바꿔 주는 무료 단위 변환기입니다. 같은 분류의 모든 단위 결과를 함께 보여 줍니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "도구",
+          "item": "https://hancum.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "단위 변환기",
+          "item": "https://hancum.com/tools/unit-converter/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://hancum.com/tools/unit-converter/#app",
+      "name": "단위 변환기 — 평↔㎡·인치↔cm·파운드↔kg·화씨↔섭씨·데이터 용량",
+      "url": "https://hancum.com/tools/unit-converter/",
+      "description": "평과 제곱미터, 인치와 cm, 파운드와 kg, 화씨와 섭씨, 십진·이진 데이터 용량을 실시간으로 바꿔 주는 무료 단위 변환기.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1평은 정확히 몇 제곱미터인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1평은 약 3.305785제곱미터(㎡)입니다. 정확히는 400/121㎡로, 이 도구도 이 값을 씁니다. 그래서 24평은 약 79.34㎡, 59㎡는 약 17.85평, 84㎡는 약 25.41평이 됩니다. 부동산 표기의 전용면적과 평수는 반올림 방식에 따라 소수점 아래가 조금 달라질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1GB와 1GiB는 왜 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저장장치 제조사는 1GB를 1,000MB(10억 바이트)로 표기하지만, 운영체제나 일부 프로그램은 1GiB를 1,024MiB(2의 30승 바이트)로 계산합니다. 같은 용량도 표기 기준에 따라 숫자가 약 7% 달라집니다. 이 도구는 십진 단위(KB·MB·GB·TB)와 이진 단위(KiB·MiB·GiB·TiB)를 모두 제공하니 양쪽을 함께 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "화씨 100도는 섭씨 몇 도인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화씨 100°F는 섭씨 약 37.78°C입니다. 변환 공식은 °C = (°F − 32) × 5/9이고, 반대는 °F = °C × 9/5 + 32입니다. 절대온도 켈빈(K)은 °C + 273.15로 계산합니다. 체온처럼 민감한 값은 소수점 둘째 자리까지 확인하는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "면적·무게 단위는 어떤 것을 주로 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 부동산은 ㎡와 평을 함께 쓰고, 해외 직구·요리에서는 인치(in)·피트(ft)·파운드(lb)·온스(oz)가 자주 나옵니다. 모니터 크기는 인치, 운동 기록은 파운드·마일, 식자재는 그램·온스처럼 상황마다 다르므로 자주 쓰는 단위를 ‘같은 분류 전체 단위’ 목록에서 한눈에 비교해 두면 편합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/tools/" aria-current="page">도구</a>
+          <a href="/guides/">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/tools/">도구</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">단위 변환기</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>TOOL · 무료 생활 도구</p>
+          <h1>단위 변환기 — 평↔㎡·인치↔cm·파운드↔kg·화씨↔섭씨·데이터 용량</h1>
+          <p class="lead">평과 제곱미터, 인치와 cm, 파운드와 kg, 화씨·섭씨·켈빈, 십진·이진 데이터 용량까지 한 화면에서 바꿔 보세요. 같은 분류의 모든 단위 결과를 함께 보여 줍니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">무료 · 로그인 없음</span>
+            <span class="chip">평↔㎡ · 인치↔cm</span>
+            <span class="chip">온도 · 데이터 용량</span>
+            <span class="chip">브라우저 계산</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout tool-layout">
+            <article class="prose guide-article">
+<div class="tool-box" id="tool">
+  <div class="tool-box-head">
+    <h2>단위 변환기</h2>
+    <p>분류를 고르고 값을 입력하면 같은 분류의 모든 단위로 결과를 함께 보여 줍니다.</p>
+  </div>
+  <div class="tool-mode" role="tablist" aria-label="단위 분류">
+    <button type="button" role="tab" data-uc-cat="area" aria-selected="true">넓이 (평↔㎡)</button>
+    <button type="button" role="tab" data-uc-cat="length" aria-selected="false">길이</button>
+    <button type="button" role="tab" data-uc-cat="weight" aria-selected="false">무게</button>
+    <button type="button" role="tab" data-uc-cat="temp" aria-selected="false">온도</button>
+    <button type="button" role="tab" data-uc-cat="data" aria-selected="false">데이터 용량</button>
+  </div>
+  <div class="tool-fields cols-3">
+    <div class="field">
+      <label for="uc-value">값</label>
+      <input id="uc-value" type="number" inputmode="decimal" step="any" value="24" />
+      <div class="tool-presets" id="uc-presets"></div>
+    </div>
+    <div class="field">
+      <label for="uc-from">변환 전 단위</label>
+      <select id="uc-from"></select>
+    </div>
+    <div class="field">
+      <label for="uc-to">변환 후 단위</label>
+      <div class="field-row">
+        <select id="uc-to"></select>
+        <button class="btn btn-secondary" type="button" id="uc-swap" aria-label="변환 전후 단위 바꾸기">⇄</button>
+      </div>
+    </div>
+  </div>
+  <div class="tool-error" id="uc-error" hidden></div>
+  <div class="tool-results" aria-live="polite">
+    <div class="result-card is-highlight" style="grid-column: 1 / -1">
+      <span class="result-label">변환 결과</span>
+      <b class="result-value is-brand" id="uc-result">-</b>
+      <span class="result-sub" id="uc-formula">-</span>
+    </div>
+  </div>
+  <div class="tool-all-list" id="uc-all" aria-label="같은 분류의 모든 단위 변환 결과"></div>
+  <div class="tool-actions">
+    <button class="btn btn-primary" type="button" id="uc-copy">결과 복사</button>
+    <span class="tool-msg" id="uc-msg" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<h2 id="s1">1. 사용 방법</h2>
+<p>위에서 분류(넓이·길이·무게·온도·데이터 용량)를 고르고 값을 입력하세요. 변환 전 단위와 변환 후 단위를 선택하면 결과가 바로 바뀌고, ‘⇄’ 버튼으로 두 단위를 맞바꿀 수 있습니다. 결과 아래에는 같은 분류의 모든 단위로 바꾼 값이 나란히 표시되니, 평과 ㎡를 같이 보거나 인치와 cm를 함께 확인하기 편합니다. 자주 쓰는 값은 분류별 버튼으로 한 번에 넣을 수 있습니다.</p>
+<h2 id="s2">2. 계산 기준 표</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>분류</th><th>기준</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td>넓이</td><td>1평 = 400/121㎡ ≈ 3.305785㎡</td><td>24평 ≈ 79.34㎡ · 59㎡ ≈ 17.85평 · 84㎡ ≈ 25.41평</td></tr>
+<tr><td>길이</td><td>1인치 = 2.54cm · 1피트 = 30.48cm · 1마일 = 1.609344km</td><td>55인치 = 139.7cm</td></tr>
+<tr><td>무게</td><td>1파운드 = 453.59237g · 1온스 = 28.349523125g</td><td>1lb ≈ 453.59g · 5lb ≈ 2.27kg</td></tr>
+<tr><td>온도</td><td>°F = °C × 9/5 + 32 · K = °C + 273.15</td><td>100°F ≈ 37.78°C · 180°C = 356°F</td></tr>
+<tr><td>데이터</td><td>1KB = 1,000B · 1KiB = 1,024B</td><td>1GB ≈ 953.67MiB</td></tr>
+</tbody>
+</table></div>
+<h2 id="s3">3. 평수와 제곱미터를 함께 보는 팁</h2>
+<p>공인중개사 표기와 분양 공고에는 ㎡만 적힌 경우가 많습니다. ㎡ 값을 3.3으로 나누면 대략적인 평수가 나오지만, 정확한 값은 3.305785로 나눠야 합니다. 예를 들어 84㎡를 3.3으로 나누면 25.45평, 정확히 나누면 25.41평으로 소수점 아래가 조금 다릅니다. 계약서처럼 정확한 숫자가 필요한 경우에는 이 도구의 결과를 사용하세요.</p>
+<h2 id="s4">4. 데이터 용량이 생각보다 작게 보이는 이유</h2>
+<p>1TB 외장하드를 컴퓨터에 연결했더니 931GB로 표시되는 일이 흔합니다. 제조사는 1TB = 1,000GB(십진)로 적었지만, 운영체제는 1TiB = 1,024GiB(이진) 기준으로 세기 때문입니다. 이 도구에서 TB를 GiB로 바꿔 보면 1TB가 약 931.32GiB로 나오는 것을 확인할 수 있습니다. 인터넷 요금제나 파일 전송 속도처럼 십진 기준을 쓰는 곳도 있으니 두 단위를 함께 확인하세요.</p>
+<h2 id="s5">5. 체크리스트</h2>
+<ul class="checklist">
+<li>부동산 면적은 ㎡와 평을 함께 확인했다.</li>
+<li>해외 직구 상품의 인치·피트·파운드·온스를 cm·kg으로 바꿔 봤다.</li>
+<li>화씨·섭씨·켈빈 중 어떤 기준인지 확인했다.</li>
+<li>저장장치 용량은 GB/GiB 표기 차이를 기억했다.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3 class="faq-q">1평은 정확히 몇 제곱미터인가요?</h3>
+<p>1평은 약 3.305785제곱미터(㎡)입니다. 정확히는 400/121㎡로, 이 도구도 이 값을 씁니다. 그래서 24평은 약 79.34㎡, 59㎡는 약 17.85평, 84㎡는 약 25.41평이 됩니다. 부동산 표기의 전용면적과 평수는 반올림 방식에 따라 소수점 아래가 조금 달라질 수 있습니다.</p>
+<h3 class="faq-q">1GB와 1GiB는 왜 다른가요?</h3>
+<p>저장장치 제조사는 1GB를 1,000MB(10억 바이트)로 표기하지만, 운영체제나 일부 프로그램은 1GiB를 1,024MiB(2의 30승 바이트)로 계산합니다. 같은 용량도 표기 기준에 따라 숫자가 약 7% 달라집니다. 이 도구는 십진 단위(KB·MB·GB·TB)와 이진 단위(KiB·MiB·GiB·TiB)를 모두 제공하니 양쪽을 함께 확인하세요.</p>
+<h3 class="faq-q">화씨 100도는 섭씨 몇 도인가요?</h3>
+<p>화씨 100°F는 섭씨 약 37.78°C입니다. 변환 공식은 °C = (°F − 32) × 5/9이고, 반대는 °F = °C × 9/5 + 32입니다. 절대온도 켈빈(K)은 °C + 273.15로 계산합니다. 체온처럼 민감한 값은 소수점 둘째 자리까지 확인하는 것이 좋습니다.</p>
+<h3 class="faq-q">면적·무게 단위는 어떤 것을 주로 쓰나요?</h3>
+<p>국내 부동산은 ㎡와 평을 함께 쓰고, 해외 직구·요리에서는 인치(in)·피트(ft)·파운드(lb)·온스(oz)가 자주 나옵니다. 모니터 크기는 인치, 운동 기록은 파운드·마일, 식자재는 그램·온스처럼 상황마다 다르므로 자주 쓰는 단위를 ‘같은 분류 전체 단위’ 목록에서 한눈에 비교해 두면 편합니다.</p>
+              <div class="callout"><strong>이 글의 기준</strong> — 계산은 모두 방문자의 브라우저 안에서만 실행되며, 입력한 값은 서버로 전송·저장되지 않습니다. 기준은 2026년 12월 29일 확인한 내용이며, 제도·요금·표기 기준은 바뀔 수 있습니다.</div>
+              <p class="guide-update"><strong>업데이트 기록 (2026-12-29)</strong> — hancum.com/tools/에 처음 발행했습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="도구 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 페이지 목차</p>
+                <ol>
+                  <li><a href="#s1">1. 사용 방법</a></li>
+                  <li><a href="#s2">2. 계산 기준 표</a></li>
+                  <li><a href="#s3">3. 평수와 제곱미터를 함께 보는 팁</a></li>
+                  <li><a href="#s4">4. 데이터 용량이 생각보다 작게 보이는 이유</a></li>
+                  <li><a href="#s5">5. 체크리스트</a></li>
+                  <li><a href="#faq">자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">다른 도구</p>
+                <div class="service-list">
+                  <a href="/tools/char-counter/"><b>글자 수 · 바이트 세기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/dutch-pay/"><b>더치페이 · 정산 계산기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/random-picker/"><b>랜덤 뽑기 · 팀 나누기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/"><b>도구 모음 전체</b><span>4종 한눈에 보기</span></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+              <li>
+                <a href="https://kids.hancum.com/" target="_blank" rel="noopener">우리들의 어린이집</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+              <li><a href="/terms/">이용약관</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
+    <script>
+      (function () {
+        "use strict";
+        var CATS = {"area": {"name": "넓이", "units": [["pyeong", "평", "평", 3.3057851239669422], ["m2", "제곱미터", "㎡", 1], ["ha", "헥타르", "ha", 10000], ["km2", "제곱킬로미터", "㎢", 1000000]], "default": ["pyeong", "m2", 24], "presets": [["24평", "pyeong", 24], ["32평", "pyeong", 32], ["59㎡", "m2", 59], ["84㎡", "m2", 84]]}, "length": {"name": "길이", "units": [["mm", "밀리미터", "mm", 0.001], ["cm", "센티미터", "cm", 0.01], ["m", "미터", "m", 1], ["km", "킬로미터", "km", 1000], ["inch", "인치", "in", 0.0254], ["ft", "피트", "ft", 0.3048], ["mile", "마일", "mi", 1609.344]], "default": ["inch", "cm", 55], "presets": [["27인치", "inch", 27], ["55인치", "inch", 55], ["65인치", "inch", 65], ["100cm", "cm", 100]]}, "weight": {"name": "무게", "units": [["mg", "밀리그램", "mg", 0.001], ["g", "그램", "g", 1], ["kg", "킬로그램", "kg", 1000], ["t", "톤", "t", 1000000], ["oz", "온스", "oz", 28.349523125], ["lb", "파운드", "lb", 453.59237]], "default": ["lb", "kg", 1], "presets": [["1lb", "lb", 1], ["5lb", "lb", 5], ["500g", "g", 500], ["1kg", "kg", 1]]}, "temp": {"name": "온도", "units": [["c", "섭씨", "°C", 1], ["f", "화씨", "°F", 1], ["k", "켈빈", "K", 1]], "default": ["f", "c", 98.6], "presets": [["32°F", "f", 32], ["100°F", "f", 100], ["36.5°C", "c", 36.5], ["180°C", "c", 180]]}, "data": {"name": "데이터 용량", "units": [["B", "바이트", "B", 1], ["KB", "킬로바이트(십진)", "KB", 1000], ["MB", "메가바이트(십진)", "MB", 1000000], ["GB", "기가바이트(십진)", "GB", 1000000000], ["TB", "테라바이트(십진)", "TB", 1000000000000], ["KiB", "키비바이트(이진)", "KiB", 1024], ["MiB", "메비바이트(이진)", "MiB", 1048576], ["GiB", "기비바이트(이진)", "GiB", 1073741824], ["TiB", "테비바이트(이진)", "TiB", 1099511627776]], "default": ["GB", "MiB", 1], "presets": [["1GB→MiB", "GB", 1], ["1TB→GiB", "TB", 1], ["500MB→MiB", "MB", 500], ["1MiB→KB", "MiB", 1]]}};
+        var state = { cat: "area" };
+        var valueEl = document.getElementById("uc-value");
+        var fromEl = document.getElementById("uc-from");
+        var toEl = document.getElementById("uc-to");
+        var resEl = document.getElementById("uc-result");
+        var formEl = document.getElementById("uc-formula");
+        var allEl = document.getElementById("uc-all");
+        var presetsEl = document.getElementById("uc-presets");
+        var errEl = document.getElementById("uc-error");
+        var msgEl = document.getElementById("uc-msg");
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-uc-cat]"));
+        if (!valueEl) return;
+        function unitOf(cat, id) {
+          var list = CATS[cat].units;
+          for (var i = 0; i < list.length; i += 1) if (list[i][0] === id) return list[i];
+          return list[0];
+        }
+        function convert(cat, val, fromId, toId) {
+          if (cat === "temp") {
+            var c;
+            if (fromId === "c") c = val;
+            else if (fromId === "f") c = (val - 32) * 5 / 9;
+            else c = val - 273.15;
+            if (toId === "c") return c;
+            if (toId === "f") return c * 9 / 5 + 32;
+            return c + 273.15;
+          }
+          var f = unitOf(cat, fromId)[3];
+          var t = unitOf(cat, toId)[3];
+          return val * f / t;
+        }
+        function fmt(n) {
+          if (!isFinite(n)) return "-";
+          var a = Math.abs(n);
+          var d = a >= 1 ? 2 : a >= 0.01 ? 4 : 6;
+          var r = Number(n.toFixed(d));
+          return r.toLocaleString("ko-KR", { maximumFractionDigits: d });
+        }
+        function fillSelects() {
+          var c = CATS[state.cat];
+          var html = "";
+          c.units.forEach(function (u) { html += '<option value="' + u[0] + '">' + u[1] + " (" + u[2] + ")</option>"; });
+          fromEl.innerHTML = html;
+          toEl.innerHTML = html;
+          fromEl.value = c.default[0];
+          toEl.value = c.default[1];
+          valueEl.value = c.default[2];
+          var ph = "";
+          c.presets.forEach(function (p, i) {
+            ph += '<button type="button" data-uc-preset="' + i + '">' + p[0] + "</button>";
+          });
+          presetsEl.innerHTML = ph;
+        }
+        function render() {
+          errEl.hidden = true;
+          var val = Number(valueEl.value);
+          if (valueEl.value === "" || !isFinite(val)) {
+            resEl.textContent = "-";
+            formEl.textContent = "값을 입력해 주세요.";
+            allEl.innerHTML = "";
+            return;
+          }
+          var cat = state.cat;
+          var fromId = fromEl.value, toId = toEl.value;
+          var result = convert(cat, val, fromId, toId);
+          var fromU = unitOf(cat, fromId), toU = unitOf(cat, toId);
+          resEl.textContent = fmt(result) + " " + toU[2];
+          formEl.textContent = fmt(val) + " " + fromU[2] + " = " + fmt(result) + " " + toU[2];
+          var rows = "";
+          CATS[cat].units.forEach(function (u) {
+            var v = convert(cat, val, fromId, u[0]);
+            var on = u[0] === toId ? ' style="background:var(--surface-2)"' : "";
+            rows += '<div class="tool-all-row"' + on + '><span>' + u[1] + " (" + u[2] + ")</span><b>" + fmt(v) + " " + u[2] + "</b></div>";
+          });
+          allEl.innerHTML = rows;
+        }
+        function flash(t) {
+          msgEl.textContent = t;
+          clearTimeout(flash._t);
+          flash._t = setTimeout(function () { msgEl.textContent = ""; }, 2200);
+        }
+        function legacyCopy(text) {
+          var el = document.createElement("textarea");
+          el.value = text;
+          el.setAttribute("readonly", "");
+          el.style.position = "fixed";
+          el.style.top = "-1000px";
+          document.body.appendChild(el);
+          el.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(el);
+          return ok;
+        }
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            state.cat = tab.getAttribute("data-uc-cat");
+            tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+            fillSelects();
+            render();
+          });
+        });
+        valueEl.addEventListener("input", render);
+        fromEl.addEventListener("change", render);
+        toEl.addEventListener("change", render);
+        presetsEl.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-uc-preset]");
+          if (!b) return;
+          var p = CATS[state.cat].presets[Number(b.getAttribute("data-uc-preset"))];
+          fromEl.value = p[1];
+          valueEl.value = p[2];
+          render();
+        });
+        document.getElementById("uc-swap").addEventListener("click", function () {
+          var a = fromEl.value;
+          fromEl.value = toEl.value;
+          toEl.value = a;
+          var val = Number(valueEl.value);
+          if (valueEl.value !== "" && isFinite(val)) {
+            var r = convert(state.cat, val, toEl.value, fromEl.value);
+            valueEl.value = Number(r.toPrecision(10));
+          }
+          render();
+        });
+        document.getElementById("uc-copy").addEventListener("click", function () {
+          var text = formEl.textContent;
+          if (!text || text.indexOf("입력") >= 0) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { flash("복사됨"); }, function () { flash(legacyCopy(text) ? "복사됨" : "복사 실패"); });
+          } else {
+            flash(legacyCopy(text) ? "복사됨" : "복사 실패");
+          }
+        });
+        fillSelects();
+        render();
+      })();
+    </script>
+  </body>
+</html>

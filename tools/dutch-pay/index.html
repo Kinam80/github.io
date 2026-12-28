@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>더치페이 · 회식 정산 계산기 — 10원·100원·1,000원 단위로 나누기 · HANCUM 도구</title>
+    <meta name="description" content="총액과 인원수를 넣으면 10원·100원·1,000원 단위 1인당 금액, 결제 총액과의 차이, 한 명만 조정하는 금액과 복사용 정산 문구를 바로 만들어 주는 무료 더치페이 계산기입니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/tools/dutch-pay/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/tools/dutch-pay/" />
+    <meta property="og:title" content="더치페이 · 회식 정산 계산기 — 10원·100원·1,000원 단위로 나누기 · HANCUM 도구" />
+    <meta property="og:description" content="총액과 인원수를 넣으면 10원·100원·1,000원 단위 1인당 금액, 결제 총액과의 차이, 한 명만 조정하는 금액과 복사용 정산 문구를 바로 만들어 주는 무료 더치페이 계산기입니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="더치페이 · 회식 정산 계산기 — 10원·100원·1,000원 단위로 나누기 · HANCUM 도구" />
+    <meta name="twitter:description" content="총액과 인원수를 넣으면 10원·100원·1,000원 단위 1인당 금액, 결제 총액과의 차이, 한 명만 조정하는 금액과 복사용 정산 문구를 바로 만들어 주는 무료 더치페이 계산기입니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "도구",
+          "item": "https://hancum.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "더치페이 · 회식 정산 계산기",
+          "item": "https://hancum.com/tools/dutch-pay/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://hancum.com/tools/dutch-pay/#app",
+      "name": "더치페이 · 회식 정산 계산기",
+      "url": "https://hancum.com/tools/dutch-pay/",
+      "description": "총액과 인원수를 넣으면 10원·100원·1,000원 단위 1인당 금액, 차액, 한 명 조정 금액과 복사용 정산 문구를 만들어 주는 무료 계산기.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "반올림 단위는 무엇을 고르면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금액이 정확히 나누어떨어지지 않으면 10원·100원·1,000원 중 하나를 골라야 합니다. 10원 단위는 실제 송금액과 거의 같아 정확도가 높고, 100원·1,000원 단위는 입금 확인이 쉽지만 차액이 커질 수 있습니다. 인원이 적고 금액이 클 때는 100원 단위, 소액 모임은 10원 단위가 무난합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘300원 더 걷힘’은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "올림해서 1인당 금액을 정하면 실제로 걷히는 총액이 결제한 총액보다 커질 수 있습니다. 그 차액을 ‘더 걷힘’으로 보여 줍니다. 이때는 한 명만 그 차액만큼 적게 내도록 조정하면 총액과 정확히 맞아떨어집니다. 계산기가 ‘한 명만 조정’ 금액을 함께 알려 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "나머지는 누가 부담하는 게 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정답은 없지만 반복되는 모임이라면 규칙을 하나 정해 두는 것이 편합니다. 결제한 총무가 나머지를 흡수하거나, 올림한 금액으로 걷고 남으면 다음 모임 회비에 보태거나, 추가 메뉴를 시킨 사람이 부담하는 방식이 많이 쓰입니다. 중요한 것은 입금할 금액과 계좌, 기한을 같은 메시지에 적는 것입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여행 경비처럼 항목이 여러 개일 때도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 항목별로 나눠 정산한 뒤 한 사람이 받을 금액에서 낼 금액을 차감해 최종 송금액을 구하면 됩니다. 이 도구는 한 번에 한 총액을 N명이 나누는 계산에 집중하므로, 항목이 많다면 항목별 총액을 각각 계산해 메신저 메모에 옮겨 두는 방식이 간단합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/tools/" aria-current="page">도구</a>
+          <a href="/guides/">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/tools/">도구</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">더치페이 · 회식 정산 계산기</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>TOOL · 무료 생활 도구</p>
+          <h1>더치페이 · 회식 정산 계산기 — 10원·100원·1,000원 단위로 나누기</h1>
+          <p class="lead">회식·모임·여행 경비를 N빵할 때 총액과 인원수만 넣으세요. 10원·100원·1,000원 단위 1인당 금액, 남거나 더 걷힌 차액, 한 명만 조정하는 금액과 메신저에 붙여넣을 정산 문구까지 만들어 줍니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">무료 · 로그인 없음</span>
+            <span class="chip">10·100·1,000원 단위</span>
+            <span class="chip">정산 문구 복사</span>
+            <span class="chip">브라우저 계산</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout tool-layout">
+            <article class="prose guide-article">
+<div class="tool-box" id="tool">
+  <div class="tool-box-head">
+    <h2>정산 계산기</h2>
+    <p>총액과 인원수를 넣으면 단위별 1인당 금액과 정산 문구를 바로 만들어 줍니다.</p>
+  </div>
+  <div class="tool-fields">
+    <div class="field">
+      <label for="dp-total">결제한 총액 (원)</label>
+      <input id="dp-total" type="number" inputmode="numeric" min="0" step="100" value="87300" />
+      <span class="field-hint">배달비·봉사료·부가세가 포함된 실제 결제 금액</span>
+    </div>
+    <div class="field">
+      <label for="dp-people">나눌 인원수 (명)</label>
+      <input id="dp-people" type="number" inputmode="numeric" min="2" max="20" step="1" value="4" />
+      <span class="field-hint">2명부터 20명까지</span>
+    </div>
+    <div class="field">
+      <label for="dp-unit">반올림 단위</label>
+      <select id="dp-unit">
+        <option value="10">10원 단위</option>
+        <option value="100" selected>100원 단위</option>
+        <option value="1000">1,000원 단위</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="dp-mode">나머지 처리</label>
+      <select id="dp-mode">
+        <option value="ceil" selected>올림 (조금 더 걷기)</option>
+        <option value="floor">버림 (조금 덜 걷기)</option>
+      </select>
+    </div>
+  </div>
+  <div class="tool-error" id="dp-error" hidden></div>
+  <div class="tool-results" aria-live="polite">
+    <div class="result-card is-highlight"><span class="result-label">1인당 금액</span><b class="result-value is-brand" id="dp-per">-</b><span class="result-sub" id="dp-per-sub">-</span></div>
+    <div class="result-card"><span class="result-label">나누기 전 1인당</span><b class="result-value" id="dp-raw">-</b><span class="result-sub">총액 ÷ 인원수</span></div>
+    <div class="result-card"><span class="result-label">걷히는 총액</span><b class="result-value" id="dp-collected">-</b><span class="result-sub">1인당 × 인원수</span></div>
+    <div class="result-card"><span class="result-label">결제 총액과 차이</span><b class="result-value" id="dp-diff">-</b><span class="result-sub" id="dp-diff-sub">-</span></div>
+  </div>
+  <div class="tool-pre" id="dp-text" aria-label="정산 문구 미리보기"></div>
+  <div class="tool-actions">
+    <button class="btn btn-primary" type="button" id="dp-copy">정산 문구 복사</button>
+    <button class="btn btn-ghost" type="button" id="dp-reset">초기화</button>
+    <span class="tool-msg" id="dp-msg" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<h2 id="s1">1. 사용 방법</h2>
+<p>결제한 총액과 나눌 인원수를 넣고, 반올림 단위(10원·100원·1,000원)와 나머지 처리 방식(올림·버림)을 고르세요. ‘1인당 금액’과 함께 실제로 걷히는 총액, 결제 총액과의 차이, 한 명만 조정할 때의 금액까지 바로 계산됩니다. 아래 정산 문구를 복사해 단체 채팅방에 붙여넣으면 끝입니다.</p>
+<h2 id="s2">2. 계산 기준과 예시 — 87,300원을 4명이 나눌 때</h2>
+<p>총액 87,300원을 4명으로 나누면 정확히 21,825원입니다. 이 금액을 단위별로 정리하면 아래와 같습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>방식</th><th>1인당</th><th>걷히는 총액</th><th>결제 총액과 차이</th></tr></thead>
+<tbody>
+<tr><td>나누기 전(정확)</td><td>21,825원</td><td>87,300원</td><td>0원</td></tr>
+<tr><td>10원 올림</td><td>21,830원</td><td>87,320원</td><td>20원 더 걷힘</td></tr>
+<tr><td>100원 올림</td><td>21,900원</td><td>87,600원</td><td>300원 더 걷힘</td></tr>
+<tr><td>1,000원 올림</td><td>22,000원</td><td>88,000원</td><td>700원 더 걷힘</td></tr>
+<tr><td>100원 버림</td><td>21,800원</td><td>87,200원</td><td>100원 남음</td></tr>
+</tbody>
+</table></div>
+<p>‘더 걷힘’은 한 명만 조정하면 정확히 맞출 수 있습니다. 100원 올림에서 300원이 더 걷혔다면 한 명은 21,600원, 나머지 세 명은 21,900원을 내면 총액 87,300원과 정확히 같습니다. 계산기는 이 조정 금액도 함께 보여 줍니다.</p>
+<h2 id="s3">3. 나머지를 처리하는 세 가지 방법</h2>
+<p>결제한 사람이 나머지를 흡수하는 방법이 가장 흔합니다. 총무가 카드로 먼저 결제했다면 이름 옆에 ‘-20원’처럼 적어 두고 나머지가 발생하는 단위에서 총무 몫만 조금 적게 내는 식입니다. 두 번째는 올림한 금액으로 걷고 남은 차액을 다음 모임 회비에 보태는 방법입니다. 세 번째는 추가 메뉴를 시킨 사람이 차액을 부담하는 방법입니다. 어느 쪽이든 규칙을 한 줄로 정해 두면 “누가 얼마 냈지?”라는 질문이 줄어듭니다.</p>
+<h2 id="s4">4. 정산할 때 자주 섞이는 퍼센트 계산</h2>
+<p>모임 정산에는 할인·봉사료처럼 퍼센트 계산이 함께 나옵니다. ‘15% 할인 후 5% 추가 할인’은 20% 할인이 아니라 할인된 금액에서 다시 5%를 빼는 곱셈입니다. 48,000원의 15% 할인가는 40,800원이고, 여기서 5%를 더 빼면 38,760원으로 원래 금액의 19.25% 할인과 같습니다. 부가세가 포함된 금액에서 공급가를 찾을 때는 100,000원을 그대로 10% 빼는 것이 아니라 1.1로 나눠야 합니다.</p>
+<h2 id="s5">5. 정산 체크리스트</h2>
+<ul class="checklist">
+<li>배달비·봉사료·부가세까지 총액에 다 들어 있는지 확인했다.</li>
+<li>1인당 금액을 낼 단위(10원·100원·1,000원)를 정했다.</li>
+<li>단위에서 남거나 더 걷힌 금액을 누가 흡수하는지 한 줄로 정했다.</li>
+<li>입금 계좌와 기한을 정산 메시지에 함께 적었다.</li>
+<li>송금 후에는 “입금 확인” 한 줄로 닫았다.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3 class="faq-q">반올림 단위는 무엇을 고르면 좋나요?</h3>
+<p>금액이 정확히 나누어떨어지지 않으면 10원·100원·1,000원 중 하나를 골라야 합니다. 10원 단위는 실제 송금액과 거의 같아 정확도가 높고, 100원·1,000원 단위는 입금 확인이 쉽지만 차액이 커질 수 있습니다. 인원이 적고 금액이 클 때는 100원 단위, 소액 모임은 10원 단위가 무난합니다.</p>
+<h3 class="faq-q">‘300원 더 걷힘’은 무슨 뜻인가요?</h3>
+<p>올림해서 1인당 금액을 정하면 실제로 걷히는 총액이 결제한 총액보다 커질 수 있습니다. 그 차액을 ‘더 걷힘’으로 보여 줍니다. 이때는 한 명만 그 차액만큼 적게 내도록 조정하면 총액과 정확히 맞아떨어집니다. 계산기가 ‘한 명만 조정’ 금액을 함께 알려 줍니다.</p>
+<h3 class="faq-q">나머지는 누가 부담하는 게 좋나요?</h3>
+<p>정답은 없지만 반복되는 모임이라면 규칙을 하나 정해 두는 것이 편합니다. 결제한 총무가 나머지를 흡수하거나, 올림한 금액으로 걷고 남으면 다음 모임 회비에 보태거나, 추가 메뉴를 시킨 사람이 부담하는 방식이 많이 쓰입니다. 중요한 것은 입금할 금액과 계좌, 기한을 같은 메시지에 적는 것입니다.</p>
+<h3 class="faq-q">여행 경비처럼 항목이 여러 개일 때도 되나요?</h3>
+<p>네. 항목별로 나눠 정산한 뒤 한 사람이 받을 금액에서 낼 금액을 차감해 최종 송금액을 구하면 됩니다. 이 도구는 한 번에 한 총액을 N명이 나누는 계산에 집중하므로, 항목이 많다면 항목별 총액을 각각 계산해 메신저 메모에 옮겨 두는 방식이 간단합니다.</p>
+              <div class="callout"><strong>이 글의 기준</strong> — 계산은 모두 방문자의 브라우저 안에서만 실행되며, 입력한 값은 서버로 전송·저장되지 않습니다. 기준은 2026년 12월 29일 확인한 내용이며, 제도·요금·표기 기준은 바뀔 수 있습니다.</div>
+              <p class="guide-update"><strong>업데이트 기록 (2026-12-29)</strong> — hancum.com/tools/에 처음 발행했습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="도구 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 페이지 목차</p>
+                <ol>
+                  <li><a href="#s1">1. 사용 방법</a></li>
+                  <li><a href="#s2">2. 계산 기준과 예시 — 87,300원을 4명이 나눌 때</a></li>
+                  <li><a href="#s3">3. 나머지를 처리하는 세 가지 방법</a></li>
+                  <li><a href="#s4">4. 정산할 때 자주 섞이는 퍼센트 계산</a></li>
+                  <li><a href="#s5">5. 정산 체크리스트</a></li>
+                  <li><a href="#faq">자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">다른 도구</p>
+                <div class="service-list">
+                  <a href="/tools/char-counter/"><b>글자 수 · 바이트 세기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/unit-converter/"><b>단위 변환기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/random-picker/"><b>랜덤 뽑기 · 팀 나누기</b><span>바로 쓰기</span></a>
+                  <a href="/tools/"><b>도구 모음 전체</b><span>4종 한눈에 보기</span></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+              <li>
+                <a href="https://kids.hancum.com/" target="_blank" rel="noopener">우리들의 어린이집</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+              <li><a href="/terms/">이용약관</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
+    <script>
+      (function () {
+        "use strict";
+        var totalEl = document.getElementById("dp-total");
+        var peopleEl = document.getElementById("dp-people");
+        var unitEl = document.getElementById("dp-unit");
+        var modeEl = document.getElementById("dp-mode");
+        var errEl = document.getElementById("dp-error");
+        var msgEl = document.getElementById("dp-msg");
+        var out = {
+          per: document.getElementById("dp-per"),
+          perSub: document.getElementById("dp-per-sub"),
+          raw: document.getElementById("dp-raw"),
+          collected: document.getElementById("dp-collected"),
+          diff: document.getElementById("dp-diff"),
+          diffSub: document.getElementById("dp-diff-sub"),
+          text: document.getElementById("dp-text")
+        };
+        if (!totalEl) return;
+        function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+        function clampPeople(v) {
+          var n = Math.round(Number(v));
+          if (!isFinite(n)) return 2;
+          return Math.min(20, Math.max(2, n));
+        }
+        function splitBill(total, people, unit, mode) {
+          var raw = total / people;
+          var per = mode === "ceil" ? Math.ceil(raw / unit) * unit : Math.floor(raw / unit) * unit;
+          var collected = per * people;
+          return { total: total, people: people, unit: unit, mode: mode, raw: raw, per: per, collected: collected, remainder: total - collected };
+        }
+        function settlementText(r) {
+          var modeLabel = r.unit.toLocaleString("ko-KR") + "원 " + (r.mode === "ceil" ? "올림" : "버림");
+          var lines = [
+            "🧾 정산 결과",
+            "총 " + won(r.total) + " · " + r.people + "명",
+            "1인당 " + won(r.per) + " (" + modeLabel + ")",
+            r.people + "명 × " + won(r.per) + " = " + won(r.collected)
+          ];
+          if (r.remainder > 0) lines.push(won(r.remainder) + " 남음");
+          else if (r.remainder < 0) lines.push(won(Math.abs(r.remainder)) + " 더 걷힘");
+          else lines.push("딱 맞아떨어져요");
+          if (r.remainder !== 0) {
+            var adj = r.per + r.remainder;
+            if (adj >= 0) lines.push("조정: 한 명 " + won(adj) + " + " + (r.people - 1) + "명 " + won(r.per) + " = " + won(r.total));
+          }
+          lines.push("", "각자 " + won(r.per) + " 보내 주세요!");
+          return lines.join("\n");
+        }
+        var last = null;
+        function render() {
+          errEl.hidden = true;
+          var total = Number(totalEl.value);
+          if (!isFinite(total) || total <= 0) {
+            errEl.textContent = "총액에 0보다 큰 숫자를 입력해 주세요.";
+            errEl.hidden = false;
+            out.per.textContent = "-";
+            out.perSub.textContent = "-";
+            out.raw.textContent = "-";
+            out.collected.textContent = "-";
+            out.diff.textContent = "-";
+            out.diffSub.textContent = "-";
+            out.text.textContent = "";
+            last = null;
+            return;
+          }
+          var people = clampPeople(peopleEl.value);
+          var unit = Number(unitEl.value) || 100;
+          var mode = modeEl.value === "floor" ? "floor" : "ceil";
+          var r = splitBill(total, people, unit, mode);
+          last = r;
+          out.per.textContent = won(r.per);
+          out.perSub.textContent = people + "명 기준 · " + unit.toLocaleString("ko-KR") + "원 " + (mode === "ceil" ? "올림" : "버림");
+          out.raw.textContent = Number(r.raw.toFixed(2)).toLocaleString("ko-KR") + "원";
+          out.collected.textContent = won(r.collected);
+          if (r.remainder === 0) {
+            out.diff.textContent = "0원";
+            out.diffSub.textContent = "정확히 맞아떨어짐";
+          } else if (r.remainder > 0) {
+            out.diff.textContent = won(r.remainder);
+            out.diffSub.textContent = "덜 걷힘 — 한 명이 더 내면 맞음";
+          } else {
+            out.diff.textContent = won(Math.abs(r.remainder));
+            out.diffSub.textContent = "더 걷힘 — 한 명이 덜 내면 맞음";
+          }
+          out.text.textContent = settlementText(r);
+        }
+        function flash(t) {
+          msgEl.textContent = t;
+          clearTimeout(flash._t);
+          flash._t = setTimeout(function () { msgEl.textContent = ""; }, 2200);
+        }
+        function legacyCopy(text) {
+          var el = document.createElement("textarea");
+          el.value = text;
+          el.setAttribute("readonly", "");
+          el.style.position = "fixed";
+          el.style.top = "-1000px";
+          document.body.appendChild(el);
+          el.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(el);
+          return ok;
+        }
+        [totalEl, peopleEl, unitEl, modeEl].forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
+        peopleEl.addEventListener("blur", function () { peopleEl.value = clampPeople(peopleEl.value); render(); });
+        document.getElementById("dp-copy").addEventListener("click", function () {
+          if (!last) return;
+          var text = settlementText(last);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { flash("복사됨"); }, function () { flash(legacyCopy(text) ? "복사됨" : "복사 실패"); });
+          } else {
+            flash(legacyCopy(text) ? "복사됨" : "복사 실패");
+          }
+        });
+        document.getElementById("dp-reset").addEventListener("click", function () {
+          totalEl.value = 87300; peopleEl.value = 4; unitEl.value = "100"; modeEl.value = "ceil"; render();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>

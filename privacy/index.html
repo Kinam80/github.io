@@ -26,7 +26,7 @@
     <title>개인정보처리방침 · HANCUM 한컴 스튜디오</title>
     <meta
       name="description"
-      content="hancum.com과 한컴 스튜디오 웹 서비스의 개인정보처리방침입니다. 회원가입 없이 운영하며, 브라우저 저장 정보와 호스팅 접속 기록, Google AdSense 제3자 광고 쿠키 고지를 담았습니다."
+      content="hancum.com과 한컴 스튜디오 웹 서비스의 개인정보처리방침입니다. 회원가입 없이 운영하며, 브라우저 저장 정보, 방문 유입·행동 집계, 호스팅 접속 기록, Google AdSense 제3자 광고 쿠키 고지를 담았습니다."
     />
     <meta name="author" content="권기남 · HANCUM" />
     <meta name="robots" content="index,follow" />
@@ -52,7 +52,7 @@
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
 
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
@@ -66,7 +66,7 @@
         "name": "개인정보처리방침 · HANCUM 한컴 스튜디오",
         "inLanguage": "ko-KR",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-29",
         "isPartOf": { "@id": "https://hancum.com/#website" },
         "publisher": { "@id": "https://hancum.com/#organization" }
       }
@@ -97,6 +97,7 @@
 
         <nav class="nav" aria-label="주요 메뉴">
           <a href="/">홈</a>
+          <a href="/tools/">도구</a>
           <a href="/guides/">가이드</a>
           <a href="/about/">스튜디오 소개</a>
           <a href="/privacy/" aria-current="page">개인정보처리방침</a>
@@ -137,9 +138,9 @@
             남고, 어떻게 지울 수 있는지를 이 문서에 정확히 적었습니다.
           </p>
           <div class="page-meta">
-            <span class="chip chip-brand">시행일 2026년 12월 20일</span>
-            <span class="chip">버전 1.1</span>
-            <span class="chip">적용 범위: hancum.com</span>
+            <span class="chip chip-brand">시행일 2026년 12월 29일</span>
+            <span class="chip">버전 1.2</span>
+            <span class="chip">적용 범위: hancum.com 및 하위 도메인</span>
           </div>
         </div>
       </div>
@@ -149,18 +150,21 @@
           <div class="policy">
             <p class="callout">
               <strong>한 줄 요약</strong> — 회원가입이 없고, 이름·전화번호·주소를 받지 않습니다.
-              계산 도구의 입력값은 서버로 보내지 않습니다. Google AdSense 정책을 준수하며 순차적으로
-              광고를 연동할 예정이며, 제3자 쿠키·웹 비콘과 IP 주소 처리에 대해서는 아래 05항에
-              밝힙니다.
+              계산 도구의 입력값은 서버로 보내지 않습니다. 페이지 방문 기록은 무작위 세션 ID로
+              유입·행동만 집계하며(04항), Google AdSense 정책을 준수하며 순차적으로 광고를 연동할
+              예정입니다(05항). 제3자 쿠키·웹 비콘과 IP 주소 처리에 대해서도 아래에 밝힙니다.
             </p>
 
             <section aria-labelledby="p1">
               <h2 id="p1"><span class="num">01</span>총칙</h2>
               <p>
                 이 개인정보처리방침은 한컴 스튜디오(이하 “스튜디오”)가 운영하는
-                <strong>hancum.com</strong> 및 그 하위 도메인에서 제공하는 정적 웹 서비스(이하
-                “서비스”)에 적용됩니다. 스튜디오는 「개인정보 보호법」 등 관련 법령을 지키며,
-                이용자의 개인정보를 필요한 최소한으로만 다룹니다.
+                <strong>hancum.com</strong>과 같은 운영자가 운영하는 하위 도메인(kids.hancum.com,
+                play.hancum.com, mbti.hancum.com, tools.hancum.com, resume.hancum.com,
+                game.hancum.com 등)에서 제공하는 서비스(이하 “서비스”)에 함께 적용됩니다.
+                하위 서비스가 자체 화면에서 별도 안내를 두는 경우 그 안내를 함께 따릅니다.
+                스튜디오는 「개인정보 보호법」 등 관련 법령을 지키며, 이용자의 개인정보를 필요한
+                최소한으로만 다룹니다.
               </p>
               <p>
                 스튜디오는 별도의 회원 시스템을 두지 않으며, 서비스 이용을 위해 계정을 만들도록
@@ -209,6 +213,12 @@
                       <td data-label="보관">이용자가 삭제할 때까지 브라우저에 보관</td>
                     </tr>
                     <tr>
+                      <td data-label="저장 키"><code>hancum_sid</code></td>
+                      <td data-label="사용하는 곳">hancum.com 및 하위 도메인 (방문 집계 스크립트)</td>
+                      <td data-label="목적">방문 유입·행동 집계용 무작위 세션 ID(하루 단위로 교체, 개인 식별 정보 아님)</td>
+                      <td data-label="보관">그날(KST) 하루 동안 브라우저에 보관되고 날짜가 바뀌면 새 값으로 교체. 사이트 데이터를 삭제하면 즉시 삭제</td>
+                    </tr>
+                    <tr>
                       <td data-label="저장 키">서비스별 키</td>
                       <td data-label="사용하는 곳">하위 서비스</td>
                       <td data-label="목적">최근 사용 도구, 즐겨찾기, 결과 기록 등 편의 기능</td>
@@ -218,9 +228,12 @@
                 </table>
               </div>
               <p>
-                스튜디오는 자체 <strong>쿠키를 설정하지 않습니다.</strong> 브라우저 설정에서
-                쿠키와 사이트 데이터를 삭제하면 위 정보도 함께 사라지며, 삭제 후에도 서비스 이용에는
-                제한이 없습니다.
+                스튜디오는 일반 방문 시 자체 <strong>쿠키를 설정하지 않습니다.</strong> 다만 운영자가
+                유입 점검용으로 주소에 <code>?qa=1</code>을 붙여 QA 모드를 켠 경우에만
+                <code>hancum_qa</code> 쿠키(도메인 <code>.hancum.com</code>, 1년)가 설정되며,
+                <code>?qa=0</code>으로 즉시 해제할 수 있습니다. 브라우저 설정에서 쿠키와 사이트
+                데이터를 삭제하면 위 정보도 함께 사라지며, 삭제 후에도 서비스 이용에는 제한이
+                없습니다.
               </p>
             </section>
 
@@ -236,9 +249,21 @@
                 >을 따릅니다.
               </p>
               <p>
-                스튜디오는 hancum.com에서 <strong>방문자 분석 도구(GA4 등)나 자체 집계 서버를
-                사용하지 않습니다.</strong> 하위 서비스 가운데 일부는 자체 방문 통계를 운영할 수
-                있으며, 그 경우 해당 서비스 화면에서 별도로 안내합니다.
+                스튜디오는 hancum.com과 하위 도메인의 유입·행동을 점검하기 위해 가벼운 자체 집계
+                스크립트(<code>hancum-track.js</code>)를 불러옵니다. 이 스크립트는 페이지가 열리거나
+                외부 링크를 누를 때 <strong>페이지 경로(질의 문자열 제외), 기기 분류(모바일·태블릿·
+                데스크톱), 참조한 사이트의 호스트 또는 공유·UTM 표시, 무작위 세션 ID
+                (<code>hancum_sid</code>), QA 모드 여부</strong>를 수집해 <code>api.hancum.com</code>의
+                자체 집계 서버로 전송합니다. 목적은 시간대·주제별 유입과 이탈을 살펴 사이트를
+                개선하는 데 있으며, 광고 게재나 개인 식별에는 쓰지 않습니다. 계산 도구에 입력한
+                값과 문의 내용은 이 집계에 포함되지 않습니다.
+              </p>
+              <p>
+                세션 ID는 개인을 가리키지 않는 무작위 문자열로 브라우저에 당일 하루 동안만 보관되고
+                날짜가 바뀌면 새로 발급됩니다. 서버에 전달된 집계 기록은 통계 목적이 달성될 때까지
+                보관한 뒤 파기하며, 접속 기록 처리 과정에서 IP 주소와 브라우저 정보(User-Agent)가
+                서버 요청에 함께 포함될 수 있습니다. 스튜디오는 Google Analytics(GA4) 같은 제3자
+                방문 분석 도구는 사용하지 않습니다.
               </p>
             </section>
 
@@ -310,8 +335,14 @@
                 <li><strong>GitHub Pages</strong> — 정적 웹 페이지 호스팅</li>
                 <li><strong>Google AdSense</strong> — 승인 후 광고 게재 시에 한함 (쿠키·웹 비콘·IP 주소 처리)</li>
                 <li>
-                  <strong>외부 링크</strong> — mbti.hancum.com, tools.hancum.com, github.com 등
-                  서비스 소개를 위해 연결된 사이트는 각 사이트의 개인정보처리방침이 적용됩니다.
+                  <strong>같은 운영자의 하위 도메인</strong> — kids.hancum.com, play.hancum.com,
+                  mbti.hancum.com, tools.hancum.com, resume.hancum.com, game.hancum.com은 이
+                  방침을 기본으로 따르며, 각 서비스가 화면에 별도 안내를 두는 경우 그 안내를 함께
+                  적용합니다.
+                </li>
+                <li>
+                  <strong>외부 사이트</strong> — github.com, Google 등 서비스 소개를 위해 연결된
+                  다른 회사의 사이트는 그 사업자의 개인정보처리방침이 적용됩니다.
                 </li>
               </ul>
               <p>
@@ -352,9 +383,18 @@
             <section aria-labelledby="p9">
               <h2 id="p9"><span class="num">09</span>아동의 개인정보</h2>
               <p>
-                서비스는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로
-                수집하지 않습니다. 아동이 문의 메일을 보낸 사실을 확인하게 되면 해당 기록을
+                <strong>hancum.com의 루트·가이드·도구·게임 콘텐츠는 일반 이용자와 전 연령을 위한
+                것이며, 특정 아동을 주 대상으로 하지 않습니다.</strong> 스튜디오는 아동의 개인정보를
+                의도적으로 수집하지 않으며, 아동이 문의 메일을 보낸 사실을 확인하게 되면 해당 기록을
                 삭제하고 보호자에게 알립니다.
+              </p>
+              <p>
+                <strong>kids.hancum.com(우리들의 어린이집)은 만 13세 미만 아동을 대상으로 하는 별도
+                콘텐츠로 운영합니다.</strong> 이 사이트에는 Google AdSense를 포함한 어떤 광고 코드도
+                넣지 않으며 맞춤 광고를 게재하지 않습니다. 이는 미국 아동 온라인 개인정보 보호법
+                (COPPA)의 만 13세 미만 기준과 유럽경제지역(EEA)·영국의 만 16세 미만 아동 대상 맞춤
+                광고 제한 기준에 맞춘 것입니다. 어린이집 사이트의 개인정보 문의는 보호자(교사·학부모)를
+                통해 아래 11항 연락처로 받습니다.
               </p>
             </section>
 
@@ -366,9 +406,11 @@
                 hancum.com 첫 화면에서 알립니다.
               </p>
               <p>
-                이전 방침은 요청이 있을 때 이메일로 제공합니다. 현재 버전은 <strong>1.1</strong>,
-                시행일은 <strong>2026년 12월 20일</strong>이며, Google AdSense 제3자 쿠키·웹 비콘·IP
-                주소 처리 고지와 공식 안내 링크를 보강했습니다.
+                이전 방침은 요청이 있을 때 이메일로 제공합니다. 현재 버전은 <strong>1.2</strong>,
+                시행일은 <strong>2026년 12월 29일</strong>이며, 방문 집계 스크립트
+                (<code>hancum-track.js</code>)의 전송 항목과 보관 기간, <code>hancum_sid</code>
+                저장 사실, <code>?qa=1</code> QA 쿠키, 하위 도메인 범위와 어린이집 사이트
+                (kids.hancum.com)의 광고 미게재·아동 대상 기준을 정확히 반영했습니다.
               </p>
             </section>
 
@@ -466,6 +508,7 @@
             <h4>스튜디오</h4>
             <ul>
               <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
               <li><a href="/guides/">가이드</a></li>
               <li><a href="/about/">스튜디오 소개</a></li>
               <li><a href="/contact/">문의</a></li>

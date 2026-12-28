@@ -41,7 +41,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해" />
     <meta property="article:published_time" content="2026-12-20" />
-    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-29" />
     <meta property="article:section" content="글쓰기·콘텐츠" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AI 음원 마스터링의 기초 — 음압(-9 LUFS)·스테레오 폭·치찰음 이해 · HANCUM 가이드" />
@@ -54,7 +54,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
     <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
 
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
@@ -71,7 +71,7 @@
       "description": "음압(LUFS)과 스트리밍 정규화, 스테레오 폭과 모노 호환, 5~10kHz 치찰음과 디에서까지 AI 음원을 마무리할 때 꼭 알아야 할 세 가지를 풀어 씁니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://hancum.com/guides/ai-music-mastering.html",
       "author": {
         "@type": "Person",
@@ -145,6 +145,7 @@
 
         <nav class="nav" aria-label="주요 메뉴">
           <a href="/">홈</a>
+          <a href="/tools/">도구</a>
           <a href="/guides/" aria-current="page">가이드</a>
           <a href="/about/">스튜디오 소개</a>
           <a href="/privacy/">개인정보처리방침</a>
@@ -190,9 +191,9 @@
           <p class="lead">AI로 만든 곡은 완성도가 고르지만, 그대로 올리면 소리가 작거나 거칠게 들리기 쉽습니다. 목소리를 크게 만드는 일보다 ‘어디서 듣든 편하게 들리는가’를 맞추는 일이 마스터링의 핵심입니다.</p>
           <div class="page-meta">
             <span class="chip chip-brand">글쓰기·콘텐츠</span>
-            <span class="chip">약 8분</span>
+            <span class="chip">약 5분</span>
             <span class="chip">2026년 12월 20일</span>
-            <span class="chip">가이드 10 / 15</span>
+            <span class="chip">가이드 10 / 16</span>
           </div>
         </div>
       </div>
@@ -202,6 +203,8 @@
           <div class="guide-layout">
             <article class="prose guide-article">
 <p>마스터링은 완성된 곡의 <strong>전체 음량과 음색, 공간감을 최종 조정</strong>하는 마지막 단계입니다. AI 음원은 보컬과 반주가 이미 어느 정도 정리되어 나오지만, 그대로 스트리밍에 올리면 곡마다 음량이 들쭉날쭉하거나 고음이 날카롭게 들리곤 합니다. 아래 세 가지 개념만 이해해도 어디를 손봐야 할지 보입니다.</p>
+<figure class="guide-figure"><img src="/assets/guides/ai-music-mastering.webp" alt="AI 음원 마스터링 요약 인포그래픽 — 음압(LUFS), 스테레오 폭, 치찰음, 마스터링 순서, 확인 습관" width="1080" height="1139" loading="lazy" decoding="async" /><figcaption>요약 인포그래픽 — 음압·스테레오 폭·치찰음과 마스터링 순서</figcaption></figure>
+
 
 <h2 id="s1">1. 음압(LUFS) — 크기의 기준이 바뀌었다</h2>
 <p>예전에는 피크 값(dBFS)으로 소리 크기를 봤지만, 지금은 사람이 느끼는 평균 음량에 가까운 <strong>LUFS(통합 라우드니스)</strong>를 씁니다. 스트리밍 플랫폼은 곡마다 음량이 크게 차이 나지 않도록 <strong>약 -14 LUFS 언저리로 정규화</strong>하는 경우가 많습니다. 즉 -9 LUFS처럼 큰 소리로 마스터하면 플랫폼에서 자동으로 볼륨을 낮춰, 크게 들리지도 않으면서 여유(다이내믹)만 잃을 수 있습니다.</p>
@@ -260,6 +263,7 @@
 <li>용도에 따라 목표 음압을 달리했다 — 스트리밍은 -14 LUFS 언저리, 숏폼은 그보다 큰 음압.</li>
 </ul>
 <p>마지막으로 가장 중요한 습관은 <strong>원본과의 비교</strong>입니다. 마스터링을 거친 곡만 계속 들으면 점점 커진 소리에 귀가 적응해 판단이 흐려집니다. 한 곡을 3분 이상 반복해서 듣기보다, 원본과 번갈아 20~30초씩 들으며 “보컬이 더 가까워졌는지, 고음이 편해졌는지”를 확인하세요. 소리가 커진 것만으로는 좋아진 것이 아닙니다.</p>
+              <p class="guide-update"><strong>업데이트 기록 (2026-12-29)</strong> — 요약 인포그래픽을 추가하고, 본문 분량에 맞게 읽는 시간 표기를 고쳤으며, 본문 기준을 다시 확인했습니다.</p>
             </article>
 
             <aside class="guide-aside" aria-label="글 안내">
@@ -373,6 +377,7 @@
             <h4>스튜디오</h4>
             <ul>
               <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
               <li><a href="/guides/">가이드</a></li>
               <li><a href="/about/">스튜디오 소개</a></li>
               <li><a href="/contact/">문의</a></li>
