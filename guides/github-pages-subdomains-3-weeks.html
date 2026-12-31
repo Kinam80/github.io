@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hancum-theme");
+          if (t !== "dark" && t !== "light") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <title>무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점 · HANCUM 가이드</title>
+    <meta name="description" content="hancum.com 아래 play·tools·mbti·resume·kids 서브도메인을 무료 GitHub Pages로 3주 운영하며 직접 잰 응답 헤더·인증서·캐시 10분·배포 속도, 좋았던 점과 아쉬웠던 점, 서브도메인과 폴더를 고르는 기준을 정리했습니다." />
+    <meta name="author" content="권기남 · HANCUM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://hancum.com/guides/github-pages-subdomains-3-weeks.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HANCUM 한컴 스튜디오" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://hancum.com/guides/github-pages-subdomains-3-weeks.html" />
+    <meta property="og:title" content="무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점 · HANCUM 가이드" />
+    <meta property="og:description" content="hancum.com 아래 play·tools·mbti·resume·kids 서브도메인을 무료 GitHub Pages로 3주 운영하며 직접 잰 응답 헤더·인증서·캐시 10분·배포 속도, 좋았던 점과 아쉬웠던 점, 서브도메인과 폴더를 고르는 기준을 정리했습니다." />
+    <meta property="og:image" content="https://hancum.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점" />
+    <meta property="article:published_time" content="2026-12-31" />
+    <meta property="article:modified_time" content="2026-12-31" />
+    <meta property="article:section" content="웹·만들기" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점 · HANCUM 가이드" />
+    <meta name="twitter:description" content="hancum.com 아래 play·tools·mbti·resume·kids 서브도메인을 무료 GitHub Pages로 3주 운영하며 직접 잰 응답 헤더·인증서·캐시 10분·배포 속도, 좋았던 점과 아쉬웠던 점, 서브도메인과 폴더를 고르는 기준을 정리했습니다." />
+    <meta name="twitter:image" content="https://hancum.com/assets/og-image.png" />
+
+    <link rel="icon" href="https://hancum.com/favicon.ico" sizes="any" />
+    <link rel="icon" href="https://hancum.com/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://hancum.com/assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://hancum.com/assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="https://hancum.com/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/style.css?v=20261229a" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6398827381664797" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6398827381664797" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://hancum.com/guides/github-pages-subdomains-3-weeks.html#article",
+      "headline": "무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점",
+      "description": "hancum.com 아래 play·tools·mbti·resume·kids 서브도메인을 무료 GitHub Pages로 3주 운영하며 직접 잰 응답 헤더·인증서·캐시 10분·배포 속도, 좋았던 점과 아쉬웠던 점, 서브도메인과 폴더를 고르는 기준을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://hancum.com/guides/github-pages-subdomains-3-weeks.html",
+      "author": {
+        "@type": "Person",
+        "name": "권기남",
+        "url": "https://hancum.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HANCUM · 한컴 스튜디오",
+        "url": "https://hancum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hancum.com/assets/icon-512.png"
+        }
+      },
+      "articleSection": "웹·만들기",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://hancum.com/guides/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://hancum.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점",
+          "item": "https://hancum.com/guides/github-pages-subdomains-3-weeks.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "서브도메인이 여러 개면 검색 유입이 나뉘어 불리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주소마다 따로 평가되므로 같은 주제를 쪼개는 것은 불리합니다. 다만 게임·도구·성격 테스트처럼 검색 의도가 다른 서비스라면 주제가 맞는 주소에 두는 편이 낫다고 보고 나눴습니다. 아직 유입 수치로 효과를 확인할 만큼 기간이 길지 않아, 운영하면서 다시 볼 부분입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료 GitHub Pages에 트래픽이나 용량 한도가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "있습니다. GitHub 공식 문서 기준 게시 사이트 1GB, 월 100GB 대역폭, 시간당 빌드 10회가 소프트 한도이고 배포가 10분을 넘으면 타임아웃됩니다. 지금 일곱 주소의 첫 HTML은 4~67KB라 한도와 거리가 멉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서브도메인마다 인증서와 검색 콘솔을 따로 챙겨야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 인증서는 저장소 설정에 도메인을 저장하면 GitHub가 자동으로 발급·갱신합니다. 검색 콘솔은 도메인 속성 하나로 서브도메인 전체를 볼 수 있고, 주소별 URL 속성은 필요할 때만 만들면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HANCUM</span>
+            <span class="brand-sub">한컴 스튜디오</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/tools/">도구</a>
+          <a href="/guides/" aria-current="page">가이드</a>
+          <a href="/about/">스튜디오 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost btn-sm header-cta" href="/contact/">문의하기</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero guide-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="/">홈</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <a href="/guides/">가이드</a>
+            <span class="sep" aria-hidden="true">›</span>
+            <span aria-current="page">GitHub Pages 서브도메인 3주 실측</span>
+          </nav>
+          <p class="eyebrow"><span class="dot"></span>GUIDE · 웹·만들기</p>
+          <h1>무료 GitHub Pages 서브도메인 5개, 3주 운영해 본 실측 장단점</h1>
+          <p class="lead">hancum.com 도메인 하나 아래에 play·tools·mbti·resume·kids 서브도메인을 두고 2026년 12월 6일부터 31일까지 3주 남짓 무료 GitHub Pages로 운영했습니다. 응답 헤더와 인증서, 캐시, 배포 속도를 직접 재 보고 겪은 일을 좋았던 점과 아쉬웠던 점으로 나눠 정리했습니다.</p>
+          <div class="page-meta">
+            <span class="chip chip-brand">웹·만들기</span>
+            <span class="chip">약 7분</span>
+            <span class="chip">2026년 12월 31일</span>
+            <span class="chip">가이드 17 / 17</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="wrap">
+          <div class="guide-layout">
+            <article class="prose guide-article">
+<p>2026년 12월 6일 도메인 하나(hancum.com)를 등록하고 같은 달 31일까지 3주 남짓, 그 아래에 <code>tools.</code>·<code>mbti.</code>·<code>play.</code>·<code>resume.</code>·<code>kids.</code> 다섯 서브도메인을 묶어 무료 GitHub Pages로 운영했습니다. 호스팅비는 0원, 유료는 도메인 등록 하나뿐입니다. 이 글은 “이렇게 만들었다”가 아니라 <strong>3주 굴려 보니 어땠는가</strong>입니다. 12월 31일 오전에 직접 측정한 값과 그동안 부딪힌 일을 좋은 점과 아쉬운 점으로 나눠 적었습니다. 루트와 서브도메인을 잇는 전체 구조와 연결 순서는 <a href="/guides/github-pages-free-subdomain-architecture/">구조 편</a>에서 먼저 다뤘습니다.</p>
+<figure class="guide-figure">
+<svg viewBox="0 0 680 610" role="img" aria-labelledby="dg1-title dg1-desc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);font-family:inherit">
+<title id="dg1-title">요청 한 번이 지나는 길 — Cloudflare DNS에서 GitHub Pages, 저장소별 사이트까지</title>
+<desc id="dg1-desc">브라우저 요청이 Cloudflare DNS(회색 구름 CNAME), GitHub Pages(Fastly CDN, HTML 캐시 10분), 저장소별 사이트 순서로 이어지는 흐름과 2026년 12월 31일 측정값</desc>
+<rect x="20" y="16" width="640" height="92" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="340" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">① 브라우저 — 방문자가 주소를 연다</text>
+<text x="340" y="80" text-anchor="middle" font-size="15" fill="var(--muted)">hancum.com · play. · tools. · mbti. · resume. · kids. · game.</text>
+<line x1="340" y1="110" x2="340" y2="128" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="340,136 332,124 348,124" fill="var(--brand)"/>
+<rect x="20" y="136" width="640" height="118" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="340" y="167" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">② Cloudflare DNS (무료)</text>
+<text x="340" y="197" text-anchor="middle" font-size="15" fill="var(--muted)">CNAME → kinam80.github.io (회색 구름 · DNS 전용)</text>
+<text x="340" y="223" text-anchor="middle" font-size="15" fill="var(--muted)">루트 hancum.com은 A 레코드 185.199.108~111.153 · www는 루트로 301</text>
+<line x1="340" y1="256" x2="340" y2="274" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="340,290 332,278 348,278" fill="var(--brand)"/>
+<rect x="20" y="290" width="640" height="118" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="340" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">③ GitHub Pages · Fastly CDN</text>
+<text x="340" y="348" text-anchor="middle" font-size="15" fill="var(--muted)">HTTP/2 · 200 OK · http:// → https:// 301</text>
+<text x="340" y="372" text-anchor="middle" font-size="15" fill="var(--muted)">cache-control: max-age=600 (HTML을 10분 캐시)</text>
+<text x="340" y="396" text-anchor="middle" font-size="15" fill="var(--muted)">Let’s Encrypt 인증서 자동 발급·갱신 (90일)</text>
+<line x1="340" y1="410" x2="340" y2="428" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="340,444 332,432 348,432" fill="var(--brand)"/>
+<rect x="20" y="444" width="640" height="124" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="340" y="473" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">④ 저장소별 사이트</text>
+<text x="340" y="502" text-anchor="middle" font-size="15" fill="var(--muted)">play → Play.hancum.com(preview) · tools → quick-life-tools</text>
+<text x="340" y="526" text-anchor="middle" font-size="15" fill="var(--muted)">mbti → behavior-mbti-game · resume → ai-resume-helper</text>
+<text x="340" y="552" text-anchor="middle" font-size="15" fill="var(--muted)">kids → kids.hancum.com · 루트 → github.io(gh-pages)</text>
+<text x="340" y="594" text-anchor="middle" font-size="13.5" fill="var(--faint)">2026-12-31 09시 측정 — 7개 주소 모두 HTTPS 200 · TTFB 0.04~0.07초</text>
+</svg>
+<figcaption>그림 1 — 요청 한 번이 지나는 길. 저장소가 몇 개든 CDN과 인증서는 GitHub Pages가 똑같이 맡습니다.</figcaption>
+</figure>
+
+<h2 id="s1">1. 무엇을 얼마나 운영했나</h2>
+<p>12월 31일 오전 기준으로 루트를 포함한 일곱 주소가 모두 HTTPS 200으로 응답했습니다. 루트에는 가이드와 정적 도구 4종이, <code>play.</code>에는 웹게임 20종이, <code>tools.</code>에는 생활 계산 도구가 있습니다. 서브도메인을 하나 늘릴 때마다 저장소 하나에 정적 사이트를 올리고, <code>CNAME</code> 파일과 Cloudflare CNAME 한 줄을 더한 것이 전부였습니다. 새로 결제한 것은 없습니다.</p>
+
+<h2 id="s2">2. 직접 재 본 숫자 — 서브도메인별 실측</h2>
+<p>측정 환경과 시간대에 따라 값은 달라지므로 참고치입니다. 그래도 같은 방법으로 나란히 재 보면 각 주소가 어떻게 배포되고 얼마나 가벼운지 보입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>주소</th><th>역할</th><th>연결</th><th>인증서 만료</th><th>첫 HTML</th><th>배포 방식</th><th>업데이트</th></tr></thead>
+<tbody>
+<tr><td>hancum.com</td><td>루트 허브</td><td>12-06</td><td>2027-03-06</td><td>약 67KB</td><td>gh-pages 푸시</td><td>주 1~2회</td></tr>
+<tr><td>tools.</td><td>생활 도구 6종</td><td>12-06</td><td>2027-03-06</td><td>약 5KB</td><td>gh-pages</td><td>가끔</td></tr>
+<tr><td>mbti.</td><td>행동 MBTI</td><td>12-06</td><td>2027-03-06</td><td>약 8KB</td><td>gh-pages</td><td>잦음</td></tr>
+<tr><td>game.</td><td>추억의 오락실</td><td>12-08</td><td>2027-03-08</td><td>약 11KB</td><td>main</td><td>드묾</td></tr>
+<tr><td>play.</td><td>웹게임 20종</td><td>12-11</td><td>2027-03-11</td><td>약 12KB</td><td>preview</td><td>거의 매일</td></tr>
+<tr><td>resume.</td><td>AI 이력서</td><td>12-18</td><td>2027-03-18</td><td>약 4KB</td><td>gh-pages</td><td>가끔</td></tr>
+<tr><td>kids.</td><td>우리들의 어린이집</td><td>12-20</td><td>2027-03-20</td><td>약 39KB</td><td>gh-pages</td><td>거의 매일</td></tr>
+</tbody>
+</table></div>
+<p>첫 응답까지 걸린 시간(TTFB)은 같은 시간대 3회 측정에서 0.04~0.07초였고 모두 HTTP/2로 응답했습니다. 3주 전에 붙인 주소와 며칠 전에 붙인 주소의 차이는 없었습니다. 저장소가 몇 개든 같은 CDN을 쓰기 때문입니다.</p>
+<p>인증서 칸도 쓸모 있는 기록입니다. 모든 주소가 Let’s Encrypt 인증서를 쓰는데, 만료일이 연결한 날로부터 꼭 3개월 뒤입니다. 12월 6일에 붙인 루트는 3월 6일, 12월 20일에 붙인 kids는 3월 20일 만료입니다. 저장소 설정에 도메인만 저장하면 GitHub가 인증서를 알아서 발급·갱신해 준다는 뜻이고, 3주 동안 손으로 인증서를 만진 일은 없었습니다. 지금은 일곱 주소 모두 <code>http://</code>로 들어오면 <code>https://</code>로 301 리다이렉트됩니다.</p>
+
+<h2 id="s3">3. 좋았던 점 — 3주 써 보고 남은 것</h2>
+<ul>
+<li><strong>비용이 도메인 값 하나로 끝난다.</strong> 호스팅·인증서·CDN·트래픽이 무료 범위 안입니다. 서브도메인을 다섯 개 붙였지만 청구서는 그대로입니다.</li>
+<li><strong>저장소가 하나 망가져도 나머지는 산다.</strong> 주소마다 저장소가 따로라 새 게임을 시험 삼아 <code>noindex</code>로 올리거나 한 사이트를 손보다 실수해도 다른 주소는 그대로 200을 냅니다.</li>
+<li><strong>배포가 git push 하나로 끝난다.</strong> 빌드 서버도, FTP도 없습니다. 푸시하면 GitHub Pages가 알아서 배포합니다. 이 글을 푸시한 뒤 라이브에 뜨기까지는 __DEPLOY_TIME__ 걸렸습니다.</li>
+<li><strong>주소만 봐도 무슨 사이트인지 안다.</strong> <code>tools.</code>는 도구, <code>resume.</code>은 이력서, <code>kids.</code>는 어린이집입니다. 링크를 공유할 때 설명이 줄어듭니다.</li>
+<li><strong>검색 콘솔 하나로 전체를 본다.</strong> 구글 서치 콘솔의 도메인 속성(<code>sc-domain:hancum.com</code>)은 서브도메인까지 한꺼번에 보여 줍니다. 사이트맵은 주소별로 제출했습니다.</li>
+</ul>
+
+<h2 id="s4">4. 아쉬웠던 점 — 실제로 부딪힌 함정</h2>
+<h3>① 고쳐서 올려도 바로 안 바뀐다 — 캐시 10분</h3>
+<p>모든 응답에 <code>cache-control: max-age=600</code>이 붙어 있습니다. HTML을 최대 10분 캐시한다는 뜻이라, 푸시 직후 이미 열어 둔 폰에서는 옛 화면이 보일 수 있습니다. “고쳤는데 안 바뀌었다”는 말이 나올 때마다 서버가 아니라 캐시를 먼저 의심하게 됐고, 배포본을 확인하는 <code>version.json</code>이나 화면의 버전 표시부터 보는 습관이 생겼습니다.</p>
+<h3>② 기다리는 시간이 있다</h3>
+<p>GitHub 문서는 DNS 전파와 ‘Enforce HTTPS’ 선택지가 열리기까지 각각 최대 24시간이 걸릴 수 있다고 안내합니다. 실제로는 CNAME을 넣은 날 안에 끝났지만, 짧게는 몇 분에서 길게는 몇 시간을 기다렸습니다. 오늘 연결해 오늘 공유할 일정이라면 여유를 두는 편이 좋습니다.</p>
+<h3>③ Cloudflare 프록시(주황 구름)는 켜면 안 된다</h3>
+<p>Cloudflare DNS에서 프록시를 켜면 GitHub Pages의 HTTPS 리다이렉트와 부딪힙니다. GitHub Pages용 CNAME은 DNS 전용(회색 구름)으로 둬야 했고, 연결할 때마다 다시 확인하는 항목이 됐습니다.</p>
+<h3>④ 저장소 하나에 사이트 하나, 그리고 <code>main</code>·<code>gh-pages</code> 두 벌</h3>
+<p>서브도메인과 저장소는 1대1입니다. 루트 저장소는 <code>gh-pages</code>로 배포하면서 같은 내용을 <code>main</code>에도 맞춰 두어 두 브랜치를 함께 밀어야 합니다. 공통 헤더·스타일·집계 스크립트도 저장소마다 한 벌씩이라, 하나를 고치면 여러 저장소를 같이 고쳐야 합니다.</p>
+<h3>⑤ 서버가 필요한 순간은 따로 있어야 한다</h3>
+<p>정적 호스팅에서는 게임 랭킹 저장, MBTI 채점, 유입 집계 같은 일을 못 합니다. 그래서 이런 기능만 <code>api.hancum.com</code>이라는 별도 주소로 뺐습니다. 서브도메인이 늘수록 ‘이 기능은 정적으로 되나’를 매번 따져야 하는 게 번거롭습니다.</p>
+<h3>⑥ 무료에는 한도와 약관이 있다</h3>
+<p>GitHub 공식 문서 기준으로 게시 사이트 1GB, 월 100GB 대역폭, 시간당 빌드 10회는 소프트 한도이고 배포는 10분을 넘기면 타임아웃됩니다. 결제·상거래 중심 사이트나 온라인 사업용 웹호스팅으로 쓰는 용도는 제한합니다. 지금처럼 첫 HTML이 4~67KB인 사이트는 한도와 거리가 멀지만, 커지면 옮길 시점을 봐야 합니다.</p>
+
+<h2 id="s5">5. 무료 GitHub Pages와 유료 호스팅, 무엇이 다른가</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>무료 GitHub Pages + Cloudflare DNS</th><th>유료 정적·서버 호스팅</th></tr></thead>
+<tbody>
+<tr><td>비용</td><td>도메인 등록비만</td><td>월 사용료</td></tr>
+<tr><td>HTTPS 인증서</td><td>자동 발급·자동 갱신(90일)</td><td>자동이거나 직접 설정</td></tr>
+<tr><td>배포</td><td>git push</td><td>FTP·CLI·CI 등 방식 선택</td></tr>
+<tr><td>서버 코드·DB</td><td>실행 불가(정적만)</td><td>가능</td></tr>
+<tr><td>한도</td><td>사이트 1GB·월 100GB·시간당 빌드 10회(소프트 한도)</td><td>요금제에 따름</td></tr>
+<tr><td>사이트 구조</td><td>저장소 1개=사이트 1개</td><td>서버 하나에 여러 사이트</td></tr>
+<tr><td>적합한 곳</td><td>가볍고 자주 바뀌는 정적 사이트</td><td>로그인·결제·데이터베이스가 있는 서비스</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s6">6. 그래서 서브도메인과 폴더, 어디에 둘까</h2>
+<p>3주 써 보니 기준이 단순해졌습니다. 저장소를 따로 두고 따로 배포해야 하면 서브도메인, 같은 사이트 안의 작은 기능이면 폴더입니다. 예를 들어 <code>tools.hancum.com</code>은 빌드 도구로 만든 별도 앱이라 서브도메인으로 두었고, 루트에 옮긴 <a href="/tools/">도구 4종</a>은 서버 없이 HTML 한 장씩으로 도는 짧은 도구라 <code>hancum.com/tools/</code> 폴더에 두었습니다. 랭킹·채점처럼 서버가 필요한 기능만 <code>api.</code>로 뺐습니다.</p>
+<figure class="guide-figure">
+<svg viewBox="0 0 680 420" role="img" aria-labelledby="dg2-title dg2-desc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);font-family:inherit">
+<title id="dg2-title">새 기능을 어디에 둘지 정하는 기준 — api 서브도메인, 서브도메인, 루트 폴더</title>
+<desc id="dg2-desc">서버 코드가 필요하면 api.hancum.com, 독립 저장소와 독립 배포가 필요하면 서브도메인, 같은 사이트 안의 짧은 기능이면 루트 폴더에 둔다</desc>
+<rect x="16" y="16" width="300" height="100" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="166" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">서버 코드·DB가 필요</text>
+<text x="166" y="82" text-anchor="middle" font-size="14" fill="var(--muted)">랭킹·채점·집계처럼 직접 처리</text>
+<line x1="322" y1="66" x2="360" y2="66" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="372,66 358,59 358,73" fill="var(--brand)"/>
+<rect x="372" y="16" width="292" height="100" rx="14" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.5"/>
+<text x="518" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="var(--brand-ink)">api.hancum.com</text>
+<text x="518" y="82" text-anchor="middle" font-size="14" fill="var(--muted)">정적 호스팅 밖 · 별도 서버</text>
+<rect x="16" y="142" width="300" height="100" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="166" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">독립 저장소·독립 빌드</text>
+<text x="166" y="208" text-anchor="middle" font-size="14" fill="var(--muted)">따로 배포하는 별도 앱</text>
+<line x1="322" y1="192" x2="360" y2="192" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="372,192 358,185 358,199" fill="var(--brand)"/>
+<rect x="372" y="142" width="292" height="100" rx="14" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.5"/>
+<text x="518" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="var(--brand-ink)">서브도메인</text>
+<text x="518" y="208" text-anchor="middle" font-size="14" fill="var(--muted)">play. tools. mbti. resume. kids.</text>
+<rect x="16" y="268" width="300" height="100" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="166" y="304" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">같은 사이트 안 짧은 기능</text>
+<text x="166" y="334" text-anchor="middle" font-size="14" fill="var(--muted)">HTML 한 장으로 도는 도구</text>
+<line x1="322" y1="318" x2="360" y2="318" stroke="var(--brand)" stroke-width="2.5"/>
+<polygon points="372,318 358,311 358,325" fill="var(--brand)"/>
+<rect x="372" y="268" width="292" height="100" rx="14" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.5"/>
+<text x="518" y="304" text-anchor="middle" font-size="17" font-weight="700" fill="var(--brand-ink)">루트 폴더</text>
+<text x="518" y="334" text-anchor="middle" font-size="14" fill="var(--muted)">hancum.com/tools/ 처럼 경로로</text>
+<text x="340" y="404" text-anchor="middle" font-size="13.5" fill="var(--faint)">2026-12-31 기준 — 같은 원칙을 루트 도구 4종과 서브도메인 5개에 적용</text>
+</svg>
+<figcaption>그림 2 — 새 기능을 어디에 둘지 정하는 기준. 서버가 필요한 것만 정적 호스팅 밖으로 뺐습니다.</figcaption>
+</figure>
+
+<h2 id="s7">7. 자주 묻는 질문</h2>
+<h3>서브도메인이 여러 개면 검색 유입이 나뉘어 불리한가요?</h3>
+<p>주소마다 따로 평가되므로 같은 주제를 쪼개는 것은 불리합니다. 다만 게임·도구·성격 테스트처럼 검색 의도가 다른 서비스라면 주제가 맞는 주소에 두는 편이 낫다고 보고 나눴습니다. 아직 유입 수치로 효과를 확인할 만큼 기간이 길지 않아, 운영하면서 다시 볼 부분입니다.</p>
+<h3>무료 GitHub Pages에 트래픽이나 용량 한도가 있나요?</h3>
+<p>있습니다. GitHub 공식 문서 기준 게시 사이트 1GB, 월 100GB 대역폭, 시간당 빌드 10회가 소프트 한도이고 배포가 10분을 넘으면 타임아웃됩니다. 지금 일곱 주소의 첫 HTML은 4~67KB라 한도와 거리가 멉니다.</p>
+<h3>서브도메인마다 인증서와 검색 콘솔을 따로 챙겨야 하나요?</h3>
+<p>아닙니다. 인증서는 저장소 설정에 도메인을 저장하면 GitHub가 자동으로 발급·갱신합니다. 검색 콘솔은 도메인 속성 하나로 서브도메인 전체를 볼 수 있고, 주소별 URL 속성은 필요할 때만 만들면 됩니다.</p>
+<div class="callout"><strong>이 글의 기준</strong> — 2026년 12월 31일 오전에 일곱 주소의 응답 헤더·인증서·TTFB(3회)를 직접 측정했고, GitHub Pages 공식 문서의 한도 수치를 대조했습니다.</div>
+<p class="guide-update"><strong>업데이트 기록 (2026-12-31)</strong> — 실전 후기 연재 2편으로 처음 발행했습니다.</p>
+            </article>
+
+            <aside class="guide-aside" aria-label="글 안내">
+              <nav class="guide-toc" aria-label="목차">
+                <p class="guide-toc-title">이 글의 목차</p>
+                <ol>
+                  <li><a href="#s1">1. 무엇을 얼마나 운영했나</a></li>
+                  <li><a href="#s2">2. 직접 재 본 숫자 — 서브도메인별 실측</a></li>
+                  <li><a href="#s3">3. 좋았던 점 — 3주 써 보고 남은 것</a></li>
+                  <li><a href="#s4">4. 아쉬웠던 점 — 실제로 부딪힌 함정</a></li>
+                  <li><a href="#s5">5. 무료 GitHub Pages와 유료 호스팅, 무엇이 다른가</a></li>
+                  <li><a href="#s6">6. 그래서 서브도메인과 폴더, 어디에 둘까</a></li>
+                  <li><a href="#s7">7. 자주 묻는 질문</a></li>
+                </ol>
+              </nav>
+              <div class="guide-service">
+                <p class="guide-service-label">먼저 보면 좋은 글</p>
+                <a class="guide-service-link" href="/guides/github-pages-free-subdomain-architecture/">
+                  <b>GitHub Pages 루트·서브도메인 구조 편</b>
+                  <span>루트와 서브도메인 6개를 GitHub Pages와 Cloudflare DNS로 잇는 실제 구조와 연결 순서를 먼저 정리했습니다.</span>
+                  <em>구조 편 읽기 →</em>
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="guide-related" aria-labelledby="related-title">
+            <h2 id="related-title">이어서 읽으면 좋은 가이드</h2>
+            <div class="guide-card-grid">
+            <a class="guide-card" href="/guides/github-pages-free-subdomain-architecture/">
+              <span class="g-cat">실전 후기</span>
+              <b>GitHub Pages 무료 호스팅으로 hancum.com 루트와 서브도메인 6개를 운영하는 구조</b>
+              <span class="g-desc">도메인 하나로 루트와 play·kids·mbti·tools·resume·game 서브도메인을 GitHub Pages와 Cloudflare DNS로 운영하는 실제 구조와, 애드센스 반려 후 고친 기록을 담았습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/instant-web-tool-philosophy.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>로그인·설치 없이 바로 쓰는 무료 웹 도구를 만드는 개발 철학</b>
+              <span class="g-desc">링크 하나로 열리는 무료 웹 도구를 만들 때 지키는 원칙 — 서버 없는 정적 구성, 브라우저에서 끝나는 계산, 광고와 기능의 경계 — 를 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            <a class="guide-card" href="/guides/localstorage-web-tools.html">
+              <span class="g-cat">웹·만들기</span>
+              <b>서버 저장 없이 브라우저(localStorage)만으로 동작하는 웹 도구의 보안 장점</b>
+              <span class="g-desc">입력값을 서버로 보내지 않고 브라우저에만 저장하는 도구가 왜 안전한지, 무엇을 저장하면 안 되는지 정리했습니다.</span>
+              <span class="g-more">읽어 보기 →</span>
+            </a>
+            </div>
+            <p class="guide-more"><a href="/guides/">가이드 허브에서 17편 전체 보기 →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="HANCUM 한컴 스튜디오 홈으로">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.6 4.5v15M17.4 4.5v15M6.6 12h10.8"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">HANCUM</span>
+                <span class="brand-sub">한컴 스튜디오</span>
+              </span>
+            </a>
+            <p>
+              일상과 투자를 더 가볍게 만드는 웹 도구 &amp; 앱 스튜디오. 설치와 가입 없이 바로
+              쓰는 것들을 만듭니다.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>서비스</h4>
+            <ul>
+              <li>
+                <a href="https://mbti.hancum.com/" target="_blank" rel="noopener">행동 기반 MBTI</a>
+              </li>
+              <li>
+                <a href="https://tools.hancum.com/" target="_blank" rel="noopener">생활 3초 유틸리티</a>
+              </li>
+              <li>
+                <a href="https://resume.hancum.com/" target="_blank" rel="noopener">AI 이력서·자소서 도우미</a>
+              </li>
+              <li>
+                <a href="https://game.hancum.com/" target="_blank" rel="noopener">추억의 오락실</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/" target="_blank" rel="noopener">Play.hancum 웹게임</a>
+              </li>
+              <li>
+                <a href="https://play.hancum.com/matgo/" target="_blank" rel="noopener">치매예방 한판 맞고</a>
+              </li>
+              <li>
+                <a href="https://github.com/Kinam80/insight-now-app" target="_blank" rel="noopener">인사이트 나우</a>
+              </li>
+              <li>
+                <a href="https://kids.hancum.com/" target="_blank" rel="noopener">우리들의 어린이집</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>스튜디오</h4>
+            <ul>
+              <li><a href="/">홈</a></li>
+              <li><a href="/tools/">도구 모음</a></li>
+              <li><a href="/guides/">가이드</a></li>
+              <li><a href="/about/">스튜디오 소개</a></li>
+              <li><a href="/contact/">문의</a></li>
+              <li><a href="/privacy/">개인정보처리방침</a></li>
+              <li><a href="/terms/">이용약관</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>연결</h4>
+            <ul>
+              <li><a href="mailto:hancum2@gmail.com">hancum2@gmail.com</a></li>
+              <li>
+                <a href="https://github.com/Kinam80" target="_blank" rel="noopener">GitHub @Kinam80</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> HANCUM · 한컴 스튜디오</p>
+          <p class="footer-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M8 18H6.5A3.5 3.5 0 0 1 6.5 11H8M16 18h1.5a3.5 3.5 0 0 0 0-7H16M9 14.5h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Google AdSense 정책 준수 · GitHub Pages 호스팅
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
+  </body>
+</html>
